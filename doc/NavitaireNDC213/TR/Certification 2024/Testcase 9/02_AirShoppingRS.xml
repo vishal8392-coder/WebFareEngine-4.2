@@ -1,0 +1,381 @@
+<IATA_AirShoppingRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T13:50:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg186508974</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg186508974</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T08:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NRT</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>809</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T20:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg1805075387</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg1805075387</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T12:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NRT</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>899</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T13:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>KIX</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg01812276876</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg01812276876</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T06:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>818</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T13:50:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg186508974-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T08:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NRT</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T14:55:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>TPE</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg1805075387-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T12:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NRT</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T20:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg1805075387-leg1</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T15:55:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>TPE</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T13:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>KIX</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>788-TRD</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg01812276876-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T06:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg186508974-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg186508974</DatedOperatingSegmentId>
+          <Duration>PT6H35M</Duration>
+          <OperatingCarrierFlightNumberText>809</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg1805075387-leg0</DatedOperatingLegRefID>
+          <DatedOperatingLegRefID>seg1805075387-leg1</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg1805075387</DatedOperatingSegmentId>
+          <Duration>PT9H25M</Duration>
+          <OperatingCarrierFlightNumberText>899</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg01812276876-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg01812276876</DatedOperatingSegmentId>
+          <Duration>PT6H30M</Duration>
+          <OperatingCarrierFlightNumberText>818</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl186508974</PaxJourneyID>
+          <PaxSegmentRefID>seg186508974</PaxSegmentRefID>
+        </PaxJourney>
+        <PaxJourney>
+          <PaxJourneyID>fl1805075387</PaxJourneyID>
+          <PaxSegmentRefID>seg1805075387</PaxSegmentRefID>
+        </PaxJourney>
+        <PaxJourney>
+          <PaxJourneyID>fl01812276876</PaxJourneyID>
+          <PaxSegmentRefID>seg01812276876</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg186508974</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg186508974</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg1805075387</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg1805075387</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg01812276876</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg01812276876</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>J0CCONSA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc87906441</PriceClassID>
+        </PriceClass>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>Z0CCOA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc1231044762</PriceClassID>
+        </PriceClass>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>D0CCONSA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc1038866693</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+    </DataLists>
+    <OffersGroup xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CarrierOffers>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl186508974</PaxJourneyRefID>
+              <PriceClassRefID>pc87906441</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T16:34:59.7364926Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-1</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>J0CCONSA</FareBasisCode>
+                <PaxSegmentRefID>seg186508974</PaxSegmentRefID>
+                <PriceClassRefID>pc87906441</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>J</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">394.54</BaseAmount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">30.24</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">30.24</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">424.78</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-1-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">394.54</BaseAmount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">30.24</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">30.24</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">424.78</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl186508974</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc272056820</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">424.78</TotalAmount>
+          </TotalPrice>
+        </Offer>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl1805075387</PaxJourneyRefID>
+              <PriceClassRefID>pc1231044762</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T16:34:59.7364926Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-2</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>Z0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg1805075387</PaxSegmentRefID>
+                <PriceClassRefID>pc1231044762</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>Z</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">668.72</BaseAmount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">77.94</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">77.94</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">746.66</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-2-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">668.72</BaseAmount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">77.94</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">77.94</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">746.66</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl1805075387</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc0136024983</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">746.66</TotalAmount>
+          </TotalPrice>
+        </Offer>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl01812276876</PaxJourneyRefID>
+              <PriceClassRefID>pc1038866693</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T16:34:59.7364926Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-3</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCONSA</FareBasisCode>
+                <PaxSegmentRefID>seg01812276876</PaxSegmentRefID>
+                <PriceClassRefID>pc1038866693</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">301.06</BaseAmount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">43.60</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">344.66</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1357133481_id-0a306efc-e855-4024-bba6-b4d24a07016c-o-3-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">301.06</BaseAmount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">43.60</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">344.66</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl01812276876</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc2098365074</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">344.66</TotalAmount>
+          </TotalPrice>
+        </Offer>
+      </CarrierOffers>
+    </OffersGroup>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">ffd332dd-bebd-442c-b88d-e41b56c56950</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T16:19:59.7403112Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+</IATA_AirShoppingRS>

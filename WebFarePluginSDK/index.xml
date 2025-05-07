@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../../../../../index.xsl"?>
+<Module Name="visualFares WebFare Engine Plugins">
+<Description>The plugins could access one or more carrier each. The Interface description is inside a DLL continaing the internal interfaces (WebFarePluginSDK.dll), which will be accessed by both the Webfare Engine Server and the plugins.&lt;br&gt;
+Each Plugin has to be copied into the root directoy of the Webfare Engine Server. Each plugin also needs to be setup in the configuration file of the Webfare Server.&lt;br&gt;
+&lt;/br&gt;
+ATTENTION: Whenever the SDK file (WebFarePluginSDK.dll) changes ALL other WebFare plugins and the Server have to be updated to implement the new interface.&lt;br&gt;
+&lt;/br&gt;
+All plugins and the SDK have to be installed in the Global Assembly Cache using gacutil.exe, the plugins also have to be installed as a COM+ Service.&lt;br&gt;
+&lt;/br&gt;
+&lt;ul&gt;
+&lt;li&gt;Contact: &lt;a href="mailto:wriegler@hitchhiker.com"&gt;Wolfram Riegler&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;SourceSafe-Project: CSharp://WebFareEngine/WebFarePluginSD/Version 2.0K&lt;/li&gt;
+&lt;/ul&gt;
+</Description>
+<Item Location="documentation.xml"/>
+<Item Location="binaries.xml"/>
+<Item Location="releases.xml"/>
+</Module>

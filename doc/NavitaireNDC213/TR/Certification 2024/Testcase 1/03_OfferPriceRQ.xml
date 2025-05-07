@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_OfferPriceRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <PayloadAttributes>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <Request>
+    <PricedOffer xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <SelectedOfferList>
+        <SelectedOffer>
+          <OfferRefID>1619256638_id-0ead7f70-7002-4596-8c3d-b3add2bef880-o-1</OfferRefID>
+          <OwnerCode>TR</OwnerCode>
+          <SelectedOfferItem>
+            <OfferItemRefID>1619256638_id-0ead7f70-7002-4596-8c3d-b3add2bef880-o-1-1</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>1619256638_id-0ead7f70-7002-4596-8c3d-b3add2bef880-o-1-2</OfferItemRefID>
+            <PaxRefID>PT_CHD_1</PaxRefID>
+          </SelectedOfferItem>
+        </SelectedOffer>
+      </SelectedOfferList>
+    </PricedOffer>
+    <ResponseParameters xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CurParameter>
+        <CurCode>EUR</CurCode>
+      </CurParameter>
+    </ResponseParameters>
+  </Request>
+</IATA_OfferPriceRQ>

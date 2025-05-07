@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<History ModuleName="NavitaireNDC213 Plugin">
+<Release Date="20220209" Version="4.2.3.0" Title="First release" Incident="HHOPS-8625" Author="IP">
+<Item Type="">First running release for WFE 4.2</Item>
+</Release>
+</History>

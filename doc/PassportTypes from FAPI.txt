@@ -1,0 +1,13 @@
+switch (PassportType)
+{
+    case enums.APISPassportTypeEnum.APPROVED_ID: return "F";
+    case enums.APISPassportTypeEnum.CREWMEMBER: return "AC";
+    case enums.APISPassportTypeEnum.ID_CARD_A: return "A";
+    case enums.APISPassportTypeEnum.ID_CARD_C: return "C";
+    case enums.APISPassportTypeEnum.ID_CARD_I: return "I";
+    case enums.APISPassportTypeEnum.PASSENGER_PASSPORT: return "P";
+    case enums.APISPassportTypeEnum.PASSPORT_CARD: return "IP";
+    case enums.APISPassportTypeEnum.MILITARY_ID: return "M";
+    default: return "";
+ 
+}

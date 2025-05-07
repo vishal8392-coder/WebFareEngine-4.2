@@ -1,0 +1,580 @@
+openapi: 3.0.1
+info:
+  title: Flight Availability
+  description: Flight Availability API
+  version: "1.0.0"
+servers:
+  - url: "https://apim-shared-acc.azure-api.net/flight-availability/v1/"
+    description: Acceptance
+  - url: "https://apim-shared-prd.azure-api.net/flight-availability/v1/"
+    description: Production
+paths:
+  /flights:
+    get:
+      operationId: GetFlightAvailability
+      security:
+      - bearerAuth: [flight-availability.read, flight-availability.readall]
+      tags:
+       - FlightAvailability
+      summary: Retrieve flight availability for a route
+      parameters:
+      - name: departureAirportCode
+        in: query
+        description: Airportcode for departure airport
+        schema:
+          type: string
+          example: AMS
+        required: true
+      - name: arrivalAirportCode
+        in: query
+        description: Airportcode for arrival airport
+        schema:
+          type: string
+          example: BCN
+        required: true
+      - name: carrierCode
+        in: query
+        description: |
+          The carrier code of the operator (HV/TO). Optional. 
+          If not provided the API will return all flights, HV and TO.
+        schema:
+          type: string
+          example: HV
+      - name: flightNumber
+        in: query
+        description: |
+          Number of the flight (3 or 4 digits). Optional. 
+          If a flightNumber is provided, it is expected that a carrierCode is also provided.
+        schema:
+          type: integer
+          example: 5131
+      - name: departureDate
+        in: query
+        description: |
+          Date / Range to search for availability.
+          The departure date / range  can only be from today and into the future. 
+          Can be a single date or a range yyyy-MM-dd or yyyy-MM-dd/yyyy-MM-dd
+        required: true
+        schema: 
+          type: string
+          example: 2022-09-07 or 2022-09-07/2022-09-21
+      - name: returnDate
+        in: query
+        description: |
+          Optional return date / date-range to search for availability.
+          When specified, response will contain inbound (return) flights for the search parameters.
+          Return date range may overlap (range) but may not start before departureDate.
+          Can be a single date or a range yyyy-MM-dd or yyyy-MM-dd/yyyy-MM-dd.
+        schema: 
+          type: string
+          example: 2022-09-07 or 2022-09-07/2022-09-21          
+      - name: adultCount
+        in: query
+        description: Number of adults.
+        schema:
+          type: integer
+          example: 1
+        required: true
+      - name: childCount
+        in: query
+        description: Number of children.
+        schema:
+          type: integer
+          example: 1
+      - name: infantCount
+        in: query
+        description: Number of infants.
+        schema:
+          type: integer
+          example: 1          
+      - name: fareType
+        in: query
+        description: Type of fare.
+        schema:
+          type: string
+      - name: availabilityType
+        in: query
+        description: Availability type to search for.
+        schema:
+          enum:
+            - Default
+            - Standby
+            - Overbook
+            - NoPricing
+          type: string
+          default: Default
+      - name: brandedFare
+        in: query
+        description: Type of branded fare.
+        schema:
+          enum:
+            - Basic
+            - Plus
+            - Max
+            - All
+          type: string
+          default: Basic
+      - name: loyaltyFilter
+        in: query
+        description: Type of loyalty filter.
+        schema:
+          enum:
+            - Monetary
+            - FlyingBlue
+          type: string
+          default: Monetary
+      - name: collectionMode
+        in: query
+        description: |
+          (Optional) This flag allows you to specify the query mode. If left empty the default will cheapestPerFlight.
+          cheapestPerFlight: This option will retrieve cheapest fare per every flight.
+          cheapestPerDay: This option will retrieve only one flight per day, and the flight will have the cheapest fare on that day.
+        schema:
+          enum:
+            - cheapestPerFlight
+            - cheapestPerDay
+          type: string
+      - name: include
+        in: query
+        description: |
+          Comma delimited list of additional information to include. Possible values:
+            - serviceCharges: Returns all service charges that make up the total amount due.
+        schema:
+          type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlightAvailabilityListEnvelope'
+        400:
+          description: BadRequest, the request is invalid 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /flights/{flightId}/products:
+    get:
+      operationId: GetProductAvailability
+      security: 
+      - bearerAuth: [product-availability.read]
+      tags:
+      - ProductAvailability
+      summary: Get product availability for a specific flight
+      parameters:
+      - name: flightId
+        in: path
+        description: ID of the flight
+        required: true
+        schema:
+          type: string
+      - name: brandedFare
+        in: query
+        description: Type of branded fare.
+        schema:
+          enum:
+            - Basic
+            - Plus
+            - Max
+          type: string
+          default: Basic
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductAvailabilityListEnvelope'
+        400:
+          description: BadRequest, the request is invalid 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'      
+      
+components:
+  schemas:
+    ProductAvailabilityListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Product availability for a given flight.
+          items:
+            $ref: '#/components/schemas/ProductAvailability'
+      
+    ProductAvailability:
+      type: object
+      required:
+        - code
+        - availabilityCount
+        - price
+      properties:
+        code:
+          type: string
+          description: Code representing the product
+        description:
+          type: string
+          description: Description of the product
+        price:
+          type: object
+          $ref: '#/components/schemas/Price'
+          description: Price of the product
+        availabilityCount:
+          type: integer
+          description: Count available of the product
+
+    FlightAvailabilityListEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Flight availability for a given route.
+          items:
+            $ref: '#/components/schemas/FlightAvailability'
+
+    FlightAvailability:
+      type: object
+      required:
+        - flightId
+        - departureAirportCode
+        - arrivalAirportCode 
+        - scheduledTimeDeparture 
+        - scheduledTimeArrival
+        - connectingAirportCodes 
+        - legs 
+        - flightNumber 
+        - carrierCode 
+        - availableFares
+      properties:
+        flightId:
+          type: string
+          description: Identifier for this flight to be used during the booking flow.
+          example: "AMSBCN20230525HV5131"      
+        departureAirportCode:
+          type: string
+          description: Airport code of the departure airport.
+          example: "AMS"
+        arrivalAirportCode:
+          type: string
+          description: Airport code of the arrival airport.
+          example: "BCN"
+        connectingAirportCodes:
+          type: array
+          description: Airport codes for stops, exluding departure and arrival airports
+          items:
+            type: string
+            example: ["AMS", "EIN"]                      
+        legs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Leg'
+        scheduledTimeDeparture:
+          type: string
+          format: date-time
+          example: 2022-09-08T19:24+02:00
+          description: Local departure date time.
+        scheduledTimeArrival:
+          type: string
+          format: date-time
+          example: 2022-09-08T22:32+02:00
+          description: Local arrival date time.
+        carrierCode:
+          type: string
+          description: HV or TO.
+        flightNumber: 
+          type: integer
+          description: Number of the flight.
+          example: 6324   
+        flightDuration:
+          type: string
+          description: Total duration of the flight in hours:minutes.
+          example: "01:30"    
+        aircraftType:
+          type: string
+          description: Type of the aircraft.
+          example: 73H  
+        availableFares:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fare'                               
+
+    Leg:
+      type: object
+      required:
+        - legId
+        - departureAirportCode
+        - arrivalAirportCode
+        - scheduledTimeDeparture
+        - scheduledTimeArrival
+      properties:
+        legId:
+          type: string
+          example: FNCORY20210907TO3459
+        departureAirportCode:
+          type: string
+          example: FNC
+        arrivalAirportCode:
+          type: string
+          example: ORY
+        scheduledTimeDeparture:
+          type: string
+          format: date-time
+          description: format is yyyy-MM-dd HH:mm:ssK
+          example: 2021-09-10 09:12:00+01:00
+        scheduledTimeArrival:
+          type: string
+          format: date-time
+          description: format is yyyy-MM-dd HH:mm:ssK
+          example: 2021-09-10 09:12:00+01:00
+
+    Fare:
+      type: object
+      required:
+        - passengerType
+        - brandedFare
+        - fareClass
+        - fareCode
+        - availabilityCount
+        - price
+        - fareCategory
+      properties:
+        passengerType: 
+          enum:
+            - Adult
+            - Child
+            - Infant
+          type: string
+          description: Adult, Child of Infant passenger      
+        brandedFare: 
+          type: string
+          description: The product class of the fare
+          example: Basic, Plus, Max          
+        fareClass:
+          type: string
+          description: The class of service of the fare
+        fareCode:
+          type: string
+          description: The fare basis code
+        availabilityCount:
+          type: integer
+          description: How many seats are available          
+        price:
+          type: object
+          $ref: '#/components/schemas/PriceBreakDown'
+          description: The price break-down for the fare
+        fareCategory:
+          type: string
+          description: A string identifying the category of the fare. 
+          enum:
+          - LowFare
+          - RegularFare
+          - PromoFare
+
+    PriceBreakDown:
+      type: object
+      required:
+        - baseFare
+        - taxFeeTotal
+      properties:
+        baseFare:
+          type: object
+          $ref: '#/components/schemas/Price'
+          description: The base fare without tax fees
+        taxFeeTotal:
+          type: object
+          $ref: '#/components/schemas/Price'
+          description: Tax fee total for the fare price
+        serviceCharges:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceCharge'
+          description: Breakdown of all the service charges, only included with include=serviceCharges.
+
+    ServiceCharge:
+      required:
+        - amount
+        - chargeType
+        - chargeCode
+        - currency
+        - chargeDetails
+      type: object
+      properties:
+        currency:
+          type: string
+          description: A string identifying the currency, e.g. 'EUR'.
+        amount:
+          type: number
+          format: decimal
+          description: Amount charged for the service in the provided currency.
+        chargeType:
+          type: string
+          description: A string identifying the type of charge. 
+          enum:
+          - FarePrice
+          - IncludedTax
+          - Tax
+          - ServiceCharge
+          - Other
+        chargeCode:
+          type: string
+          description: A string identifying the charge.
+          example: 5B15
+        chargeDetails:
+          type: string
+          description: Additional details of the charge.
+          example: 5BAGS 15KG
+
+    Price:
+      type: object
+      required:
+        - amount
+        - currencyCode
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the currency provided.
+        currencyCode:
+          type: string
+          description: The currency type for example 'EUR' or 'FBP'
+
+    ParameterValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/parameter-validation-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/parameter-validation-error
+        title: 
+          type: string 
+          example: One or more parameter values are not valid.
+        status: 
+          type: integer 
+          example: 400
+        invalid-parameters:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: include
+              reason:
+                type: string
+                example: must be a positive integer greater than 1.
+      required:
+        - type
+
+    Unauthorized:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/unauthorized
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/unauthorized
+        title: 
+          type: string 
+          example: No valid authentication credentials for requested resource.
+        status: 
+          type: integer 
+          example: 401
+      required:
+        - type
+
+    NotFound:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/not-found
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/not-found
+        title: 
+          type: string 
+          example: The session with {sessionId} can not be found. 
+        status: 
+          type: integer 
+          example: 404
+      required:
+        - type
+
+    Forbidden:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/forbidden
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/forbidden
+        title: 
+          type: string 
+          example: No valid scope present for requested resource.
+        status: 
+          type: integer 
+          example: 403
+      required:
+        - type
+  
+    InternalServerError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/internal-server-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/internal-server-error
+        title: 
+          type: string 
+          example: Internal Server Error.
+        status: 
+          type: integer 
+          example: 500
+        operationId:
+          type: string
+          example: fb05cc4403a30845aacabdcbf6b4f224
+      required:
+        - type
+        - operationId 
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

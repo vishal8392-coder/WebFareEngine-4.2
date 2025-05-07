@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<History ModuleName="AirArabiaONEAPI Plugin">
+<Release Date="20240509" Version="4.2.4.0" Title="First release" Incident="HHOPS-11745" Author="IP">
+<Item Type="">First running release for WFE 4.2 with Flyadeal (F3)</Item>
+</Release>
+</History>

@@ -1,0 +1,1063 @@
+<IATA_OfferPriceRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-17T08:10:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0414534689</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0414534689</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T11:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>BER</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>723</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T10:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>BER</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg993834816</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg993834816</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T01:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>722</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T15:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATH</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0414534689-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T11:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>BER</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-17T08:10:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0414534689-leg1</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T16:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATH</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T07:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATH</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg993834816-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T01:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T10:20:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>BER</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg993834816-leg1</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T08:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATH</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0414534689-leg0</DatedOperatingLegRefID>
+          <DatedOperatingLegRefID>seg0414534689-leg1</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0414534689</DatedOperatingSegmentId>
+          <Duration>PT14H50M</Duration>
+          <OperatingCarrierFlightNumberText>723</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg993834816-leg0</DatedOperatingLegRefID>
+          <DatedOperatingLegRefID>seg993834816-leg1</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg993834816</DatedOperatingSegmentId>
+          <Duration>PT15H15M</Duration>
+          <OperatingCarrierFlightNumberText>722</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl0414534689</PaxJourneyID>
+          <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+        </PaxJourney>
+        <PaxJourney>
+          <PaxJourneyID>fl993834816</PaxJourneyID>
+          <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+        <Pax>
+          <PaxID>PT_CHD_1</PaxID>
+          <PTC>CHD</PTC>
+        </Pax>
+        <Pax>
+          <PaxID>PT_INF_1</PaxID>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <PTC>INF</PTC>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0414534689</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0414534689</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg993834816</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg993834816</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>Z0CCOHA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc0744751148</PriceClassID>
+        </PriceClass>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>C0CCOA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc1688187498</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+      <ServiceDefinitionList>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Pumpkin Stew with Multigrain </DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Pumpkin Stew with Multigrain </Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>G</RFIC>
+          <RFISC>02C</RFISC>
+          <ServiceCode>VGML</ServiceCode>
+          <ServiceDefinitionID>def01518003405</ServiceDefinitionID>
+        </ServiceDefinition>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Check-in Baggage 30kg</DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Check-in Baggage 30Kg</Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>C</RFIC>
+          <RFISC>0C5</RFISC>
+          <ServiceCode>BG30</ServiceCode>
+          <ServiceDefinitionAssociation>
+            <BaggageAllowanceRef>
+              <BaggageAllowanceRefID>bag431780178</BaggageAllowanceRefID>
+            </BaggageAllowanceRef>
+          </ServiceDefinitionAssociation>
+          <ServiceDefinitionID>def0132042235</ServiceDefinitionID>
+        </ServiceDefinition>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Nutty Korma with Basmati Rice</DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Nutty Korma with Basmati Rice</Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>G</RFIC>
+          <RFISC>0HG</RFISC>
+          <ServiceCode>VJML</ServiceCode>
+          <ServiceDefinitionID>def02010508125</ServiceDefinitionID>
+        </ServiceDefinition>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Chicken Potato Chowder</DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Chicken Potato Chowder</Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>G</RFIC>
+          <RFISC>0HD</RFISC>
+          <ServiceCode>MH05</ServiceCode>
+          <ServiceDefinitionID>def00924891040</ServiceDefinitionID>
+        </ServiceDefinition>
+      </ServiceDefinitionList>
+    </DataLists>
+    <PricedOffer xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <JourneyOverview>
+        <JourneyPriceClass>
+          <PaxJourneyRefID>fl0414534689</PaxJourneyRefID>
+          <PriceClassRefID>pc0744751148</PriceClassRefID>
+        </JourneyPriceClass>
+        <JourneyPriceClass>
+          <PaxJourneyRefID>fl993834816</PaxJourneyRefID>
+          <PriceClassRefID>pc1688187498</PriceClassRefID>
+        </JourneyPriceClass>
+      </JourneyOverview>
+      <OfferExpirationTimeLimitDateTime>2024-05-02T15:28:59.8082879Z</OfferExpirationTimeLimitDateTime>
+      <OfferID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed</OfferID>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>Z0CCOHA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+            <PriceClassRefID>pc0744751148</PriceClassRefID>
+            <RBD>
+              <RBD_Code>Z</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">1815.00</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">9.87</Amount>
+              <DescText>Airport Security Charge (Domestic/International)</DescText>
+              <DesigText>DE</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">56.91</Amount>
+              <DescText>Air Transport Tax (Domestic/International)</DescText>
+              <DesigText>OY</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">9.85</Amount>
+              <DescText>Passenger Service Charge -Intl.</DescText>
+              <DesigText>RA</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">1891.63</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-1</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">1815.00</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">9.87</Amount>
+            <DescText>Airport Security Charge (Domestic/International)</DescText>
+            <DesigText>DE</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">56.91</Amount>
+            <DescText>Air Transport Tax (Domestic/International)</DescText>
+            <DesigText>OY</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">9.85</Amount>
+            <DescText>Passenger Service Charge -Intl.</DescText>
+            <DesigText>RA</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">1891.63</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl0414534689</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>svc015028919</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-2</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg0414534689-leg0</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def01518003405</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-BERATH-TR723-PT_ADT_1-VGML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-3</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg0414534689-leg1</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def01518003405</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-ATHSIN-TR723-PT_ADT_1-VGML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-4</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <PaxSegmentReferences>
+                  <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+                </PaxSegmentReferences>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def0132042235</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-BERSIN-TR723-PT_ADT_1-BG30</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>Z0CCOHA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+            <PriceClassRefID>pc0744751148</PriceClassRefID>
+            <RBD>
+              <RBD_Code>Z</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">1815.00</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">9.87</Amount>
+              <DescText>Airport Security Charge (Domestic/International)</DescText>
+              <DesigText>DE</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">56.91</Amount>
+              <DescText>Air Transport Tax (Domestic/International)</DescText>
+              <DesigText>OY</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">9.85</Amount>
+              <DescText>Passenger Service Charge -Intl.</DescText>
+              <DesigText>RA</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">1891.63</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-5</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">1815.00</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">9.87</Amount>
+            <DescText>Airport Security Charge (Domestic/International)</DescText>
+            <DesigText>DE</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">56.91</Amount>
+            <DescText>Air Transport Tax (Domestic/International)</DescText>
+            <DesigText>OY</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">9.85</Amount>
+            <DescText>Passenger Service Charge -Intl.</DescText>
+            <DesigText>RA</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">1891.63</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl0414534689</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>svc049408671</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-6</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg0414534689-leg0</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def01518003405</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-BERATH-TR723-PT_CHD_1-VGML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-7</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg0414534689-leg1</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def01518003405</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-ATHSIN-TR723-PT_CHD_1-VGML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-8</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <PaxSegmentReferences>
+                  <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+                </PaxSegmentReferences>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def0132042235</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-BERSIN-TR723-PT_CHD_1-BG30</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>Z0CCOHA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0414534689</PaxSegmentRefID>
+            <PriceClassRefID>pc0744751148</PriceClassRefID>
+            <RBD>
+              <RBD_Code>Z</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_INF_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">51.00</BaseAmount>
+            <TotalAmount CurCode="EUR">51.00</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-9</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">51.00</BaseAmount>
+          <TotalAmount CurCode="EUR">51.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl0414534689</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_INF_1</PaxRefID>
+          <ServiceID>svc011739754</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>C0CCOA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+            <PriceClassRefID>pc1688187498</PriceClassRefID>
+            <RBD>
+              <RBD_Code>C</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">829.00</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">7.22</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">5.35</Amount>
+              <DescText>Aviation Levy</DescText>
+              <DesigText>OP</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">0.50</Amount>
+              <DescText>Passenger Service Charge -Intl.</DescText>
+              <DesigText>RA</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">31.03</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">873.10</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-10</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">829.00</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">7.22</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">5.35</Amount>
+            <DescText>Aviation Levy</DescText>
+            <DesigText>OP</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">0.50</Amount>
+            <DescText>Passenger Service Charge -Intl.</DescText>
+            <DesigText>RA</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">31.03</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">873.10</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl993834816</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>svc1676406546</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-11</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg993834816-leg0</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def02010508125</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-SINATH-TR722-PT_ADT_1-VJML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-12</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg993834816-leg1</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def00924891040</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-ATHBER-TR722-PT_ADT_1-MH05</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-13</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <PaxSegmentReferences>
+                  <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+                </PaxSegmentReferences>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def0132042235</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>s-SINBER-TR722-PT_ADT_1-BG30</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>C0CCOA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+            <PriceClassRefID>pc1688187498</PriceClassRefID>
+            <RBD>
+              <RBD_Code>C</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">829.00</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">7.22</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">5.35</Amount>
+              <DescText>Aviation Levy</DescText>
+              <DesigText>OP</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">0.50</Amount>
+              <DescText>Passenger Service Charge -Intl.</DescText>
+              <DesigText>RA</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">31.03</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">873.10</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-14</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">829.00</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">7.22</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">5.35</Amount>
+            <DescText>Aviation Levy</DescText>
+            <DesigText>OP</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">0.50</Amount>
+            <DescText>Passenger Service Charge -Intl.</DescText>
+            <DesigText>RA</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">31.03</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">873.10</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl993834816</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>svc1672338692</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-15</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg993834816-leg0</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def02010508125</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-SINATH-TR722-PT_CHD_1-VJML</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-16</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <DatedOperatingLegRef>
+                  <DatedOperatingLegRefID>seg993834816-leg1</DatedOperatingLegRefID>
+                </DatedOperatingLegRef>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def00924891040</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-ATHBER-TR722-PT_CHD_1-MH05</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-17</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">0.00</BaseAmount>
+          <TotalAmount CurCode="EUR">0.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <ServiceDefinitionRef>
+              <OfferFlightAssociations>
+                <PaxSegmentReferences>
+                  <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+                </PaxSegmentReferences>
+              </OfferFlightAssociations>
+              <ServiceDefinitionRefID>def0132042235</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>s-SINBER-TR722-PT_CHD_1-BG30</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>4</CabinTypeCode>
+              <CabinTypeName>Economy Premium</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>C0CCOA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg993834816</PaxSegmentRefID>
+            <PriceClassRefID>pc1688187498</PriceClassRefID>
+            <RBD>
+              <RBD_Code>C</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_INF_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">51.00</BaseAmount>
+            <TotalAmount CurCode="EUR">51.00</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-e49d80c9-22fa-4dd6-b954-33e196566fed-18</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">51.00</BaseAmount>
+          <TotalAmount CurCode="EUR">51.00</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl993834816</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_INF_1</PaxRefID>
+          <ServiceID>svc1671468348</ServiceID>
+        </Service>
+      </OfferItem>
+      <OwnerCode>TR</OwnerCode>
+      <TotalPrice>
+        <TotalAmount CurCode="EUR">5631.46</TotalAmount>
+      </TotalPrice>
+    </PricedOffer>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">a480c19f-76d8-411f-a8e4-e88e299b0fb0</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T15:13:59.8510629Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+</IATA_OfferPriceRS>

@@ -1,0 +1,2357 @@
+openapi: 3.0.1
+info:
+  title: Shopping
+  description: Shopping API.
+  version: "1.0.0"
+servers:
+  - url: "https://apim-shared-acc.azure-api.net/shopping/v1/"
+    description: Acceptance
+  - url: "https://apim-shared-prd.azure-api.net/shopping/v1/"
+    description: Production
+paths:
+  /sessions:
+    post:
+      operationId: StartShoppingSession
+      security:
+        - bearerAuth: [shopping-session.write]
+      summary: Creates a session
+      parameters:
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSession'
+        required: true
+      responses:
+        201:
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, include or channel claim is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}:
+    get:
+      operationId: GetShoppingSession
+      security:
+        - bearerAuth: [shopping-session.read]
+      summary: Gets a session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: |
+            Comma delimited list of additional information to include. Possible values:
+              - contact: The contact of the shopping session. (Requi red scope: shopping-session.contact.read)
+              - corporateinformation: The corporate information in the shopping session (Required scope: shopping-session.booking.readwrite)
+              - financialSummary: The sum containing balance, points balance and voucher. (Required scope: shopping-session.financial-summary.read)
+              - detailedSummary: A summary of prices, flights, passengers and products in the shopping session (Required scope: shopping-session.booking.readwrite)
+              - flights: The flights present in the shopping session. (Required scope: shopping-session.booking.readwrite)
+              - passengers: The passengers present in the shopping session (Required scope: shopping-session.booking.readwrite)
+              - pricebreakdown: The complete price breakdown of the booking in the shopping session (Required scope: shopping-session.price-breakdown.read)
+              - products: The products added to the shopping session (Required scope: shopping-session.booking.readwrite)
+              - productAvailability: The product availability for all product categories if no other category is included (Required scope: shopping-session.booking.readwrite)
+                    the below product categories can be included (without having to include productAvailability)
+                - cabinluggageProducts: The availability of cabinluggage products
+                - holdluggageProducts: The availability of holdluggage products
+                - flexibilityProducts: The availability of flex products
+                - medicalProducts: The availability of medical products
+                - equipmentProducts: The availability of equipment products
+              - seats: The selected seats on the shopping session, contains a record for each flight/passenger combination (Required scope: shopping-session.booking.readwrite)
+        schema:
+          type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, include is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+    delete:
+      operationId: EndShoppingSession
+      security:
+        - bearerAuth: [shopping-session.read]
+      summary: End a session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      responses:
+        204:
+          description: No Content
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  
+  /sessions/{sessionId}/flights:
+    post:
+      operationId: SelectFlights
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Select the given flights and adds them to the shopping session. Removes flights that are no longer selected. Returns updated session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectFlightsRequest'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, requested flight is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      operationId: ChangeFlights
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Change flights on the booking.
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ChangeFlightRequest'
+      responses:
+        200:
+          description: |
+            Session with the following possible warnings:
+              - The seat assignment failed for passenger {passengerNumber} {lastname} on flight {flightnumber}{carrierCode}. Please check if requested seats are suitable for your seat assignment request.
+               - It is no longer allowed to change the seat selection for this booking.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, requested flight is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      operationId: CancelFlights
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Cancels the booking and removes all the flights on the shopping session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      - name: passengerNumbers
+        in: query
+        required: false
+        description: |
+          Passenger numbers for which the flight should be removed
+          This can be an array or a comma separated string. 
+          If the array or list is empty, the flight will be removed from all passengers.
+        schema:
+          type: array
+          items:
+            type: integer
+            format: short
+            example: ["0", "2"]
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, given flights are incorrect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'  
+  /sessions/{sessionId}/flights/{flightId}:
+    delete:
+      operationId: CancelFlight
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Cancel the given flight in the shopping session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      - name: flightId
+        in: path
+        description: ID of the flight to get available seats for
+        required: true
+        schema: 
+          type: string
+      - name: passengerNumbers
+        in: query
+        required: false
+        description: |
+          Passenger numbers for which the flight should be removed
+          This can be an array or a comma separated string. 
+          If the array or list is empty, the flight will be removed from all passengers.
+        schema:
+          type: array
+          items:
+            type: integer
+            format: short
+            example: ["0", "2"]
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, given flights are incorrect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/flights/{flightId}/seats:
+    get:
+      operationId: GetSeats
+      security:
+        - bearerAuth: [shopping-session.read]
+      summary: Gets available seats for a flight on the booking
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: flightId
+        in: path
+        description: ID of the flight to get available seats for
+        required: true
+        schema: 
+          type: string
+      - name: availableSeatsOnly
+        in: query
+        description: Set to false to get all seats, default true
+        example: true
+        schema:
+          type: boolean
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeatsEnvelope'
+        400:
+          description: BadRequest, include is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/seats:
+    post:
+      operationId: AssignSeats
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Adds or removes one or more seat assignments to the shopping session and returns updated session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/SelectSeatsRequest'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, requested flight is not valid. 
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/passengers:
+    post:
+      operationId: UpdatePassengers
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Updates the passengers for all flights in the session before the booking is created.
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePassengersRequest'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, passengers details are invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      operationId: ChangePassengers
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Updates the passengers for all flights in the session after the booking is created.
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassengersRequest'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, passengers details are invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/primary-contact:
+      post:
+        operationId: UpdatePrimaryContact
+        security:
+          - bearerAuth: [shopping-session.booking.readwrite]
+        summary: Updates the primary contact for all flights in the session.
+        parameters:
+        - name: sessionId
+          in: path
+          description: ID of the session
+          required: true
+          schema: 
+            type: string
+        - name: include
+          in: query
+          description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+          schema:
+            type: string
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactUpdate'
+        responses:
+          200:
+            description: Success
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/SessionEnvelope'
+          400:
+            description: BadRequest, contact details are invalid
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ParameterValidationError'
+          401:
+            description: Unauthorized, Authentication credentials required for requested resource were missing.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Unauthorized'
+          403:
+            description: Forbidden, required scope is missing. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/Forbidden'
+          404:
+            description: Not Found, session is not found. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/NotFound'
+          500:
+            description: InternalServerError, something unexpected went wrong on the server.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/InternalServerError'                 
+  /sessions/{sessionId}/secondary-contact:
+    post:
+      operationId: UpdateSecondaryContact
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Updates the secondary contact for all flights in the session.
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactUpdate'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, contact details are invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      operationId: DeleteSecondaryContact
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: Delete the secondary contact for all flights in the session.
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/products:
+    post:
+      operationId: UpdateProducts
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite, shopping-session.productnote.readwrite]
+      summary: Update products for passengers in a session
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProductsRequest'
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        400:
+          description: BadRequest, Product is invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'    
+  /sessions/{sessionId}/products/{productCode}:
+    delete:
+      operationId: DeleteProduct
+      security:
+        - bearerAuth: [shopping-session.booking.readwrite]
+      summary: |
+        Removes a product from passengers in the shopping session and returns the updated session
+        Removing a product can only be done if the booking is new and not committed
+      parameters:
+      - name: sessionId
+        in: path
+        description: ID of the session
+        required: true
+        schema: 
+          type: string
+      - name: productCode
+        in: path
+        description: Product code of the product to be removed
+        required: true
+        schema: 
+          type: string
+      - name: passengerNumbers
+        in: query
+        required: false
+        description: |
+          Passenger numbers for which the product should be removed
+          This can be an array or a comma separated list. 
+          If the array or list is empty, the product will be removed from all passengers.
+        schema:
+          type: array
+          items:
+            type: integer
+            format: short
+            example: ["0", "2"]
+      - name: flightIds
+        in: query
+        required: false
+        description: |
+          Flight ids for which the product should be removed
+          This can be an array or a comma separated list. 
+          If the array or list is empty,the product will be removed from all flights.
+        schema:
+          type: array
+          items:
+            type: string
+            example: ["AMSALC20230202HV6512", "ALCAMS20230202HV6577"]
+      - name: include
+        in: query
+        description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+        schema:
+          type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Not Found, session or product is not found. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sessions/{sessionId}/external-booking-reference:
+      post:
+        operationId: UpdateExternalBookingReference
+        security:
+          - bearerAuth: [shopping-session.external-booking-reference.write]
+        summary: Add an external booking reference to the booking.
+        parameters:
+        - name: sessionId
+          in: path
+          description: ID of the session
+          required: true
+          schema: 
+            type: string
+        - name: include
+          in: query
+          description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+          schema:
+            type: string
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalBookingReference'
+        responses:
+          200:
+            description: Success
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/SessionEnvelope'
+          400:
+            description: BadRequest, contact details are invalid
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ParameterValidationError'
+          401:
+            description: Unauthorized, Authentication credentials required for requested resource were missing.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Unauthorized'
+          403:
+            description: Forbidden, required scope is missing. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/Forbidden'
+          404:
+            description: Not Found, session is not found. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/NotFound'
+          500:
+            description: InternalServerError, something unexpected went wrong on the server.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/InternalServerError'  
+  /sessions/{sessionId}/corporate-information:
+      post:
+        operationId: UpdateCorporateInformation
+        security:
+          - bearerAuth: [shopping-session.booking.readwrite]
+        summary: Add corporate info to the booking
+        parameters:
+        - name: sessionId
+          in: path
+          description: ID of the session
+          required: true
+          schema: 
+            type: string
+        - name: include
+          in: query
+          description: Optional comma delimited list of additional information to include. (See GetShoppingSession)
+          schema:
+            type: string
+        requestBody:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CorporateInformation'
+        responses:
+          200:
+            description: Success
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/SessionEnvelope'
+          400:
+            description: BadRequest, contact details are invalid
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ParameterValidationError'
+          401:
+            description: Unauthorized, Authentication credentials required for requested resource were missing.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Unauthorized'
+          403:
+            description: Forbidden, required scope is missing. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/Forbidden'
+          404:
+            description: Not Found, session is not found. 
+            content:
+              application/json: 
+                schema:
+                  $ref: '#/components/schemas/NotFound'
+          500:
+            description: InternalServerError, something unexpected went wrong on the server.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/InternalServerError'                  
+       
+  /branded-fare:
+      get:
+        operationId: GetBrandedFare
+        summary: Get branded fare information
+        parameters:
+        - name: bookingDate
+          in: query
+          description: The booking date, formatted as yyyy-MM-dd. Optional. When nothing is entered today's date will be used.
+          schema: 
+            type: string
+            example: 2024-04-03
+        responses:
+          200:
+            description: Success
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/BrandedFareEnvelope'
+          401:
+            description: Unauthorized, Authentication credentials required for requested resource were missing.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Unauthorized'
+          500:
+            description: InternalServerError, something unexpected went wrong on the server.
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/InternalServerError'
+ 
+components:
+  schemas:
+    CreateSession:
+      type: object
+      properties:
+        bookingReference: 
+          type: string
+          description: (Optional) The booking reference of a committed booking, combination of six letters and/or numbers.
+        signature: 
+          type: string
+          description: (Optional) Signature. Requires scope 'shopping-session.signature.write'.
+ 
+    Session:
+      type: object
+      required:
+        - sessionId
+      description: Current shopping session. 
+      properties:
+        sessionId:
+          type: string
+          description: A string identifying the created session.
+        bookingReference: 
+          type: string
+          description: The booking reference of a committed booking, combination of six letters and/or numbers.
+        parentBookingReference: 
+          type: string
+          description: The booking reference of the parent booking, only available if the booking was previously divided, combination of six letters and/or numbers.
+        externalBookingReference:
+          description: The external booking reference of a booking, will always be returned if it has been added to the booking.
+          $ref: '#/components/schemas/ExternalBookingReference'
+        financialSummary:
+          description: Financial summary, only included with include=financialSummary.
+          $ref: '#/components/schemas/FinancialSummary'
+        primaryContact: 
+          description: Primary contact in the session, only included with include=contact.
+          $ref: '#/components/schemas/Contact'
+        secondaryContact: 
+          description: Secondary contact in the session, only included with include=contact.
+          $ref: '#/components/schemas/Contact'
+        flights: 
+          type: array
+          description: A list of flights in the session, only included with include=flights, include=productAvailability, include=seats or include=seatAvailability.
+          items:
+            $ref: '#/components/schemas/SelectedFlight'
+        passengers:
+          type: array
+          description: A list of passengers in the session, only included with include=passengers.
+          items:
+            $ref: '#/components/schemas/Passenger'
+        products:
+          type: array
+          description: A list of products in the session, only included with include=products.
+          items:
+            $ref: '#/components/schemas/SelectedProduct'
+        priceBreakdown:
+          type: array
+          description: The list of service charges that make up the financial summary, only included with include=pricebreakdown.
+          items:
+            $ref: '#/components/schemas/ServiceCharge'
+        corporateInformation: 
+          description: Corporate information in the session, only included with include=corporateinformation.
+          $ref: '#/components/schemas/CorporateInformation'
+        warnings:
+          type: array
+          description: A list of warning messages which can be included in the response for the some operations, see operation descriptions for possible warnings
+          items:
+            type: string
+
+    SessionEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Session'
+
+    BrandedFareEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/BrandedFare'
+
+    BrandedFare:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Identifier of the branded fare, e.g. Basic, Plus, Max
+        includedProducts:
+          type: array
+          items:
+            $ref: '#/components/schemas/IncludedProduct'
+        additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+    
+    IncludedProduct:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Identifier of the product, e.g. HLUG, 5B20
+        description: 
+          type: string
+          description: Description of the included product
+
+    AdditionalInformation:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the additional information, e.g. Seats
+        description: 
+          type: string
+          description: Description of the additional information
+
+    SeatsEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/FlightSeatAvailability'
+
+    FlightSeatAvailability:
+      type: object
+      required:
+      - aircraftType
+      - seats
+      properties:
+        aircraftType:
+          type: string
+          description: Type of aircraft
+          example: 72B
+        seats:
+          type: array
+          items: 
+            $ref: '#/components/schemas/Seat'
+        legend:
+          type: array
+          description: Legend to be used with the seatmap. It contains to and from prices for each seat type in the Seats array.  
+          items: 
+            $ref: '#/components/schemas/SeatLegend'
+
+    SeatLegend:
+      type: object
+      properties:
+        seatType:
+          description: Type of seat, corresponds to seats in the seamap. Only seat types that are in the seatmap are returned in the legend.
+          $ref: '#/components/schemas/SeatType'
+        lowestPrice:
+          description: the lowest price for this seat type. It is NULL when the seat is free.
+          $ref: '#/components/schemas/Price'
+        highestPrice:
+          description: the highest price for this seat type. It is NULL when the seat is free.
+          $ref: '#/components/schemas/Price'
+
+    Seat:
+      type: object
+      description: seat that is available on a flight
+      properties: 
+        seatReference: 
+          type: string
+          example: 12CY
+          description: Seat reference
+        seatDesignator:
+          type: string
+          example: 12C
+          description: Seat designator
+        seatStatus:
+          enum:
+            - Open
+            - Unavailable
+            - Reserved
+            - CheckedIn
+            - Restricted
+            - ReservedForPNR
+          type: string
+          description: Status of the seat, seats with status Open are bookable
+        seatClass:
+          type: string
+          example: Economy
+          description: Class of the seat
+        seatProperties: 
+          $ref: '#/components/schemas/SeatProperties'
+        seatPosition: 
+          $ref: '#/components/schemas/SeatPosition'
+        seatType:
+          description: Type of seat, corresponds to a seatmap legend record.
+          $ref: '#/components/schemas/SeatType'
+        price:
+          $ref: '#/components/schemas/Price'
+
+    SeatPosition:
+      type: object
+      required:
+      - x
+      - y
+      properties:
+        x:
+          type: integer
+          example: 4
+          description: X coordinate of the seat
+        y:
+          type: integer
+          example: 3
+          description: Y coordinate of the seat
+
+    SeatProperties:
+      type: object
+      required:
+        - isAisleSeat
+        - isMiddleSeat
+        - isWindowSeat
+        - isWingSeat
+        - isEmergencyExit
+        - isFirstRow
+        - hasExtraLegRoom
+        - unaccompaniedMinorAllowed
+        - childAllowed
+      properties:
+        isAisleSeat:
+          type: boolean
+        isMiddleSeat:
+          type: boolean
+        isWindowSeat:
+          type: boolean
+        isWingSeat:
+          type: boolean             
+        isEmergencyExit:
+          type: boolean
+        isFirstRow:
+          type: boolean
+        hasExtraLegRoom:
+          type: boolean
+        unaccompaniedMinorAllowed:
+          type: boolean
+        childAllowed:
+          type: boolean
+
+    SeatType:
+      type: string          
+      description: Type of seat
+      enum:
+        - Standard
+        - Upfront
+        - ExtraLegSpace
+        - FirstRow
+        - Unavailable
+
+    SelectedSeat:
+      required:
+        - passengerNumber
+      type: object
+      description: Seat that has been selected for a passenger.
+      properties:
+        passengerNumber:
+          type: integer
+          format: short
+          example: 1
+        seatReference:
+          type: string
+          description: Identifier of the seat selected.
+          example: 12CY
+        seatDesignator:
+          type: string
+          example: 12C
+          description: Seat designator
+        isSeatSelectAllowed:
+          type: boolean
+          description: Boolean decribing whether this passenger is allowed to select a seat at this time.
+
+    SelectSeatsRequest:
+      required:
+        - flightId
+        - passengerSeats
+      description: Assign and/or unassign seat requests for a flight
+      type: object
+      properties:
+        flightId:
+          type: string
+          description: Identifier of the flight selected
+          example: AMSALC20230323HV6701
+        seats:
+          type: array
+          items:
+            $ref: '#/components/schemas/SelectSeatRequest'
+            description: Change seat selection for each passenger in the array. PassengerNumbers that are not sent have their seat unchanged.
+         
+    SelectSeatRequest:
+      required:
+        - passengerNumber
+      type: object
+      description: Seat to be selected for a passenger.
+      properties:
+        passengerNumber:
+          type: integer
+          format: short
+          example: 1
+        seatReference:
+          type: string
+          description: Identifier of the seat selected, leave empty to unassign a seat.
+          example: 12CY
+ 
+    ContactUpdate:
+      required:
+      - email
+      - gender
+      - language
+      - firstName
+      - lastName
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/Contact'
+
+    Contact:
+      type: object
+      properties: 
+        firstName: 
+          type: string
+          example: John
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        lastName:
+          type: string
+          example: Doe
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.)
+        gender:
+          type: string
+          example: Male
+          description: Gender of the contact (Male or Female)
+        language: 
+          type: string
+          example: nl-NL
+          description: Culture code of the language used for communication.
+        email: 
+          type: string
+          example: JohnDoe@Test.com
+          description: Email address of the contact of the shopping session.
+        phoneNumber:
+          type: string
+          example: 31612345678
+          description: (Optional) Phone number of the contact (either mobilePhoneNumber or phoneNumber has to be set)
+        mobilePhoneNumber:
+          type: string
+          example: 31612345678
+          description: (Optional) Mobile phone number of the contact (either mobilePhoneNumber or phoneNumber has to be set)
+        companyName:
+          type: string
+          example: Transavia
+          description: (Optional) Company name of the contact
+        sendBookingConfirmationEmail:
+          type: boolean
+          example: true
+          description: (Optional) Indicates if the booking confirmation email should be sent to the contact
+
+    FinancialSummary:
+      type: object
+      required:
+        - balanceDue
+        - total
+      properties:
+        currency:
+          type: string
+          description: A string identifying the currency, e.g. 'EUR'.
+        balanceDue:
+          type: number
+          format: decimal
+          description: Total amount still due for payment.
+        total: 
+          type: number
+          format: decimal
+          description: Total amount of the shopping session.
+        pointsBalanceDue:
+          type: integer
+          description: FlyingBlue points balance
+        totalPoints:
+          type: integer
+          description: Total amount of shopping session in FlyingBlue totalPoints
+
+    ChangeFlightRequest:
+      type: object
+      description: Request to change a flight. FareCode and FareClass are only required when a new flight is being added to the booking. 
+      allOf:
+      - $ref: '#/components/schemas/Flight'
+      required:
+        - flightId
+      properties:
+        passengerNumbers:
+          type: array
+          description: >
+            If the flight was booked:
+            - sending in an empty list will cancel that flight for all passengers
+            - sending in a partial list will split the booking and cancel that flight for the given subset of passengers 
+            - sending in all passengers will result in no changes
+            If the flight was not booked:
+            - sending in an empty list result in no changes
+            - sending in a partial list will split the booking and add that flight for the given subset of passengers 
+            - sending in all passengers will result add that flight for all passengers
+          items:
+            type: integer
+
+    SelectFlightsRequest:
+      required:
+        - flights
+        - adultCount
+        - childCount
+        - infantCount
+      type: object
+      properties:
+        flights:
+          type: array
+          description: A list of flights to be added to the session
+          items:
+            $ref: '#/components/schemas/Flight'
+        adultCount:
+          type: integer
+          description: Total number of adults.
+        childCount:
+          type: integer
+          description: Total number of children.
+        infantCount:
+          type: integer
+          description: Total number of infants.
+        standByPriorityCode:
+          type: string
+          description: Priority code for standby flights.
+
+    Flight:
+      required:
+        - flightId
+      type: object
+      properties:
+        flightId:
+          type: string
+          description: Identifier of the flight selected
+          example: AMSALC20230323HV6701
+        fareClass:
+          type: string
+          description: Identifier of the fare for the flight selected. 
+            If no flight class is specified, the flight class of the default bundle will be used.
+          example: A
+        fareCode:
+          type: string
+          example: BBAHV
+          description: Code indicating the type of fare. If no fareCode is specified, the cached fareCode for the flight and fareClass will be used. 
+            If nothing is cached, the first fareCode with availabilit will be used.
+
+    SelectedFlight:
+      required:
+        - flightId
+      type: object
+      properties:
+        flightId:
+          type: string
+          description: Identifier of the flight selected.
+          example: AMSALC20230323HV6701
+        departureAirportCode:
+          type: string
+          description: Airport code of the departure airport. Included with include=flights
+          example: "AMS"
+        connectingAirportCodes:
+          type: array
+          description: List of airport codes that are between the departure and arrival airport. Included with include=flights
+          items:
+            type: string
+            example: ["AMS", "ALC"]
+        arrivalAirportCode:
+          type: string
+          description: Airport code of the arrival airport. Included with include=flights
+          example: "BCN"
+        flightNumber: 
+          type: integer
+          description: Number of the flight. Included with include=flights
+          example: 6324
+        carrierCode:
+          type: string
+          description: HV or TO. Included with include=flights
+        scheduledTimeDeparture:
+          type: string
+          format: date-time
+          example: 2022-09-08T19:24
+          description: Local departure date time. Included with include=flights
+        scheduledTimeArrival:
+          type: string
+          format: date-time
+          example: 2022-09-08T22:32
+          description: Local arrival date time. Included with include=flights
+        aircraftType:
+          type: string
+          description: Type of the aircraft. Included with include=flights
+          example: 73H
+        flightDuration:
+          type: string
+          description: Total duration of the flight in hours:minutes. Included with include=flights
+          example: "01:30"
+        bookingStatusCode:
+          type: string
+          description: Booking status of the flight. Included with include=flights
+          example: "KK"
+        priorityCode:
+          type: string
+          description: Priority code for the flight. Included with include=flights
+        reservedFare:
+          $ref: '#/components/schemas/ReservedFare'
+          description: Information about the reserved fare. Included with include=flights
+        seats:
+          type: array
+          description: The list of selected seats for this flight in the session. Included with include=seats
+          items:
+            $ref: '#/components/schemas/SelectedSeat'
+        productAvailability:
+          type: array
+          description: The list of product category availabilities for this flight in the session.  Included with include=productAvailability or any product category include
+          items:
+            $ref: '#/components/schemas/ProductCategoryAvailability'
+
+    SelectedFlightSummary:
+      required:
+        - flightId
+      type: object
+      properties:
+        flightId:
+          type: string
+          description: Identifier of the flight selected.
+          example: AMSALC20230323HV6701
+        departureAirportCode:
+          type: string
+          description: Airport code of the departure airport.
+          example: "AMS"
+        arrivalAirportCode:
+          type: string
+          description: Airport code of the arrival airport.
+          example: "BCN"
+        flightNumber: 
+          type: integer
+          description: Number of the flight.
+          example: 6324
+        carrierCode:
+          type: string
+          description: HV or TO.
+        scheduledTimeDeparture:
+          type: string
+          format: date-time
+          example: 2022-09-08T19:24
+          description: Local departure date time.
+        scheduledTimeArrival:
+          type: string
+          format: date-time
+          example: 2022-09-08T22:32
+          description: Local arrival date time.
+        infantCount:
+          type: integer
+          description: Number of infants on the flight
+        infantPrice:
+          $ref: '#/components/schemas/Price'
+          description: Price per infant
+        totalPrice:
+          $ref: '#/components/schemas/Price'
+          description: Total price in currency and points of the fare for all passengers.
+        farePrice: 
+          $ref: '#/components/schemas/FarePrice'
+          description: Fare price per passenger divided into baseFare and taxesAndFees.
+        productCategories:
+          type: array
+          description: list of product categories of which products are selected on this flight
+          items:
+            type: string
+            description: Indicates of which categories products have been selected from.
+            example: ["Handluggage", "HoldLuggage"] 
+
+    ReservedFare:
+      type: object
+      required:
+        - fareClass
+        - fareCode
+        - brandedFare
+        - cabinClass
+        - baseFare
+        - taxFeeTotal
+      properties:
+        fareClass:
+          type: string
+          description: Identifier of the fare for the flight selected
+          example: A
+        fareCode:
+          type: string
+          example: BBAHV
+          description: Code indicating the type of fare
+        brandedFare:
+          enum:
+            - Basic
+            - Plus
+            - Max
+            - All
+          type: string
+          default: Basic
+          description: Type of branded fare
+        cabinClass:
+          type: string
+          description: Cabin class type.
+          example: "Y"
+        baseFare:
+          $ref: '#/components/schemas/Price'
+          description: Price of the flight per passenger.
+        taxFeeTotal:
+          $ref: '#/components/schemas/Price'
+          description: total tax price per passenger.
+
+    FarePrice:
+      type: object
+      required:
+        - totalPrice
+        - baseFare
+        - taxesAndFees
+      properties:
+        totalPrice:
+          $ref: '#/components/schemas/Price'
+          description: Total Price of the flight per passenger.
+        baseFare:
+          $ref: '#/components/schemas/Price'
+          description: Price of the flight per passenger.
+        taxesAndFees:          
+          type: array
+          description: Prices of taxes and fees.
+          items:
+            $ref: '#/components/schemas/TaxFee'
+
+    TaxFee:
+      type: object
+      required:
+        - code
+        - price
+      properties:
+        code:
+          type: string
+          example: CJ
+          description: Code indicating the type of fee
+        price:
+          $ref: '#/components/schemas/Price'
+          description: Price of the flight per passenger.
+
+    Price:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        currency:
+          type: string
+          description: A string identifying the currency, e.g. 'EUR'.
+        amount:
+          type: number
+          format: decimal
+          description: price amount in currency code.
+        amountInPoints:
+          type: number
+          format: decimal
+          description: price amount in flying blue points, only set when paying with loyalty points.
+
+    UpdateProductsRequest:
+      required:
+        - products
+      type: object
+      properties:
+        products:
+          type: array
+          description: Products to be added to the passenger
+          items:
+            $ref: '#/components/schemas/Product'
+
+    ProductAvailabilityEnvelope:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Products availability per category
+          items:
+            $ref: '#/components/schemas/ProductCategoryAvailability'
+
+    SelectedProduct:
+      required:
+        - code
+        - flightId
+        - passengerNumbers
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/Product'
+      properties:
+        category:
+          type: string
+          description: Indicates which category this product belongs to.
+          example: Cabinluggage
+
+    Product:
+      required:
+        - code
+      type: object
+      properties:
+        code: 
+          type: string
+          description:  (SpecialServiceRequest) code representing the product 
+          example: 5B20
+        flightId:
+          type: string
+          description: | 
+            (Optional) If a product is only valid or needs to be removed for a specific flight a flightId can be added. 
+            When this is empty the product will be adjusted for all flights in the shopping session. 
+          example: AMSALC20230202HV6512
+        passengerNumbers:
+          type: array
+          description: (Optional) When no passengerNumbers are provided the product will be adjusted for all flights in the session.
+          items:
+            type: integer
+            format: short
+            example: ["0", "2"]
+        note:
+          type: string
+          description: (Optional) Note to be added to the product. Only usable for 'OTHS' product code and requires scope 'shopping-session.productnote.readwrite'
+          example: "Any Note" 
+
+    ProductCategorySummary:
+      required:
+        - category
+        - price
+      type: object
+      properties:
+        category:
+          type: string
+          description: Indicates the product category.
+          example: Handluggage
+        price:
+          description: Total price of all products in this category.
+          $ref: '#/components/schemas/Price'
+
+    ProductCategoryAvailability:
+      required:
+        - category
+        - products
+        - passengers
+      type: object
+      properties:
+        category:
+          type: string
+          description: Indicates which category this product availability is for.
+          example: Cabinluggage
+
+        products:
+          type: array
+          description: product details in this category, including price and availability for this flight.
+          items:
+            $ref: '#/components/schemas/ProductAvailability'
+
+        passengers:
+          type: array
+          description: list of passengers and the selected products from this category
+          items:
+            $ref: '#/components/schemas/PassengerProductsSelection'
+
+    ProductAvailability:
+      required:
+        - code
+        - availabilityCount
+      type: object
+      properties:
+        code:
+          type: string
+          description: product code.
+          example: 5B20
+        availabilityCount:
+          type: integer
+          description: product availability count.
+          example: 10
+        price:
+          $ref: '#/components/schemas/Price'
+          description: product price per passenger, if the product is free the price will be null.
+        
+    PassengerProductsSelection:
+      required:
+        - passengerNumber
+        - products
+      type: object
+      properties:
+        passengerNumber:
+          type: integer
+          format: short
+          example: 1
+        firstName:
+          type: string
+          description: first name of the passenger. NULL if passengerdetails have not been set yet.
+        lastName:
+          type: string
+          description: surname of the passenger. NULL if passengerdetails have not been set yet.
+        products:
+          type: array
+          description: list of products and their eligibility for this passenger
+          items:
+            $ref: '#/components/schemas/PassengerProductSelection'
+               
+    PassengerProductSelection:
+      required:
+        - code
+        - isSelected
+        - isEligible
+      type: object
+      properties:
+        code:
+          type: string
+          description: product code
+          example: 5B20
+        isSelected:
+          type: boolean
+          description: is this product selected for this passenger.
+        isBought:
+          type: boolean
+          description: has this product already been purchased for this passenger. This field is null if the passenger has not bought the product.
+        isEligible:
+          type: boolean
+          description: can this product be selected for this passenger.
+        price:
+          $ref: '#/components/schemas/Price'
+          description: price the passenger paid for this product, if the price is the same as the current price this field will be null
+        
+    ServiceCharge:
+      required:
+        - amount
+        - chargeType
+        - chargeCode
+        - passengerNumber
+      type: object
+      properties:
+        currency:
+          type: string
+          description: A string identifying the currency, e.g. 'EUR'.
+        amount:
+          type: number
+          format: decimal
+          description: Amount charged for the service in the provided currency.
+        chargeType:
+          type: string
+          description: A string identifying the type of charge. 
+          enum:
+          - FarePrice
+          - IncludedTax
+          - Tax
+          - ServiceCharge
+          - TravelFee
+          - Other
+        chargeCode:
+          type: string
+          description: A string identifying the charge.
+          example: 5B15
+        chargeDetails:
+          type: string
+          description: Additional details of the charge.
+          example: 5BAGS 15KG
+        flightId:
+          type: string
+          description: The flight in the booking that the service charge is linked to, if empty the charge applies independent of flight. 
+          example: AMSALC20230202HV6512
+        passengerNumber:
+          type: integer
+          description: The passenger in the booking that the service charge is linked to.
+          example: 0
+
+    ChangePassengersRequest:
+      type: object
+      properties:
+        passengers:
+          type: array
+          description: A list of passengers to be updated in the session of a committed booking
+          items:
+            $ref: '#/components/schemas/PassengerChange'
+
+    UpdatePassengersRequest:
+      type: object
+      properties:
+        passengers:
+          type: array
+          description: A list of passengers to be updated in the session of a uncommitted booking
+          items:
+            $ref: '#/components/schemas/PassengerUpdate'
+
+    PassengerUpdate:
+      required:
+      - passengerNumber
+      - dateOfBirth
+      - gender
+      - firstName
+      - lastName
+      type: object
+      properties:
+        passengerNumber:
+          type: integer
+          description: zero-based passenger number. the first passenger will have passengerNumber 0, the second passenger 1, the third passenger 2, etc.
+        dateOfBirth:
+          type: string
+          format: date
+          example: 1994-05-05
+          description: Date of birth of the given passenger
+        gender:
+          type: string
+          example: Male
+          description: Gender of the given passenger (Male or Female)
+        firstName: 
+          type: string
+          example: John
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        lastName:
+          type: string
+          example: Doe
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        email:
+          type: string
+          example: JohnDoe@Test.com
+          description: (Optional) Email address of the given passenger
+        phoneNumber:
+          type: string
+          example: 31612345678
+          description: (Optional) Phone number of the given passenger
+        companyName:
+          type: string
+          example: Transavia-1234567890
+          description: (Optional) Company code or BlueBiz number which is only allowed for the first passenger in the booking. 
+        infant:
+          $ref: '#/components/schemas/Infant'
+          description: (Optional) Infant to be seated on the passenger's lap, can only be set for adults.
+        flyingBlueNumber:
+          type: integer
+          example: 1234567890
+          description: (Optional) FlyingBlue number to be used for the booking. 
+
+    PassengerChange:
+      required:
+      - passengerNumber
+      - dateOfBirth
+      - gender
+      - firstName
+      - lastName
+      type: object
+      properties:
+        passengerNumber:
+          type: integer
+          description: zero-based passenger number. the first passenger will have passengerNumber 0, the second passenger 1, the third passenger 2, etc.
+        dateOfBirth:
+          type: string
+          format: date
+          example: 1994-05-05
+          description: Date of birth of the given passenger
+        gender:
+          type: string
+          example: Male
+          description: Gender of the given passenger (Male or Female)
+        firstName: 
+          type: string
+          example: John
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        lastName:
+          type: string
+          example: Doe
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        infant:
+          $ref: '#/components/schemas/Infant'
+          description: (Optional) Infant to be seated on the passenger's lap, can only be set for adults.
+        flyingBlueNumber:
+          type: integer
+          example: 1234567890
+          description: (Optional) FlyingBlue number to be used for the booking. 
+
+    Passenger:
+      required:
+      - passengerNumber
+      type: object
+      properties:
+        passengerNumber:
+          type: integer
+          description: zero-based passenger number. the first passenger will have passengerNumber 0, the second passenger 1, the third passenger 2, etc.
+        dateOfBirth:
+          type: string
+          format: date
+          example: 1994-05-05
+          description: Date of birth of the given passenger
+        gender:
+          type: string
+          example: Male
+          description: Gender of the given passenger (Male or Female)
+        passengerType:
+          type: string
+          example: Adult
+          description: Adult or Child
+        firstName: 
+          type: string
+          example: John
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        lastName:
+          type: string
+          example: Doe
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        email:
+          type: string
+          example: JohnDoe@Test.com
+          description: (Optional) Email address of the given passenger
+        phoneNumber:
+          type: string
+          example: 31612345678
+          description: (Optional) Phone number of the given passenger
+        companyName:
+          type: string
+          example: Transavia-1234567890
+          description: (Optional) Company code or BlueBiz number which is only allowed for the first passenger in the booking. 
+        infant:
+          $ref: '#/components/schemas/Infant'
+          description: (Optional) Infant to be seated on the passenger's lap, can only be set for adults.
+        flyingBlueNumber:
+          type: integer
+          example: 1234567890
+          description: (Optional) FlyingBlue number to be used for the booking. 
+
+    Infant:
+      required:
+      - dateOfBirth
+      - gender
+      - firstName
+      - lastName
+      type: object
+      properties:
+        dateOfBirth:
+          type: string
+          format: date
+          example: 1994-05-05
+          description: Date of birth of the given infant
+        gender:
+          type: string
+          example: Male
+          description: Gender of the given infant
+        firstName: 
+          type: string
+          example: John
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+        lastName:
+          type: string
+          example: Doe
+          description: (min length 2 characters, max length 32 characters, only characters in the Latin letter character range a-z incl. accents like é, ë, á, à, etc.) 
+
+    ExternalBookingReference:
+      type: object
+      required:
+      - systemReference
+      - bookingReference
+      properties: 
+        systemReference: 
+          type: string
+          example: GOS
+          description: Reference to the external system this external booking reference belongs to.
+        bookingReference:
+          type: string
+          example: "B12345"
+          description: Reference to the booking in the external system.
+
+    CorporateInformation:
+      type: object
+      properties: 
+        oin: 
+          type: string
+          example: GOS
+          description: Originator Identification Number, an unique alphanumeric identifier which identifies the Customer and the type of Payment Files submitting to the bank for processing.
+        pcc:
+          type: string
+          example: "ABCD1"
+          description: A Pseudo-city code (PCC) is usually a three to five character code (alpha, numeric, or combination) depending upon the Global Distribution System (GDS).
+        iata:
+          type: string
+          example: "B12345"
+          description: International Air Transport Association, IATA numbers are used as the travel agent identifier in reservations to allow suppliers, including hotels, to pay commissions.
+
+    VoidResponseEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/VoidResponse'
+
+    VoidResponse:
+      type: object
+      description: Either automatic or manual refund will be processed. An invalid void request will be returned as a BadRequest.
+      properties:
+        transactionId: 
+          type: string
+          description: Void booking transaction ID.
+        status: 
+          type: string
+          description: Description of the void booking status. Refunded/QueuedForManualRefund.
+
+    NotFound:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/not-found
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/not-found
+        title: 
+          type: string 
+          example: The session with {sessionId} can not be found. 
+        status: 
+          type: integer 
+          example: 404
+      required:
+        - type
+
+    Forbidden:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/forbidden
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/forbidden
+        title: 
+          type: string 
+          example: No valid scope present for requested resource.
+        status: 
+          type: integer 
+          example: 403
+      required:
+        - type
+
+    InternalServerError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/internal-server-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/internal-server-error
+        title: 
+          type: string 
+          example: Internal Server Error.
+        status: 
+          type: integer 
+          example: 500
+        operationId:
+          type: string
+          example: fb05cc4403a30845aacabdcbf6b4f224
+      required:
+        - type
+        - operationId 
+
+    ParameterValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/parameter-validation-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/parameter-validation-error
+        title: 
+          type: string 
+          example: One or more parameter values are not valid.
+        status: 
+          type: integer 
+          example: 400
+        invalid-parameters:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: include
+              reason:
+                type: string
+                example: must be a positive integer greater than 1.
+      required:
+        - type
+
+    OperationFailedError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/operation-failed-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/operation-failed-error
+        title: 
+          type: string 
+          example: The operation failed.
+        status: 
+          type: integer 
+          example: 400
+        operationId:
+          type: string
+          example: 64de15d4-a5de-4fdf-af9a-29a5c0d0f9fe
+          description: Optional correlation-id for the operation
+        errorCode:
+          type: string
+          example: VoucherInvalid, VoucherExpired, VoucherRedeemed, VoucherZeroAmount
+          description: Error code returned by the back-end system
+        errorType: 
+          type: string
+          description: Error type returned by the back-end system          
+      required:
+        - type
+
+    Unauthorized:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/unauthorized
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/unauthorized
+        title: 
+          type: string 
+          example: No valid authentication credentials for requested resource.
+        status: 
+          type: integer 
+          example: 401
+      required:
+        - type
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- bearerAuth: []
+    

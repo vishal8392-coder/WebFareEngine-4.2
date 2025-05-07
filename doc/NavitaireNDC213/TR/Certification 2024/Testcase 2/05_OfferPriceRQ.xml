@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_OfferPriceRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <PayloadAttributes>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <Request>
+    <PricedOffer xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <SelectedOfferList>
+        <SelectedOffer>
+          <OfferRefID>12666916_id-97d03d62-9d2f-46b8-adaf-dfa967419b1e-o-1</OfferRefID>
+          <OwnerCode>TR</OwnerCode>
+          <SelectedOfferItem>
+            <OfferItemRefID>12666916_id-97d03d62-9d2f-46b8-adaf-dfa967419b1e-o-1-1</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+        </SelectedOffer>
+        <SelectedOffer>
+          <OfferRefID>id-4b3c93e6-36f5-4006-93d6-420e2bbe7758</OfferRefID>
+          <OwnerCode>TR</OwnerCode>
+          <SelectedOfferItem>
+            <OfferItemRefID>id-4b3c93e6-36f5-4006-93d6-420e2bbe7758-25</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+            <SelectedALaCarteOfferItem>
+              <OfferFlightAssociations>
+                <PaxSegmentReferences>
+                  <PaxSegmentRefID>seg0463303192</PaxSegmentRefID>
+                </PaxSegmentReferences>
+              </OfferFlightAssociations>
+              <Qty>1</Qty>
+            </SelectedALaCarteOfferItem>
+          </SelectedOfferItem>
+        </SelectedOffer>
+      </SelectedOfferList>
+    </PricedOffer>
+    <ResponseParameters xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CurParameter>
+        <CurCode>EUR</CurCode>
+      </CurParameter>
+    </ResponseParameters>
+  </Request>
+</IATA_OfferPriceRQ>

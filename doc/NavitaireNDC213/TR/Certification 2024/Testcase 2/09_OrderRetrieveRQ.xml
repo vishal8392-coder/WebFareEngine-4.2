@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_OrderRetrieveRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <PayloadAttributes>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <Request>
+    <OrderValidationFilterCriteria xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <OrderFilterCriteria>
+        <OrderID>TEZ99X</OrderID>
+        <OwnerCode>TR</OwnerCode>
+      </OrderFilterCriteria>
+    </OrderValidationFilterCriteria>
+  </Request>
+</IATA_OrderRetrieveRQ>

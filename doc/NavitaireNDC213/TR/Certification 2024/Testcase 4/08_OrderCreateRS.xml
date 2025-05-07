@@ -1,0 +1,1246 @@
+<IATA_OrderViewRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <BaggageAllowanceList>
+        <BaggageAllowance>
+          <ApplicablePartyText>Traveler</ApplicablePartyText>
+          <BaggageAllowanceID>bag0837550168</BaggageAllowanceID>
+          <PieceAllowance>
+            <TotalQty>1</TotalQty>
+          </PieceAllowance>
+          <TypeCode>Checked</TypeCode>
+          <WeightAllowance>
+            <MaximumWeightMeasure>20</MaximumWeightMeasure>
+            <WeightUnitOfMeasurement>KGM</WeightUnitOfMeasurement>
+          </WeightAllowance>
+        </BaggageAllowance>
+      </BaggageAllowanceList>
+      <ContactInfoList>
+        <ContactInfo>
+          <ContactInfoID>con-1</ContactInfoID>
+          <EmailAddress>
+            <EmailAddressText>XXXX@XXX.XXX</EmailAddressText>
+          </EmailAddress>
+          <PostalAddress>
+            <CityName>XXXXXX</CityName>
+            <CountryCode>XX</CountryCode>
+            <PostalCode>XXXXXX</PostalCode>
+            <StreetText>XXXXXX</StreetText>
+          </PostalAddress>
+        </ContactInfo>
+      </ContactInfoList>
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T22:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg1623666733</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg1623666733</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T17:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NKG</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>181</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T11:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>MEL</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0695940002</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0695940002</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T02:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>18</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-22T18:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0492604071</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0492604071</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-22T12:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>MEL</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>19</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T15:50:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NKG</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0358553930</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0358553930</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T10:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>180</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T22:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>788-TRD</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg1623666733-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T17:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NKG</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T11:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>MEL</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0695940002-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T02:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-22T18:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0492604071-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-22T12:45:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>MEL</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-23T15:50:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>NKG</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>789-TRC</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0358553930-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T10:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg1623666733-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg1623666733</DatedOperatingSegmentId>
+          <Duration>PT5H20M</Duration>
+          <OperatingCarrierFlightNumberText>181</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0695940002-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0695940002</DatedOperatingSegmentId>
+          <Duration>PT7H15M</Duration>
+          <OperatingCarrierFlightNumberText>18</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0492604071-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0492604071</DatedOperatingSegmentId>
+          <Duration>PT7H55M</Duration>
+          <OperatingCarrierFlightNumberText>19</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0358553930-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0358553930</DatedOperatingSegmentId>
+          <Duration>PT5H20M</Duration>
+          <OperatingCarrierFlightNumberText>180</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl01033799273</PaxJourneyID>
+          <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+          <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+        </PaxJourney>
+        <PaxJourney>
+          <PaxJourneyID>fl01646518861</PaxJourneyID>
+          <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+          <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <ContactInfoRefID>con-1</ContactInfoRefID>
+          <Individual>
+            <Birthdate>1888-08-08</Birthdate>
+            <GenderCode>M</GenderCode>
+            <GivenName>Joseph</GivenName>
+            <IndividualID>A168233797</IndividualID>
+            <Surname>Tester</Surname>
+            <TitleName>MR</TitleName>
+          </Individual>
+          <PaxID>A168233797</PaxID>
+          <PTC>ADT</PTC>
+          <Remark>
+            <RemarkText>PT_ADT_1</RemarkText>
+          </Remark>
+        </Pax>
+        <Pax>
+          <Individual>
+            <Birthdate>1888-08-08</Birthdate>
+            <GenderCode>F</GenderCode>
+            <GivenName>Anna</GivenName>
+            <IndividualID>C168233798</IndividualID>
+            <Surname>Tester</Surname>
+            <TitleName>MR</TitleName>
+          </Individual>
+          <PaxID>C168233798</PaxID>
+          <PTC>CHD</PTC>
+          <Remark>
+            <RemarkText>PT_CHD_1</RemarkText>
+          </Remark>
+        </Pax>
+        <Pax>
+          <Individual>
+            <Birthdate>1888-08-08</Birthdate>
+            <GenderCode>M</GenderCode>
+            <GivenName>David</GivenName>
+            <IndividualID>I168233797</IndividualID>
+            <Surname>Tester</Surname>
+            <TitleName>MR</TitleName>
+          </Individual>
+          <PaxID>I168233797</PaxID>
+          <PaxRefID>A168233797</PaxRefID>
+          <PTC>INF</PTC>
+          <Remark>
+            <RemarkText>PT_INF_1</RemarkText>
+          </Remark>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg1623666733</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg1623666733</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0695940002</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0695940002</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0492604071</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0492604071</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0358553930</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0358553930</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>E1</Code>
+          <FareBasisCode>H1CODCNA</FareBasisCode>
+          <Name>Fly</Name>
+          <PriceClassID>pc01373117304</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+      <ServiceDefinitionList>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Check-in Baggage 20kg</DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Check-in Baggage 20Kg</Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>C</RFIC>
+          <RFISC>0C2</RFISC>
+          <ServiceCode>BG20</ServiceCode>
+          <ServiceDefinitionAssociation>
+            <BaggageAllowanceRef>
+              <BaggageAllowanceRefID>bag0837550168</BaggageAllowanceRefID>
+            </BaggageAllowanceRef>
+          </ServiceDefinitionAssociation>
+          <ServiceDefinitionID>def00902506673</ServiceDefinitionID>
+        </ServiceDefinition>
+      </ServiceDefinitionList>
+    </DataLists>
+    <Order xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <OrderID>M92IPJ</OrderID>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>A168233797</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">363.43</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">12.83</Amount>
+              <DescText>CN - China Airport Fee</DescText>
+              <DesigText>CN</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">2.01</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">4.01</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">16.97</Amount>
+              <DescText>Passenger Services Charge -Intl</DescText>
+              <DesigText>WY</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">399.25</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-NKGMEL-TR181-ADT-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">363.43</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">12.83</Amount>
+            <DescText>CN - China Airport Fee</DescText>
+            <DesigText>CN</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">2.01</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">4.01</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">16.97</Amount>
+            <DescText>Passenger Services Charge -Intl</DescText>
+            <DesigText>WY</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">399.25</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-NKGSIN-TR181-A168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-SINMEL-TR18-A168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-NKGSIN-TR181-A168233797-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">29.00</BaseAmount>
+          <TotalAmount CurCode="EUR">29.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-NKGSIN-TR181-A168233797-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-SINMEL-TR18-A168233797-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">31.00</BaseAmount>
+          <TotalAmount CurCode="EUR">31.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-SINMEL-TR18-A168233797-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>C168233798</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">363.43</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">2.01</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">4.01</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">16.97</Amount>
+              <DescText>Passenger Services Charge -Intl</DescText>
+              <DesigText>WY</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">386.42</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-NKGMEL-TR181-CHD-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">363.43</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">2.01</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">4.01</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">16.97</Amount>
+            <DescText>Passenger Services Charge -Intl</DescText>
+            <DesigText>WY</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">386.42</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-NKGSIN-TR181-C168233798-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-SINMEL-TR18-C168233798-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-NKGSIN-TR181-C168233798-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">29.00</BaseAmount>
+          <TotalAmount CurCode="EUR">29.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-NKGSIN-TR181-C168233798-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-SINMEL-TR18-C168233798-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">31.00</BaseAmount>
+          <TotalAmount CurCode="EUR">31.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-SINMEL-TR18-C168233798-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>I168233797</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">95.00</BaseAmount>
+            <TotalAmount CurCode="EUR">95.00</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-NKGMEL-TR181-INF-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">95.00</BaseAmount>
+          <TotalAmount CurCode="EUR">95.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg1623666733</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>I168233797</PaxRefID>
+          <ServiceID>s-NKGSIN-TR181-I168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0695940002</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>I168233797</PaxRefID>
+          <ServiceID>s-SINMEL-TR18-I168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>A168233797</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">363.43</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">40.52</Amount>
+              <DescText>Passenger Movement Charge (PMC)</DescText>
+              <DesigText>AU</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">5.86</Amount>
+              <DescText>Safety and Security Charge (Dom/Intl)</DescText>
+              <DesigText>WG</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">16.97</Amount>
+              <DescText>Passenger Services Charge -Intl</DescText>
+              <DesigText>WY</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">2.01</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">4.01</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">432.80</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-MELNKG-TR19-ADT-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">363.43</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">40.52</Amount>
+            <DescText>Passenger Movement Charge (PMC)</DescText>
+            <DesigText>AU</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">5.86</Amount>
+            <DescText>Safety and Security Charge (Dom/Intl)</DescText>
+            <DesigText>WG</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">16.97</Amount>
+            <DescText>Passenger Services Charge -Intl</DescText>
+            <DesigText>WY</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">2.01</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">4.01</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">432.80</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-MELSIN-TR19-A168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-SINNKG-TR180-A168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-MELSIN-TR19-A168233797-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">31.00</BaseAmount>
+          <TotalAmount CurCode="EUR">31.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-MELSIN-TR19-A168233797-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-SINNKG-TR180-A168233797-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">29.00</BaseAmount>
+          <TotalAmount CurCode="EUR">29.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233797</PaxRefID>
+          <ServiceID>s-SINNKG-TR180-A168233797-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>C168233798</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">363.43</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">5.86</Amount>
+              <DescText>Safety and Security Charge (Dom/Intl)</DescText>
+              <DesigText>WG</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">16.97</Amount>
+              <DescText>Passenger Services Charge -Intl</DescText>
+              <DesigText>WY</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">2.01</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">4.01</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">392.28</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-MELNKG-TR19-CHD-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">363.43</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">5.86</Amount>
+            <DescText>Safety and Security Charge (Dom/Intl)</DescText>
+            <DesigText>WG</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">16.97</Amount>
+            <DescText>Passenger Services Charge -Intl</DescText>
+            <DesigText>WY</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">2.01</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">4.01</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">392.28</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-MELSIN-TR19-C168233798-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-SINNKG-TR180-C168233798-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-MELSIN-TR19-C168233798-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">31.00</BaseAmount>
+          <TotalAmount CurCode="EUR">31.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-MELSIN-TR19-C168233798-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>M92IPJ-SINNKG-TR180-C168233798-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">29.00</BaseAmount>
+          <TotalAmount CurCode="EUR">29.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>C168233798</PaxRefID>
+          <ServiceID>s-SINNKG-TR180-C168233798-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>H1CODCNA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            <PriceClassRefID>pc01373117304</PriceClassRefID>
+            <RBD>
+              <RBD_Code>H1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>I168233797</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">95.00</BaseAmount>
+            <TotalAmount CurCode="EUR">95.00</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>M92IPJ-MELNKG-TR19-INF-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">95.00</BaseAmount>
+          <TotalAmount CurCode="EUR">95.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0492604071</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>I168233797</PaxRefID>
+          <ServiceID>s-MELSIN-TR19-I168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>M92IPJ</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0358553930</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>I168233797</PaxRefID>
+          <ServiceID>s-SINNKG-TR180-I168233797-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OwnerCode>TR</OwnerCode>
+      <StatusCode>OPENED</StatusCode>
+      <TotalPrice>
+        <TotalAmount CurCode="EUR">2040.75</TotalAmount>
+      </TotalPrice>
+    </Order>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">b45707bf-0294-4ee4-b901-810b0db2d3c2</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T09:59:38.1860478Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <PaymentFunctions>
+    <PaymentProcessingSummary xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Amount CurCode="EUR">2040.75</Amount>
+      <PaymentID>236887132</PaymentID>
+      <PaymentProcessingSummaryPaymentMethod>
+        <PaymentCard>
+          <CardBrandCode>AA</CardBrandCode>
+          <MaskedCardID>XXXXXXXXXXX0009</MaskedCardID>
+        </PaymentCard>
+      </PaymentProcessingSummaryPaymentMethod>
+      <PaymentStatusCode>SUCCESSFUL</PaymentStatusCode>
+    </PaymentProcessingSummary>
+    <PaymentSupportedMethod xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <PaymentTypeCode>CC</PaymentTypeCode>
+    </PaymentSupportedMethod>
+  </PaymentFunctions>
+</IATA_OrderViewRS>

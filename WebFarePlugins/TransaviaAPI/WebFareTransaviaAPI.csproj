@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{70E8DEF4-25FC-485F-A947-9F05F2BA7CE1}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebFareTransaviaAPI</RootNamespace>
+    <AssemblyName>WebFareTransaviaAPI</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\WebFareServer42\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;VERSION40;VERSION41;VERSION42</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\WebFareServer42\bin\Release\</OutputPath>
+    <DefineConstants>TRACE;VERSION40;VERSION41;VERSION42</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=1.0.0.505, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Assemblies\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Assemblies\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WebFareGeneral42, Version=4.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Assemblies\WebFareGeneral42.dll</HintPath>
+    </Reference>
+    <Reference Include="WebFarePluginSDK, Version=4.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Assemblies\WebFarePluginSDK.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Base\CurrencyConverter.cs">
+      <Link>CurrencyConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\HttpClient.cs">
+      <Link>HttpClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\Logger.cs">
+      <Link>Logger.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\LogWriter.cs">
+      <Link>LogWriter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebCarrierCache.cs">
+      <Link>WebCarrierCache.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareBaseEngine.cs">
+      <Link>WebFareBaseEngine.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareBasePlugin.cs">
+      <Link>WebFareBasePlugin.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareCache.cs">
+      <Link>WebFareCache.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareErrors.cs">
+      <Link>WebFareErrors.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareProxy.cs">
+      <Link>WebFareProxy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WebRequester.cs">
+      <Link>WebRequester.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Base\WFEDate.cs">
+      <Link>WFEDate.cs</Link>
+    </Compile>
+    <Compile Include="APIConnection.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="AuxTransaviaAPI.cs" />
+    <Compile Include="BookTransaviaAPI.cs" />
+    <Compile Include="GetFaresTransaviaAPI.cs" />
+    <Compile Include="HVAPI.cs" />
+    <Compile Include="JSONparser.cs" />
+    <Compile Include="PluginConfigData.cs" />
+    <Compile Include="SessionPool.cs" />
+    <Compile Include="WebFareTransaviaAPI.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

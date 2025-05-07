@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_AirShoppingRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <PayloadAttributes>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <Request>
+    <FlightRequest xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <FlightRequestOriginDestinationsCriteria>
+        <OriginDestCriteria>
+          <CabinType>
+            <CabinTypeCode>4</CabinTypeCode>
+            <PrefLevel>
+              <PrefLevelCode>Preferred</PrefLevelCode>
+            </PrefLevel>
+          </CabinType>
+          <DestArrivalCriteria>
+            <IATA_LocationCode>TPE</IATA_LocationCode>
+          </DestArrivalCriteria>
+          <OriginDepCriteria>
+            <Date>2024-08-15</Date>
+            <IATA_LocationCode>CTS</IATA_LocationCode>
+          </OriginDepCriteria>
+        </OriginDestCriteria>
+      </FlightRequestOriginDestinationsCriteria>
+    </FlightRequest>
+    <PaxList xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Pax>
+        <PaxID>PT_ADT_1</PaxID>
+        <PTC>ADT</PTC>
+      </Pax>
+    </PaxList>
+    <ResponseParameters xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CurParameter>
+        <CurCode>EUR</CurCode>
+      </CurParameter>
+    </ResponseParameters>
+  </Request>
+</IATA_AirShoppingRQ>

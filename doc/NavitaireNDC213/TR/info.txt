@@ -1,0 +1,31 @@
+https://www.flyscoot.com/scoot-api-guide
+
+AX 340000000000009 0123 202505
+
+https://www.flyscoot.com/partners/login
+akiss@hitchhiker.net
+Kissa1132
+
+https://support.digital-trip.co.uk/hc/en-us
+ipetrik@hitchhiker.net
+hitchhiker
+
+
+TR test credentials:
+
+Domain: EXT
+OrgCode: ADE1500001
+AgentID: NDE1500001
+Password: t^WBc3K5eA#f
+Base URL: https://ndc2.test.tr.navitaire.com/tr/ndc/api
+Ocp-Apim-Subscription-Key: 50ea02fef27c440694f299ce34586ee7
+
+
+TR Prod credentials:
+
+Domain: EXT
+OrgCode: ADE1500001
+AgentID: NDE1500001
+Password: 6g@ODf#U49qS
+Base URL: https://ndc2.prod.tr.navitaire.com/tr/ndc/api 
+Ocp-Apim-Subscription-Key: 134818990d614714bd0d259af69894f8

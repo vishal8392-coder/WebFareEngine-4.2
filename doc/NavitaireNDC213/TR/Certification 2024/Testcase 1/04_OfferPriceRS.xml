@@ -1,0 +1,232 @@
+<IATA_OfferPriceRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-05-01T13:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0966067318</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0966067318</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-05-01T10:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SUB</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>263</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-05-01T13:25:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>320-TRB</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0966067318-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-05-01T10:15:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SUB</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0966067318-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0966067318</DatedOperatingSegmentId>
+          <Duration>PT2H10M</Duration>
+          <OperatingCarrierFlightNumberText>263</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl0966067318</PaxJourneyID>
+          <PaxSegmentRefID>seg0966067318</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+        <Pax>
+          <PaxID>PT_CHD_1</PaxID>
+          <PTC>CHD</PTC>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0966067318</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0966067318</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>E1</Code>
+          <FareBasisCode>Y1CCOA</FareBasisCode>
+          <Name>Fly</Name>
+          <PriceClassID>pc0322090358</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+    </DataLists>
+    <PricedOffer xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <JourneyOverview>
+        <JourneyPriceClass>
+          <PaxJourneyRefID>fl0966067318</PaxJourneyRefID>
+          <PriceClassRefID>pc0322090358</PriceClassRefID>
+        </JourneyPriceClass>
+      </JourneyOverview>
+      <OfferExpirationTimeLimitDateTime>2024-04-17T09:32:06.7323462Z</OfferExpirationTimeLimitDateTime>
+      <OfferID>sid-6cf03abb-2185-49d7-a4f2-60bf7e3f44b7</OfferID>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>Y1CCOA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0966067318</PaxSegmentRefID>
+            <PriceClassRefID>pc0322090358</PriceClassRefID>
+            <RBD>
+              <RBD_Code>Y1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">96.60</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">13.80</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>D5</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">110.40</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-6cf03abb-2185-49d7-a4f2-60bf7e3f44b7-1</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">96.60</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">13.80</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>D5</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">110.40</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl0966067318</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <ServiceID>svc548424758</ServiceID>
+        </Service>
+      </OfferItem>
+      <OfferItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisAppCode>Y1CCOA</FareBasisAppCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0966067318</PaxSegmentRefID>
+            <PriceClassRefID>pc0322090358</PriceClassRefID>
+            <RBD>
+              <RBD_Code>Y1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">96.60</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">13.80</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>D5</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">110.40</TotalAmount>
+          </Price>
+        </FareDetail>
+        <MandatoryInd>true</MandatoryInd>
+        <OfferItemID>sid-6cf03abb-2185-49d7-a4f2-60bf7e3f44b7-2</OfferItemID>
+        <PaymentTimeLimit>
+          <PaymentTimeLimitDuration>
+            <PaymentTimeLimitDuration>PT6H</PaymentTimeLimitDuration>
+          </PaymentTimeLimitDuration>
+        </PaymentTimeLimit>
+        <Price>
+          <BaseAmount CurCode="EUR">96.60</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">13.80</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>D5</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">110.40</TotalAmount>
+        </Price>
+        <Service>
+          <OfferServiceAssociation>
+            <PaxJourneyRef>
+              <PaxJourneyRefID>fl0966067318</PaxJourneyRefID>
+            </PaxJourneyRef>
+          </OfferServiceAssociation>
+          <PaxRefID>PT_CHD_1</PaxRefID>
+          <ServiceID>svc593739276</ServiceID>
+        </Service>
+      </OfferItem>
+      <OwnerCode>TR</OwnerCode>
+      <TotalPrice>
+        <TotalAmount CurCode="EUR">220.80</TotalAmount>
+      </TotalPrice>
+    </PricedOffer>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">558b5b8e-126c-496c-bc92-56c12d0c1908</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-04-17T09:17:06.7585922Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+</IATA_OfferPriceRS>

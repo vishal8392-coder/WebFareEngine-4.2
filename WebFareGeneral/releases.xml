@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<History ModuleName="visualFares WebFare Engine General Interface DLL">
+<Release Date="20231128" Version="4.2.4.5" Title="Change" Incident="HHOPS-11471" Author="IP">
+  <Item Type="">NameChange was added.</Item>
+</Release>
+<Release Date="20210719" Version="4.2.3.4" Title="Change" Incident="HHOPS-8847" Author="IP">
+  <Item Type="">ServiceRequestPassenger class and ModificationActions</Item>
+</Release>
+<Release Date="20210601" Version="4.2.2.3" Title="Change" Incident="HHOPS-8714" Author="IP">
+  <Item Type="">ConfirmChanges added to ModifyBookingRequest class.</Item>
+</Release>
+<Release Date="20201006" Version="4.2.1.2" Title="Change" Incident="HHOPS-7981" Author="IP">
+  <Item Type="">MajorCarrier added to Flight class.</Item>
+</Release>
+<Release Date="20200813" Version="4.2.0.1" Title="Change" Author="IP">
+  <Item Type="">MajorCarrier added to Flight class.</Item>
+</Release>
+<Release Date="20200314" Version="4.2.0.0" Title="first release" Author="IP">
+  <Item Type="">First release.</Item>
+</Release>
+</History>

@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="SharedStructs" elementFormDefault="qualified" targetNamespace="SharedStructs" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd0" namespace="HHInfoService" />
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RequestCreation" type="xs:dateTime" />
+      <xs:element name="TransactionID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Request" nillable="true" type="tns:Request" />
+  <xs:complexType name="Response">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Errors" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="Request" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RequestCreation" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ResponseRdy" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Response" nillable="true" type="tns:Response" />
+  <xs:complexType name="CabinClassInfoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="BookingClass" nillable="true" type="xs:string" />
+          <xs:element name="CarrierCode" nillable="true" type="xs:string" />
+          <xs:element name="PCC" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CabinClassInfoRequest" nillable="true" type="tns:CabinClassInfoRequest" />
+  <xs:complexType name="CabinClassInfoResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element name="BookingClass" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CabinClassCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CabinClassName" nillable="true" type="xs:string" />
+          <xs:element name="CarrierCode" nillable="true" type="xs:string" />
+          <xs:element name="PCC" nillable="true" type="xs:string" />
+          <xs:element xmlns:q2="HHInfoService" name="Status" type="q2:PCCResultStatus" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CabinClassInfoResponse" nillable="true" type="tns:CabinClassInfoResponse" />
+  <xs:complexType name="DistanceCalculationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="IATA1" nillable="true" type="xs:string" />
+          <xs:element name="IATA2" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="usekm" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DistanceCalculationRequest" nillable="true" type="tns:DistanceCalculationRequest" />
+  <xs:complexType name="DistanceCalculationResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IATA1" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IATA2" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" type="xs:double" />
+          <xs:element minOccurs="0" name="usekm" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DistanceCalculationResponse" nillable="true" type="tns:DistanceCalculationResponse" />
+  <xs:complexType name="LocationByIATARequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="IATA" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LocationByIATARequest" nillable="true" type="tns:LocationByIATARequest" />
+  <xs:complexType name="LocationByIataResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IATA" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:LocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LocationByIataResponse" nillable="true" type="tns:LocationByIataResponse" />
+  <xs:complexType name="LocationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CityCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CityName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContinentCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GlobalPosition" nillable="true" type="tns:GlobalPosition" />
+      <xs:element minOccurs="0" name="IATA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsComplete" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocationName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationData" nillable="true" type="tns:LocationData" />
+  <xs:complexType name="GlobalPosition">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CosLatitude" type="xs:double" />
+      <xs:element minOccurs="0" name="DecLatitude" type="xs:double" />
+      <xs:element minOccurs="0" name="DecLongitude" type="xs:double" />
+      <xs:element minOccurs="0" name="RadLatitude" type="xs:double" />
+      <xs:element minOccurs="0" name="RadLongitude" type="xs:double" />
+      <xs:element minOccurs="0" name="SinLatitude" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GlobalPosition" nillable="true" type="tns:GlobalPosition" />
+  <xs:complexType name="LocationSameCityResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IATA" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OperationSuccuessful" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LocationSameCityResponse" nillable="true" type="tns:LocationSameCityResponse" />
+  <xs:complexType name="ArrayOfLocationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LocationData" nillable="true" type="tns:LocationData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocationData" nillable="true" type="tns:ArrayOfLocationData" />
+  <xs:complexType name="LocationsInCityRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="CityCode" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LocationsInCityRequest" nillable="true" type="tns:LocationsInCityRequest" />
+  <xs:complexType name="LocationInCityResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CityCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LocationInCityResponse" nillable="true" type="tns:LocationInCityResponse" />
+  <xs:complexType name="RadiusSearchRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="Distance" type="xs:double" />
+          <xs:element name="OriginIATA" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RestrictbyCountryBorders" type="xs:boolean" />
+          <xs:element minOccurs="0" name="usekm" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RadiusSearchRequest" nillable="true" type="tns:RadiusSearchRequest" />
+  <xs:complexType name="RadiusSearchResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Distance" type="xs:double" />
+          <xs:element minOccurs="0" name="OriginIATA" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RestrictbyCountryBorders" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+          <xs:element minOccurs="0" name="usekm" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RadiusSearchResponse" nillable="true" type="tns:RadiusSearchResponse" />
+  <xs:complexType name="MultiLocationsByIATARequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" name="IATAs" nillable="true" type="q3:ArrayOfstring" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MultiLocationsByIATARequest" nillable="true" type="tns:MultiLocationsByIATARequest" />
+  <xs:complexType name="MultiLocationsByIATAResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IATAs" nillable="true" type="q4:ArrayOfstring" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MultiLocationsByIATAResponse" nillable="true" type="tns:MultiLocationsByIATAResponse" />
+  <xs:complexType name="AllLocationsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AllLocationsRequest" nillable="true" type="tns:AllLocationsRequest" />
+  <xs:complexType name="AllLocationsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AllLocationsResponse" nillable="true" type="tns:AllLocationsResponse" />
+  <xs:complexType name="PointOfTurnaroundRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="OpenJawPercentage" type="xs:int" />
+          <xs:element name="Percentage" type="xs:int" />
+          <xs:element name="StopTime" type="ser:duration" />
+          <xs:element name="TravelSegments" nillable="true" type="tns:ArrayOfTravelSegment" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PointOfTurnaroundRequest" nillable="true" type="tns:PointOfTurnaroundRequest" />
+  <xs:complexType name="ArrayOfTravelSegment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TravelSegment" nillable="true" type="tns:TravelSegment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTravelSegment" nillable="true" type="tns:ArrayOfTravelSegment" />
+  <xs:complexType name="TravelSegment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateTimeArr" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DateTimeDep" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IATAArr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IATADep" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TravelSegment" nillable="true" type="tns:TravelSegment" />
+  <xs:complexType name="PointOfTurnaroundResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="OpenJawPercentage" type="xs:int" />
+          <xs:element minOccurs="0" name="OperationSuccess" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Percentage" type="xs:int" />
+          <xs:element minOccurs="0" name="PreferedResult" nillable="true" type="tns:ArrayOfPointofTurnaround" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfPointofTurnaround" />
+          <xs:element minOccurs="0" name="Resulttype" type="tns:POTTypeEnum" />
+          <xs:element minOccurs="0" name="StopTime" type="ser:duration" />
+          <xs:element minOccurs="0" name="TravelSegments" nillable="true" type="tns:ArrayOfTravelSegment" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PointOfTurnaroundResponse" nillable="true" type="tns:PointOfTurnaroundResponse" />
+  <xs:complexType name="ArrayOfPointofTurnaround">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PointofTurnaround" nillable="true" type="tns:PointofTurnaround" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPointofTurnaround" nillable="true" type="tns:ArrayOfPointofTurnaround" />
+  <xs:complexType name="PointofTurnaround">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DistancefromOrigin" type="xs:double" />
+      <xs:element minOccurs="0" name="LocationData" nillable="true" type="tns:LocationData" />
+      <xs:element minOccurs="0" name="TravelLocation" nillable="true" type="tns:TravelLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PointofTurnaround" nillable="true" type="tns:PointofTurnaround" />
+  <xs:complexType name="TravelLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Arrival" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Departure" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IATA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Locationindexer" type="xs:int" />
+      <xs:element minOccurs="0" name="indexer" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TravelLocation" nillable="true" type="tns:TravelLocation" />
+  <xs:simpleType name="POTTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Undefined" />
+      <xs:enumeration value="Oneway" />
+      <xs:enumeration value="Roundtrip" />
+      <xs:enumeration value="OpenJaw" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="POTTypeEnum" nillable="true" type="tns:POTTypeEnum" />
+  <xs:complexType name="AlternativeLocationsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IATA" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfLocationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AlternativeLocationsResponse" nillable="true" type="tns:AlternativeLocationsResponse" />
+  <xs:complexType name="TravelTimeRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Request">
+        <xs:sequence>
+          <xs:element name="DepDateTime" type="xs:dateTime" />
+          <xs:element name="arrDateTime" type="xs:dateTime" />
+          <xs:element name="arrIATA" nillable="true" type="xs:string" />
+          <xs:element name="depIATA" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TravelTimeRequest" nillable="true" type="tns:TravelTimeRequest" />
+  <xs:complexType name="TravelTimeResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Response">
+        <xs:sequence>
+          <xs:element name="DepDateTime" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="TravelTimeTicks" type="xs:long" />
+          <xs:element name="arrDateTime" type="xs:dateTime" />
+          <xs:element name="arrIATA" nillable="true" type="xs:string" />
+          <xs:element name="depIATA" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TravelTimeResponse" nillable="true" type="tns:TravelTimeResponse" />
+</xs:schema>

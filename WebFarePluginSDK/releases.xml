@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<History ModuleName="visualFares WebFare Engine Plugins">
+<Release Date="20190111" Version="4.1.0.3" Title="New fields" Incident="HHOPS-4886" Author="IP">
+<Item Type="">PromotionalCode added to FareRequest and ResponseFare</Item>
+</Release>
+<Release Date="20181024" Version="4.1.0.2" Title="Changes in general" Author="IP">
+<Item Type="">Rebuild with new general dll</Item>
+</Release>
+<Release Date="20180720" Version="4.1.0.1" Title="Changes in general" Author="IP">
+<Item Type="">Rebuild with new general dll</Item>
+</Release>
+<Release Date="20180314" Version="4.1.0.0" Title="First release" Author="IP">
+<Item Type="">First release.</Item>
+</Release>
+</History>

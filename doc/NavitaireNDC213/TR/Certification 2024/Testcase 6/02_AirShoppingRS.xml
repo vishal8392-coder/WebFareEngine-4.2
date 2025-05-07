@@ -1,0 +1,144 @@
+<IATA_AirShoppingRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T22:35:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>TPE</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg1158365198</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg1158365198</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T19:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>CTS</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>893</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T22:35:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>TPE</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>788-TRD</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg1158365198-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T19:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>CTS</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg1158365198-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg1158365198</DatedOperatingSegmentId>
+          <Duration>PT4H30M</Duration>
+          <OperatingCarrierFlightNumberText>893</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl1158365198</PaxJourneyID>
+          <PaxSegmentRefID>seg1158365198</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg1158365198</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg1158365198</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>C0CCOA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc1688187498</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+    </DataLists>
+    <OffersGroup xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CarrierOffers>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl1158365198</PaxJourneyRefID>
+              <PriceClassRefID>pc1688187498</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T13:52:30.8976622Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>0767570033_id-be096021-f120-46a0-8317-76d5c0c4368a-o-1</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>C0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg1158365198</PaxSegmentRefID>
+                <PriceClassRefID>pc1688187498</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>C</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">248.82</BaseAmount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">27.22</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">27.22</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">276.04</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>0767570033_id-be096021-f120-46a0-8317-76d5c0c4368a-o-1-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">248.82</BaseAmount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">27.22</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">27.22</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">276.04</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl1158365198</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc22838026</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">276.04</TotalAmount>
+          </TotalPrice>
+        </Offer>
+      </CarrierOffers>
+    </OffersGroup>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2dc32842-8a6f-4af8-9c84-a0c29ae9f942</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T13:37:30.90724Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+</IATA_AirShoppingRS>

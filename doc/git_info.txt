@@ -1,0 +1,4 @@
+1.	Git: https://git-scm.com/downloads
+2.	TortoiseGIT: https://download.tortoisegit.org/tgit/2.13.0.0/TortoiseGit-2.13.0.1-64bit.msi
+
+https://bitbucket.hitchhiker.net/scm/wfe/webfareengine-4.2.git

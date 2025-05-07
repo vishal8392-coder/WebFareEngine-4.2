@@ -1,0 +1,502 @@
+<IATA_AirShoppingRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T18:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATQ</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0534838980</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0534838980</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T15:10:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>508</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-24T04:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg1071959934</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg1071959934</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T19:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATQ</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>509</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-16T18:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATQ</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0534838980-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-16T15:10:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-24T04:05:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>78B-TRE</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg1071959934-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-23T19:40:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>ATQ</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0534838980-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0534838980</DatedOperatingSegmentId>
+          <Duration>PT6H</Duration>
+          <OperatingCarrierFlightNumberText>508</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg1071959934-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg1071959934</DatedOperatingSegmentId>
+          <Duration>PT5H55M</Duration>
+          <OperatingCarrierFlightNumberText>509</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl0534838980</PaxJourneyID>
+          <PaxSegmentRefID>seg0534838980</PaxSegmentRefID>
+        </PaxJourney>
+        <PaxJourney>
+          <PaxJourneyID>fl1071959934</PaxJourneyID>
+          <PaxSegmentRefID>seg1071959934</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+        <Pax>
+          <PaxID>PT_CHD_1</PaxID>
+          <PTC>CHD</PTC>
+        </Pax>
+        <Pax>
+          <PaxID>PT_INF_1</PaxID>
+          <PaxRefID>PT_ADT_1</PaxRefID>
+          <PTC>INF</PTC>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0534838980</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0534838980</PaxSegmentID>
+        </PaxSegment>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg1071959934</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg1071959934</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>J</Code>
+          <FareBasisCode>D0CCOA</FareBasisCode>
+          <Name>ScootPlus</Name>
+          <PriceClassID>pc360468534</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+    </DataLists>
+    <OffersGroup xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CarrierOffers>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl0534838980</PaxJourneyRefID>
+              <PriceClassRefID>pc360468534</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T16:25:51.5834197Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-1</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg0534838980</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">163.84</BaseAmount>
+                <Discount>
+                  <DiscountAmount CurCode="EUR">16.38</DiscountAmount>
+                  <DiscountContext>
+                    <KeyText>NDC promo code</KeyText>
+                    <ValueText>DiscountAmount</ValueText>
+                  </DiscountContext>
+                  <PreDiscountedAmount CurCode="EUR">163.84</PreDiscountedAmount>
+                </Discount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">43.60</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">191.06</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-1-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">163.84</BaseAmount>
+              <Discount>
+                <DiscountAmount CurCode="EUR">16.38</DiscountAmount>
+                <DiscountContext>
+                  <KeyText>NDC promo code</KeyText>
+                  <ValueText>DiscountAmount</ValueText>
+                </DiscountContext>
+                <PreDiscountedAmount CurCode="EUR">163.84</PreDiscountedAmount>
+              </Discount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">43.60</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">191.06</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl0534838980</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc0910378308</ServiceID>
+            </Service>
+          </OfferItem>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg0534838980</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_CHD_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">163.84</BaseAmount>
+                <Discount>
+                  <DiscountAmount CurCode="EUR">16.38</DiscountAmount>
+                  <DiscountContext>
+                    <KeyText>NDC promo code</KeyText>
+                    <ValueText>DiscountAmount</ValueText>
+                  </DiscountContext>
+                  <PreDiscountedAmount CurCode="EUR">163.84</PreDiscountedAmount>
+                </Discount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">43.60</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">191.06</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-1-2</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">163.84</BaseAmount>
+              <Discount>
+                <DiscountAmount CurCode="EUR">16.38</DiscountAmount>
+                <DiscountContext>
+                  <KeyText>NDC promo code</KeyText>
+                  <ValueText>DiscountAmount</ValueText>
+                </DiscountContext>
+                <PreDiscountedAmount CurCode="EUR">163.84</PreDiscountedAmount>
+              </Discount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">43.60</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">43.60</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">191.06</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl0534838980</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_CHD_1</PaxRefID>
+              <ServiceID>svc0893963332</ServiceID>
+            </Service>
+          </OfferItem>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg0534838980</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_INF_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">44.00</BaseAmount>
+                <TotalAmount CurCode="EUR">44.00</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-1-3</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">44.00</BaseAmount>
+              <TotalAmount CurCode="EUR">44.00</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl0534838980</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_INF_1</PaxRefID>
+              <ServiceID>svc0925601613</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">426.12</TotalAmount>
+          </TotalPrice>
+        </Offer>
+        <Offer>
+          <JourneyOverview>
+            <JourneyPriceClass>
+              <PaxJourneyRefID>fl1071959934</PaxJourneyRefID>
+              <PriceClassRefID>pc360468534</PriceClassRefID>
+            </JourneyPriceClass>
+          </JourneyOverview>
+          <OfferExpirationTimeLimitDateTime>2024-05-02T16:25:51.5834197Z</OfferExpirationTimeLimitDateTime>
+          <OfferID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-2</OfferID>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg1071959934</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">143.04</BaseAmount>
+                <Discount>
+                  <DiscountAmount CurCode="EUR">14.30</DiscountAmount>
+                  <DiscountContext>
+                    <KeyText>NDC promo code</KeyText>
+                    <ValueText>DiscountAmount</ValueText>
+                  </DiscountContext>
+                  <PreDiscountedAmount CurCode="EUR">143.04</PreDiscountedAmount>
+                </Discount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">48.94</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">48.94</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">177.68</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-2-1</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">143.04</BaseAmount>
+              <Discount>
+                <DiscountAmount CurCode="EUR">14.30</DiscountAmount>
+                <DiscountContext>
+                  <KeyText>NDC promo code</KeyText>
+                  <ValueText>DiscountAmount</ValueText>
+                </DiscountContext>
+                <PreDiscountedAmount CurCode="EUR">143.04</PreDiscountedAmount>
+              </Discount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">48.94</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">48.94</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">177.68</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl1071959934</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_ADT_1</PaxRefID>
+              <ServiceID>svc0604612697</ServiceID>
+            </Service>
+          </OfferItem>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg1071959934</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_CHD_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">143.04</BaseAmount>
+                <Discount>
+                  <DiscountAmount CurCode="EUR">14.30</DiscountAmount>
+                  <DiscountContext>
+                    <KeyText>NDC promo code</KeyText>
+                    <ValueText>DiscountAmount</ValueText>
+                  </DiscountContext>
+                  <PreDiscountedAmount CurCode="EUR">143.04</PreDiscountedAmount>
+                </Discount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">48.94</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">48.94</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">177.68</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-2-2</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">143.04</BaseAmount>
+              <Discount>
+                <DiscountAmount CurCode="EUR">14.30</DiscountAmount>
+                <DiscountContext>
+                  <KeyText>NDC promo code</KeyText>
+                  <ValueText>DiscountAmount</ValueText>
+                </DiscountContext>
+                <PreDiscountedAmount CurCode="EUR">143.04</PreDiscountedAmount>
+              </Discount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">48.94</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">48.94</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">177.68</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl1071959934</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_CHD_1</PaxRefID>
+              <ServiceID>svc0640399427</ServiceID>
+            </Service>
+          </OfferItem>
+          <OfferItem>
+            <FareDetail>
+              <FareComponent>
+                <CabinType>
+                  <CabinTypeCode>4</CabinTypeCode>
+                  <CabinTypeName>Economy Premium</CabinTypeName>
+                </CabinType>
+                <FareBasisCode>D0CCOA</FareBasisCode>
+                <PaxSegmentRefID>seg1071959934</PaxSegmentRefID>
+                <PriceClassRefID>pc360468534</PriceClassRefID>
+                <RBD>
+                  <RBD_Code>D</RBD_Code>
+                </RBD>
+              </FareComponent>
+              <PaxRefID>PT_INF_1</PaxRefID>
+              <Price>
+                <BaseAmount CurCode="EUR">44.00</BaseAmount>
+                <TaxSummary>
+                  <Tax>
+                    <Amount CurCode="EUR">5.28</Amount>
+                  </Tax>
+                  <TotalTaxAmount CurCode="EUR">5.28</TotalTaxAmount>
+                </TaxSummary>
+                <TotalAmount CurCode="EUR">49.28</TotalAmount>
+              </Price>
+            </FareDetail>
+            <MandatoryInd>true</MandatoryInd>
+            <OfferItemID>1538823391_id-0bcbd09a-dd29-4687-9e13-cf38a760221e-o-2-3</OfferItemID>
+            <Price>
+              <BaseAmount CurCode="EUR">44.00</BaseAmount>
+              <TaxSummary>
+                <Tax>
+                  <Amount CurCode="EUR">5.28</Amount>
+                </Tax>
+                <TotalTaxAmount CurCode="EUR">5.28</TotalTaxAmount>
+              </TaxSummary>
+              <TotalAmount CurCode="EUR">49.28</TotalAmount>
+            </Price>
+            <Service>
+              <OfferServiceAssociation>
+                <PaxJourneyRef>
+                  <PaxJourneyRefID>fl1071959934</PaxJourneyRefID>
+                </PaxJourneyRef>
+              </OfferServiceAssociation>
+              <PaxRefID>PT_INF_1</PaxRefID>
+              <ServiceID>svc0648302190</ServiceID>
+            </Service>
+          </OfferItem>
+          <OwnerCode>TR</OwnerCode>
+          <TotalPrice>
+            <TotalAmount CurCode="EUR">404.64</TotalAmount>
+          </TotalPrice>
+        </Offer>
+      </CarrierOffers>
+    </OffersGroup>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">dd4c08ea-55d9-4fe0-b303-6a3600d568bf</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T16:10:51.5877982Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+</IATA_AirShoppingRS>

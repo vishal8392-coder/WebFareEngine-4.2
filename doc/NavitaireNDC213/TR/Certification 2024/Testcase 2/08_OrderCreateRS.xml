@@ -1,0 +1,291 @@
+<IATA_OrderViewRS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <Response>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <BaggageAllowanceList>
+        <BaggageAllowance>
+          <ApplicablePartyText>Traveler</ApplicablePartyText>
+          <BaggageAllowanceID>bag0837550168</BaggageAllowanceID>
+          <PieceAllowance>
+            <TotalQty>1</TotalQty>
+          </PieceAllowance>
+          <TypeCode>Checked</TypeCode>
+          <WeightAllowance>
+            <MaximumWeightMeasure>20</MaximumWeightMeasure>
+            <WeightUnitOfMeasurement>KGM</WeightUnitOfMeasurement>
+          </WeightAllowance>
+        </BaggageAllowance>
+      </BaggageAllowanceList>
+      <ContactInfoList>
+        <ContactInfo>
+          <ContactInfoID>con-1</ContactInfoID>
+          <EmailAddress>
+            <EmailAddressText>XXXX@XXX.XXX</EmailAddressText>
+          </EmailAddress>
+          <PostalAddress>
+            <CityName>XXXXXX</CityName>
+            <CountryCode>XX</CountryCode>
+            <PostalCode>XXXXXX</PostalCode>
+            <StreetText>XXXXXX</StreetText>
+          </PostalAddress>
+        </ContactInfo>
+      </ContactInfoList>
+      <DatedMarketingSegmentList>
+        <DatedMarketingSegment>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T12:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>HAN</IATA_LocationCode>
+          </Arrival>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedMarketingSegmentId>Mkt-seg0463303192</DatedMarketingSegmentId>
+          <DatedOperatingSegmentRefId>Opr-seg0463303192</DatedOperatingSegmentRefId>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T10:00:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+          <MarketingCarrierFlightNumberText>300</MarketingCarrierFlightNumberText>
+        </DatedMarketingSegment>
+      </DatedMarketingSegmentList>
+      <DatedOperatingLegList>
+        <DatedOperatingLeg>
+          <Arrival>
+            <AircraftScheduledDateTime>2024-08-15T12:30:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>HAN</IATA_LocationCode>
+          </Arrival>
+          <CarrierAircraftType>
+            <CarrierAircraftTypeCode>32N-TRF</CarrierAircraftTypeCode>
+          </CarrierAircraftType>
+          <DatedOperatingLegID>seg0463303192-leg0</DatedOperatingLegID>
+          <Dep>
+            <AircraftScheduledDateTime>2024-08-15T10:00:00</AircraftScheduledDateTime>
+            <IATA_LocationCode>SIN</IATA_LocationCode>
+          </Dep>
+        </DatedOperatingLeg>
+      </DatedOperatingLegList>
+      <DatedOperatingSegmentList>
+        <DatedOperatingSegment>
+          <CarrierDesigCode>TR</CarrierDesigCode>
+          <DatedOperatingLegRefID>seg0463303192-leg0</DatedOperatingLegRefID>
+          <DatedOperatingSegmentId>Opr-seg0463303192</DatedOperatingSegmentId>
+          <Duration>PT3H30M</Duration>
+          <OperatingCarrierFlightNumberText>300</OperatingCarrierFlightNumberText>
+        </DatedOperatingSegment>
+      </DatedOperatingSegmentList>
+      <PaxJourneyList>
+        <PaxJourney>
+          <PaxJourneyID>fl0463303192</PaxJourneyID>
+          <PaxSegmentRefID>seg0463303192</PaxSegmentRefID>
+        </PaxJourney>
+      </PaxJourneyList>
+      <PaxList>
+        <Pax>
+          <ContactInfoRefID>con-1</ContactInfoRefID>
+          <Individual>
+            <Birthdate>1888-08-08</Birthdate>
+            <GenderCode>M</GenderCode>
+            <GivenName>Joseph</GivenName>
+            <IndividualID>A168233730</IndividualID>
+            <Surname>Tester</Surname>
+            <TitleName>MR</TitleName>
+          </Individual>
+          <PaxID>A168233730</PaxID>
+          <PTC>ADT</PTC>
+          <Remark>
+            <RemarkText>PT_ADT_1</RemarkText>
+          </Remark>
+        </Pax>
+      </PaxList>
+      <PaxSegmentList>
+        <PaxSegment>
+          <DatedMarketingSegmentRefId>Mkt-seg0463303192</DatedMarketingSegmentRefId>
+          <PaxSegmentID>seg0463303192</PaxSegmentID>
+        </PaxSegment>
+      </PaxSegmentList>
+      <PriceClassList>
+        <PriceClass>
+          <Code>E1</Code>
+          <FareBasisCode>N1CCOA</FareBasisCode>
+          <Name>Fly</Name>
+          <PriceClassID>pc0668815390</PriceClassID>
+        </PriceClass>
+      </PriceClassList>
+      <ServiceDefinitionList>
+        <ServiceDefinition>
+          <Desc>
+            <DescText>Check-in Baggage 20kg</DescText>
+          </Desc>
+          <Desc>
+            <DescText>CSR</DescText>
+            <MarkupStyleText>FreeOrChargeable</MarkupStyleText>
+          </Desc>
+          <Name>Check-in Baggage 20Kg</Name>
+          <OwnerCode>TR</OwnerCode>
+          <RFIC>C</RFIC>
+          <RFISC>0C2</RFISC>
+          <ServiceCode>BG20</ServiceCode>
+          <ServiceDefinitionAssociation>
+            <BaggageAllowanceRef>
+              <BaggageAllowanceRefID>bag0837550168</BaggageAllowanceRefID>
+            </BaggageAllowanceRef>
+          </ServiceDefinitionAssociation>
+          <ServiceDefinitionID>def00902506673</ServiceDefinitionID>
+        </ServiceDefinition>
+      </ServiceDefinitionList>
+    </DataLists>
+    <Order xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <OrderID>TEZ99X</OrderID>
+      <OrderItem>
+        <FareDetail>
+          <FareComponent>
+            <CabinType>
+              <CabinTypeCode>5</CabinTypeCode>
+              <CabinTypeName>Economy</CabinTypeName>
+            </CabinType>
+            <FareBasisCode>N1CCOA</FareBasisCode>
+            <FareRule>
+              <Remark>
+                <RemarkText>For Scoot (TR) marketed flights
+
+
+- Cancellations, refunds and credits are not permitted;
+- Origin/destination changes are not permitted;
+- Flight date, time and/or name changes are permitted up to 4 hours before departure for a fee, plus any applicable difference in fare. Please see the Scoot Fees Chart for current fees;
+- Name changes for any passenger must apply to all flights for that passenger on the booking;
+- If your booking contains flights operated by partner airlines, flight date, time or name changes, and upgrade to ScootPlus, are not permitted for all flights in the booking;
+- Cabin baggage allowance is 10kg (1 piece + laptop/handbag) in Economy and 15kg (2 pieces) in ScootPlus;
+- Checked baggage allowance is 20kg in Economy (for FlyBag and FlyBagEat fares only) and 30kg in ScootPlus;
+- KrisFlyer mileage accrual is permitted only if PlusPerks is purchased in the booking;
+- Economy sale fares are not eligible for KrisFlyer mileage accrual;
+- Conditions of Carriage apply.</RemarkText>
+              </Remark>
+            </FareRule>
+            <PaxSegmentRefID>seg0463303192</PaxSegmentRefID>
+            <PriceClassRefID>pc0668815390</PriceClassRefID>
+            <RBD>
+              <RBD_Code>N1</RBD_Code>
+            </RBD>
+          </FareComponent>
+          <PaxRefID>A168233730</PaxRefID>
+          <Price>
+            <BaseAmount CurCode="EUR">47.61</BaseAmount>
+            <Fee>
+              <Amount CurCode="EUR">7.22</Amount>
+              <DescText>SG - Singapore Airport Development Levy</DescText>
+              <DesigText>L7</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">5.35</Amount>
+              <DescText>Aviation Levy</DescText>
+              <DesigText>OP</DesigText>
+            </Fee>
+            <Fee>
+              <Amount CurCode="EUR">31.03</Amount>
+              <DescText>Passenger Service Charge</DescText>
+              <DesigText>SG</DesigText>
+            </Fee>
+            <TotalAmount CurCode="EUR">91.21</TotalAmount>
+          </Price>
+        </FareDetail>
+        <OrderItemID>TEZ99X-SINHAN-TR300-ADT-FLIGHT</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">47.61</BaseAmount>
+          <Fee>
+            <Amount CurCode="EUR">7.22</Amount>
+            <DescText>SG - Singapore Airport Development Levy</DescText>
+            <DesigText>L7</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">5.35</Amount>
+            <DescText>Aviation Levy</DescText>
+            <DesigText>OP</DesigText>
+          </Fee>
+          <Fee>
+            <Amount CurCode="EUR">31.03</Amount>
+            <DescText>Passenger Service Charge</DescText>
+            <DesigText>SG</DesigText>
+          </Fee>
+          <TotalAmount CurCode="EUR">91.21</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>TEZ99X</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <PaxSegmentRef>
+              <PaxSegmentRefID>seg0463303192</PaxSegmentRefID>
+            </PaxSegmentRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233730</PaxRefID>
+          <ServiceID>s-SINHAN-TR300-A168233730-FLT</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OrderItem>
+        <OrderItemID>TEZ99X-SINHAN-TR300-A168233730-BG20</OrderItemID>
+        <OwnerCode>TR</OwnerCode>
+        <Price>
+          <BaseAmount CurCode="EUR">19.00</BaseAmount>
+          <TotalAmount CurCode="EUR">19.00</TotalAmount>
+        </Price>
+        <Service>
+          <BookingRef>
+            <BookingEntity>
+              <Carrier>
+                <AirlineDesigCode>TR</AirlineDesigCode>
+              </Carrier>
+            </BookingEntity>
+            <BookingID>TEZ99X</BookingID>
+            <BookingRefTypeCode>6</BookingRefTypeCode>
+          </BookingRef>
+          <OrderServiceAssociation>
+            <ServiceDefinitionRef>
+              <OrderFlightAssociations>
+                <PaxSegmentRef>
+                  <PaxSegmentRefID>seg0463303192</PaxSegmentRefID>
+                </PaxSegmentRef>
+              </OrderFlightAssociations>
+              <ServiceDefinitionRefID>def00902506673</ServiceDefinitionRefID>
+            </ServiceDefinitionRef>
+          </OrderServiceAssociation>
+          <PaxRefID>A168233730</PaxRefID>
+          <ServiceID>s-SINHAN-TR300-A168233730-BG20</ServiceID>
+          <StatusCode>CONFIRMED</StatusCode>
+        </Service>
+        <StatusCode>ACTIVE</StatusCode>
+      </OrderItem>
+      <OwnerCode>TR</OwnerCode>
+      <StatusCode>OPENED</StatusCode>
+      <TotalPrice>
+        <TotalAmount CurCode="EUR">110.21</TotalAmount>
+      </TotalPrice>
+    </Order>
+  </Response>
+  <PayloadAttributes>
+    <CorrelationID xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">79192296-137d-4a63-96a7-01839761b235</CorrelationID>
+    <Timestamp xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">2024-05-02T08:51:16.3634331Z</Timestamp>
+    <VersionNumber xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">21.3</VersionNumber>
+  </PayloadAttributes>
+  <PaymentFunctions>
+    <PaymentProcessingSummary xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Amount CurCode="EUR">110.21</Amount>
+      <PaymentID>236887088</PaymentID>
+      <PaymentProcessingSummaryPaymentMethod>
+        <PaymentCard>
+          <CardBrandCode>AA</CardBrandCode>
+          <MaskedCardID>XXXXXXXXXXX0009</MaskedCardID>
+        </PaymentCard>
+      </PaymentProcessingSummaryPaymentMethod>
+      <PaymentStatusCode>SUCCESSFUL</PaymentStatusCode>
+    </PaymentProcessingSummary>
+    <PaymentSupportedMethod xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <PaymentTypeCode>CC</PaymentTypeCode>
+    </PaymentSupportedMethod>
+  </PaymentFunctions>
+</IATA_OrderViewRS>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_ServiceListRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <Request>
+    <ResponseParameters xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CurParameter>
+        <CurCode>EUR</CurCode>
+      </CurParameter>
+    </ResponseParameters>
+    <ServiceListCoreRequest xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <OfferRequest>
+        <Offer>
+          <OfferID>0767570033_id-be096021-f120-46a0-8317-76d5c0c4368a-o-1</OfferID>
+          <OwnerCode>TR</OwnerCode>
+        </Offer>
+      </OfferRequest>
+    </ServiceListCoreRequest>
+  </Request>
+</IATA_ServiceListRQ>

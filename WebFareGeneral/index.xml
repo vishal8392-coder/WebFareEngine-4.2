@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../../../../../index.xsl"?>
+<Module Name="visualFares WebFare Engine General Interface DLL">
+<Description>This DLL contains the Interface description of the Webfare Engine. It also contains a description of the error codes possible.&lt;br&gt;
+It has to be used to directly access the WebFare Engine without using the Soap Interface, also it is neccessary for both the WebFares Service and the corresponding plugins.&lt;br&gt;
+&lt;/br&gt;
+ATTENTION: Whenever this file changes ALL other WebFare modules and products accessing the WebFare Engine have to be updated according to the changed interface.&lt;br&gt;
+&lt;/br&gt;
+This DLL has to be installed in the Global Assembly Cache using gacutil.exe.&lt;br&gt;
+&lt;/br&gt;
+&lt;ul&gt;
+&lt;li&gt;Contact: &lt;a href="mailto:wriegler@hitchhiker.com"&gt;Wolfram Riegler&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;SourceSafe-Project: CSharp://WebFareEngine/WebFareGeneral/Version 2.0&lt;/li&gt;
+&lt;/ul&gt;
+</Description>
+<Item Location="documentation.xml"/>
+<Item Location="binaries.xml"/>
+<Item Location="releases.xml"/>
+</Module>

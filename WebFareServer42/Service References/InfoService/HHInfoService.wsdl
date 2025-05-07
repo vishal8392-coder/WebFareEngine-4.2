@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="HHInfoService" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://tempuri.org/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="HHInfoService" targetNamespace="HHInfoService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://tempuri.org/" location="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?wsdl=wsdl0" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="HHInfoService/Imports">
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd0" namespace="HHInfoService" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd4" namespace="Exceptions" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd2" namespace="Members" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd3" namespace="HHInfoService.Enumerations" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd5" namespace="SharedStructs" />
+      <xsd:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IHHInfoService_GetStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatus" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetStatus_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q1="Exceptions" name="detail" element="q1:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCarrierAccessMode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarrierAccessMode" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCarrierAccessMode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarrierAccessModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCarrierAccessMode_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q2="Exceptions" name="detail" element="q2:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCabinClass_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCabinClass" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCabinClass_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCabinClassResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetCabinClass_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q3="Exceptions" name="detail" element="q3:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetDistance_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDistance" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetDistance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDistanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetDistance_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q4="Exceptions" name="detail" element="q4:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByIATA_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationByIATA" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByIATA_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationByIATAResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByIATA_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q5="Exceptions" name="detail" element="q5:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByAirportCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationByAirportCode" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByAirportCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationByAirportCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationByAirportCode_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="Exceptions" name="detail" element="q6:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsSameCity_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationsSameCity" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsSameCity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationsSameCityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsSameCity_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q7="Exceptions" name="detail" element="q7:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsInCity_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationsInCity" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsInCity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLocationsInCityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetLocationsInCity_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q8="Exceptions" name="detail" element="q8:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_DoRadiusSearch_InputMessage">
+    <wsdl:part name="parameters" element="tns:DoRadiusSearch" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_DoRadiusSearch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DoRadiusSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_DoRadiusSearch_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q9="Exceptions" name="detail" element="q9:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetMultiLocationsByIATA_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMultiLocationsByIATA" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetMultiLocationsByIATA_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMultiLocationsByIATAResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetMultiLocationsByIATA_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q10="Exceptions" name="detail" element="q10:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAllLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLocations" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAllLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAllLocations_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q11="Exceptions" name="detail" element="q11:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetPointOfTurnaround_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPointOfTurnaround" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetPointOfTurnaround_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPointOfTurnaroundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetPointOfTurnaround_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q12="Exceptions" name="detail" element="q12:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAltLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAltLocations" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAltLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAltLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetAltLocations_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q13="Exceptions" name="detail" element="q13:MyFault" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetTravelTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTravelTime" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetTravelTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTravelTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IHHInfoService_GetTravelTime_MyFaultFault_FaultMessage">
+    <wsdl:part xmlns:q14="Exceptions" name="detail" element="q14:MyFault" />
+  </wsdl:message>
+  <wsdl:portType name="IHHInfoService">
+    <wsdl:operation name="GetStatus">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetStatus" message="tns:IHHInfoService_GetStatus_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetStatusResponse" message="tns:IHHInfoService_GetStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetStatusMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetStatus_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCarrierAccessMode">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetCarrierAccessMode" message="tns:IHHInfoService_GetCarrierAccessMode_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetCarrierAccessModeResponse" message="tns:IHHInfoService_GetCarrierAccessMode_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetCarrierAccessModeMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetCarrierAccessMode_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCabinClass">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetCabinClass" message="tns:IHHInfoService_GetCabinClass_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetCabinClassResponse" message="tns:IHHInfoService_GetCabinClass_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetCabinClassMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetCabinClass_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistance">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetDistance" message="tns:IHHInfoService_GetDistance_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetDistanceResponse" message="tns:IHHInfoService_GetDistance_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetDistanceMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetDistance_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationByIATA">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetLocationByIATA" message="tns:IHHInfoService_GetLocationByIATA_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetLocationByIATAResponse" message="tns:IHHInfoService_GetLocationByIATA_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetLocationByIATAMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetLocationByIATA_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationByAirportCode">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetLocationByAirportCode" message="tns:IHHInfoService_GetLocationByAirportCode_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetLocationByAirportCodeResponse" message="tns:IHHInfoService_GetLocationByAirportCode_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetLocationByAirportCodeMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetLocationByAirportCode_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationsSameCity">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetLocationsSameCity" message="tns:IHHInfoService_GetLocationsSameCity_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetLocationsSameCityResponse" message="tns:IHHInfoService_GetLocationsSameCity_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetLocationsSameCityMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetLocationsSameCity_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationsInCity">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetLocationsInCity" message="tns:IHHInfoService_GetLocationsInCity_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetLocationsInCityResponse" message="tns:IHHInfoService_GetLocationsInCity_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetLocationsInCityMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetLocationsInCity_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DoRadiusSearch">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/DoRadiusSearch" message="tns:IHHInfoService_DoRadiusSearch_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/DoRadiusSearchResponse" message="tns:IHHInfoService_DoRadiusSearch_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/DoRadiusSearchMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_DoRadiusSearch_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMultiLocationsByIATA">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetMultiLocationsByIATA" message="tns:IHHInfoService_GetMultiLocationsByIATA_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetMultiLocationsByIATAResponse" message="tns:IHHInfoService_GetMultiLocationsByIATA_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetMultiLocationsByIATAMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetMultiLocationsByIATA_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLocations">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetAllLocations" message="tns:IHHInfoService_GetAllLocations_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetAllLocationsResponse" message="tns:IHHInfoService_GetAllLocations_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetAllLocationsMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetAllLocations_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPointOfTurnaround">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetPointOfTurnaround" message="tns:IHHInfoService_GetPointOfTurnaround_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetPointOfTurnaroundResponse" message="tns:IHHInfoService_GetPointOfTurnaround_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetPointOfTurnaroundMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetPointOfTurnaround_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAltLocations">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetAltLocations" message="tns:IHHInfoService_GetAltLocations_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetAltLocationsResponse" message="tns:IHHInfoService_GetAltLocations_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetAltLocationsMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetAltLocations_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTravelTime">
+      <wsdl:input wsaw:Action="HHInfoService/IHHInfoService/GetTravelTime" message="tns:IHHInfoService_GetTravelTime_InputMessage" />
+      <wsdl:output wsaw:Action="HHInfoService/IHHInfoService/GetTravelTimeResponse" message="tns:IHHInfoService_GetTravelTime_OutputMessage" />
+      <wsdl:fault wsaw:Action="HHInfoService/IHHInfoService/GetTravelTimeMyFaultFault" name="MyFaultFault" message="tns:IHHInfoService_GetTravelTime_MyFaultFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:service name="HHInfoService">
+    <wsdl:port name="BasicHttpBinding_IHHInfoService" binding="i0:BasicHttpBinding_IHHInfoService">
+      <soap:address location="http://localhost:7853/HitchHiker.InformationService_v1.1" />
+    </wsdl:port>
+    <wsdl:port name="NetTcpBinding_IHHInfoService" binding="i0:NetTcpBinding_IHHInfoService">
+      <soap12:address location="net.tcp://localhost:7854/HitchHiker.InformationService_v1.1" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>net.tcp://localhost:7854/HitchHiker.InformationService_v1.1</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

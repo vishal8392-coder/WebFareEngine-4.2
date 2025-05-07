@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IATA_OrderCreateRQ xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage">
+  <DistributionChain>
+    <DistributionChainLink xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <Ordinal>1</Ordinal>
+      <OrgRole>Seller</OrgRole>
+      <ParticipatingOrg>
+        <Name>HITCHHIKER</Name>
+        <OrgID>ADE1500001</OrgID>
+      </ParticipatingOrg>
+    </DistributionChainLink>
+  </DistributionChain>
+  <Request>
+    <CreateOrder xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <AcceptSelectedQuotedOfferList>
+        <SelectedPricedOffer>
+          <OfferRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c</OfferRefID>
+          <OwnerCode>TR</OwnerCode>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-1</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-2</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-3</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-4</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-5</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+          <SelectedOfferItem>
+            <OfferItemRefID>sid-9df4ed48-40f1-431d-9a20-d6af2063b98c-6</OfferItemRefID>
+            <PaxRefID>PT_ADT_1</PaxRefID>
+          </SelectedOfferItem>
+        </SelectedPricedOffer>
+      </AcceptSelectedQuotedOfferList>
+    </CreateOrder>
+    <DataLists xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <ContactInfoList>
+        <ContactInfo>
+          <ContactInfoID>CI_CTO_1</ContactInfoID>
+          <ContactPurposeText>NTF</ContactPurposeText>
+          <EmailAddress>
+            <EmailAddressText>wfetool@gmail.com</EmailAddressText>
+          </EmailAddress>
+          <Individual>
+            <GivenName>Joseph</GivenName>
+            <Surname>Brown</Surname>
+          </Individual>
+          <Phone>
+            <CountryDialingCode>49</CountryDialingCode>
+            <PhoneNumber>497012345678</PhoneNumber>
+          </Phone>
+          <PostalAddress>
+            <CityName>Frankfurt am Main</CityName>
+            <CountryCode>DE</CountryCode>
+            <PostalCode>60437</PostalCode>
+            <StreetText>Berner str 81</StreetText>
+          </PostalAddress>
+        </ContactInfo>
+        <ContactInfo>
+          <ContactInfoID>CI_CIN_2</ContactInfoID>
+          <ContactPurposeText>NTF</ContactPurposeText>
+          <EmailAddress>
+            <EmailAddressText>wfetool@gmail.com</EmailAddressText>
+          </EmailAddress>
+          <Individual>
+            <GivenName>Joseph</GivenName>
+            <Surname>Brown</Surname>
+          </Individual>
+          <Phone>
+            <CountryDialingCode>49</CountryDialingCode>
+            <PhoneNumber>497012345678</PhoneNumber>
+          </Phone>
+          <PostalAddress>
+            <CityName>Frankfurt am Main</CityName>
+            <CountryCode>DE</CountryCode>
+            <PostalCode>60437</PostalCode>
+            <StreetText>Berner str 81</StreetText>
+          </PostalAddress>
+        </ContactInfo>
+      </ContactInfoList>
+      <PaxList>
+        <Pax>
+          <ContactInfoRefID>CI_CTO_1</ContactInfoRefID>
+          <Individual>
+            <Birthdate>1994-05-02</Birthdate>
+            <GenderCode>M</GenderCode>
+            <GivenName>Joseph</GivenName>
+            <Surname>Tester</Surname>
+            <TitleName>MR</TitleName>
+          </Individual>
+          <PaxID>PT_ADT_1</PaxID>
+          <PTC>ADT</PTC>
+        </Pax>
+      </PaxList>
+    </DataLists>
+    <PaymentFunctions xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <PaymentMethodCriteria>
+        <PaymentTypeCode>CC</PaymentTypeCode>
+      </PaymentMethodCriteria>
+      <PaymentProcessingDetails>
+        <Amount CurCode="EUR">769.44</Amount>
+        <Payer>
+          <PayerEmailAddress>
+            <EmailAddressText>user@domain.com</EmailAddressText>
+          </PayerEmailAddress>
+          <PayerName>
+            <IndividualName>
+              <GivenName>Joseph</GivenName>
+              <Surname>Brown</Surname>
+            </IndividualName>
+          </PayerName>
+          <PayerPhoneNumber>
+            <PhoneNumber>12345678</PhoneNumber>
+          </PayerPhoneNumber>
+        </Payer>
+        <PaymentMethod>
+          <PaymentCard>
+            <CardBrandCode>AA</CardBrandCode>
+            <CardHolderName>Joseph Brown</CardHolderName>
+            <CardNumber>340000000000009</CardNumber>
+            <CardSecurityCode>0123</CardSecurityCode>
+            <ExpirationDate>0525</ExpirationDate>
+          </PaymentCard>
+        </PaymentMethod>
+      </PaymentProcessingDetails>
+    </PaymentFunctions>
+    <ResponseParameters xmlns="http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes">
+      <CurParameter>
+        <CurCode>EUR</CurCode>
+      </CurParameter>
+      <LangUsage>
+        <LangCode>en-GB</LangCode>
+      </LangUsage>
+    </ResponseParameters>
+  </Request>
+</IATA_OrderCreateRQ>

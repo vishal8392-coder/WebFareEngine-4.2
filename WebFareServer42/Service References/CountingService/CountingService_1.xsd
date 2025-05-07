@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="CountingInterface" elementFormDefault="qualified" targetNamespace="CountingInterface" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CountingDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookingDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="BookingResponse" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FareSource" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegArrival" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegCarrier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegDeparture" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegDepartureDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NumberOfLegs" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfPax" type="xs:int" />
+      <xs:element minOccurs="0" name="PCC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalFare" type="xs:double" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CountingDetails" nillable="true" type="tns:CountingDetails" />
+  <xs:complexType name="CountingDetails2">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookingDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ClientApplication" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" type="xs:int" />
+      <xs:element minOccurs="0" name="FareSource" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegArrival" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegCarrier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegDeparture" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LegDepartureDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NumberOfPax" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfSegments" type="xs:int" />
+      <xs:element minOccurs="0" name="PCC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RecordLocator" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SourceCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TargetCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalFare" type="xs:double" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CountingDetails2" nillable="true" type="tns:CountingDetails2" />
+  <xs:complexType name="CountingDetails3">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CountingDetails2">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SubModuleName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SubModuleVersion" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CountingDetails3" nillable="true" type="tns:CountingDetails3" />
+</xs:schema>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="HHInfoService" elementFormDefault="qualified" targetNamespace="HHInfoService" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd2" namespace="Members" />
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd3" namespace="HHInfoService.Enumerations" />
+  <xs:import schemaLocation="http://vm-ibetest:7853/HitchHiker.InformationService_v1.1?xsd=xsd5" namespace="SharedStructs" />
+  <xs:element name="GetStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="Members" minOccurs="0" name="User" nillable="true" type="q1:UserDefinition" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="HHInfoService.Enumerations" minOccurs="0" name="GetStatusResult" type="q2:MyEnum" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCarrierAccessMode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="Request" nillable="true" type="tns:CarrierInfoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CarrierInfoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="SharedStructs" base="q3:Request">
+        <xs:sequence>
+          <xs:element name="CarrierCode" nillable="true" type="xs:string" />
+          <xs:element name="GDSCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PCC" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="hasPCC" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CarrierInfoRequest" nillable="true" type="tns:CarrierInfoRequest" />
+  <xs:element name="GetCarrierAccessModeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCarrierAccessModeResult" nillable="true" type="tns:CarrierInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CarrierInfoResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="SharedStructs" base="q4:Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AllCriteriasmet" type="xs:boolean" />
+          <xs:element minOccurs="0" name="CarrierCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="GDSCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OperationSuccessful" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PCC" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:ArrayOfCarrierInfo" />
+          <xs:element minOccurs="0" name="hasPCC" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CarrierInfoResponse" nillable="true" type="tns:CarrierInfoResponse" />
+  <xs:complexType name="ArrayOfCarrierInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierInfo" nillable="true" type="tns:CarrierInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierInfo" nillable="true" type="tns:ArrayOfCarrierInfo" />
+  <xs:complexType name="CarrierInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Access" type="tns:AccessMode" />
+      <xs:element minOccurs="0" name="CarrierCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GDSCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="PCC" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierInfo" nillable="true" type="tns:CarrierInfo" />
+  <xs:simpleType name="AccessMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Neutral" />
+      <xs:enumeration value="Direct" />
+      <xs:enumeration value="Other" />
+      <xs:enumeration value="Prefered" />
+      <xs:enumeration value="Excluded" />
+      <xs:enumeration value="Allotment" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AccessMode" nillable="true" type="tns:AccessMode" />
+  <xs:element name="GetCabinClass">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q5:CabinClassInfoRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCabinClassResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="SharedStructs" minOccurs="0" name="GetCabinClassResult" nillable="true" type="q6:CabinClassInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="PCCResultStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="Succeeded" />
+      <xs:enumeration value="SucceededWithoutPCC" />
+      <xs:enumeration value="SucceededWithoutPCC_YY" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PCCResultStatus" nillable="true" type="tns:PCCResultStatus" />
+  <xs:element name="GetDistance">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q7:DistanceCalculationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDistanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="SharedStructs" minOccurs="0" name="GetDistanceResult" nillable="true" type="q8:DistanceCalculationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationByIATA">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q9:LocationByIATARequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationByIATAResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="SharedStructs" minOccurs="0" name="GetLocationByIATAResult" nillable="true" type="q10:LocationByIataResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationByAirportCode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q11:LocationByIATARequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationByAirportCodeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="SharedStructs" minOccurs="0" name="GetLocationByAirportCodeResult" nillable="true" type="q12:LocationByIataResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationsSameCity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q13:LocationByIATARequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationsSameCityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="SharedStructs" minOccurs="0" name="GetLocationsSameCityResult" nillable="true" type="q14:LocationSameCityResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationsInCity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q15:LocationsInCityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLocationsInCityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="SharedStructs" minOccurs="0" name="GetLocationsInCityResult" nillable="true" type="q16:LocationInCityResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoRadiusSearch">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q17:RadiusSearchRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DoRadiusSearchResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="SharedStructs" minOccurs="0" name="DoRadiusSearchResult" nillable="true" type="q18:RadiusSearchResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMultiLocationsByIATA">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q19:MultiLocationsByIATARequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMultiLocationsByIATAResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="SharedStructs" minOccurs="0" name="GetMultiLocationsByIATAResult" nillable="true" type="q20:MultiLocationsByIATAResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllLocations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q21:AllLocationsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllLocationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="SharedStructs" minOccurs="0" name="GetAllLocationsResult" nillable="true" type="q22:AllLocationsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPointOfTurnaround">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q23:PointOfTurnaroundRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPointOfTurnaroundResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="SharedStructs" minOccurs="0" name="GetPointOfTurnaroundResult" nillable="true" type="q24:PointOfTurnaroundResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAltLocations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q25:LocationByIATARequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAltLocationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="SharedStructs" minOccurs="0" name="GetAltLocationsResult" nillable="true" type="q26:AlternativeLocationsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTravelTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="SharedStructs" minOccurs="0" name="Request" nillable="true" type="q27:TravelTimeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTravelTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="SharedStructs" minOccurs="0" name="GetTravelTimeResult" nillable="true" type="q28:TravelTimeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

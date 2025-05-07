@@ -1,0 +1,1012 @@
+openapi: 3.0.1
+info:
+  title: Payment
+  description: Payment API
+  version: "2.0.0"
+servers:
+  - url: "https://apim-shared-acc.azure-api.net/payment/v2/"
+    description: Acceptance
+  - url: "https://apim-shared-prd.azure-api.net/payment/v2/"
+    description: Production
+paths:
+  /methods:
+    get:
+      operationId: GetPaymentMethods
+      summary: Gets a sorted list of payment methods.
+      security:
+      - bearerAuth: [payment.methods.read]
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMethods'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /card:
+    post:
+      operationId: AddCardPayment
+      summary: Adds a Card payment to the booking.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCardPayment'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /card/{transactionId}/authorization:
+    post:
+      operationId: AuthorizePayment
+      summary: Authorize payment to be updated in NewSkies
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      parameters:
+      - name: transactionId
+        in: path
+        description: The transactionId to get the payment transaction.
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - $ref: '#/components/schemas/Add3DSAuthorization'
+              - $ref: '#/components/schemas/AddAuthorization'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /card3ds2:
+    post:
+      operationId: AddCard3Ds2Payment
+      summary: Add a Card payment with 3DS2 authorization only to a booking.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCard3Ds2Payment'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'              
+  /cardmoto:
+    post:
+      operationId: AddCardMotoPayment
+      summary: Add a Card MOTO (mail order/telephone order) payment to a booking.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCardMotoPayment'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /agency-credit:
+    post:
+      operationId: AddAgencyCreditPayment
+      summary: Adds a AgencyCredit payment to the booking.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddAgencyCreditPayment'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /sepa-debit:
+    post:
+      operationId: AddSepaDirectDebitPayment
+      summary: Adds a SEPA Direct Debit payment to the booking.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddSepaDirectDebitPayment'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'                   
+  /:
+    post:
+      operationId: CommitPayment
+      summary: Use to commit booking if booking sum is € 0
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommitPayment'
+        required: true      
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransactionEnvelope'
+        400:
+          description: BadRequest, payment to be committed is invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParameterValidationError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        404:
+          description: Shopping session id does not exist.
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/NotFound'                
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /{transactionId}/status:
+    get:
+      operationId: GetPaymentStatus
+      summary: Gets the status of the payment transaction.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      parameters:
+        - name: transactionId
+          in: path
+          description: The transactionId to get the payment transaction.
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStatusEnvelope'
+        400:
+          description: BadRequest, one or more of the parameters are invalid or dependency operation failed.
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /{paymentMethod}/details:
+    post:              
+      operationId: GetPaymentDetails
+      summary: Gets the details for the given payment method.
+      security:
+      - bearerAuth: [payment.transaction.execute]
+      parameters:
+        - name: paymentMethod
+          in: path
+          description: The payment method the fee needs to be returned for. 
+          required: true
+          schema: 
+            enum:
+              - CardMoto
+              - Card3Ds2
+              - AgencyCredits
+              - SEPADebit
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentDetailsRequest'
+        required: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentDetailsEnvelope'
+        400:
+          description: BadRequest
+          content:
+            application/json: 
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ParameterValidationError'                  
+                  - $ref: '#/components/schemas/OperationFailedError'
+        401:
+          description: Unauthorized, Authentication credentials required for requested resource were missing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        403:
+          description: Forbidden, required scope is missing. 
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        500:
+          description: InternalServerError, something unexpected went wrong on the server.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+components:
+  schemas:
+    PaymentDetailsRequest:
+      required:
+        - shoppingSessionId
+        - amount
+      type: object
+      properties:
+        shoppingSessionId:
+          type: string
+          description: The ID of the shopping session retrieved from the Shopping API.
+        amount:
+          type: number
+          format: double
+          description: The amount of the payment that the fee needs to be calculated on.
+        cardNumber:
+          type: string
+          nullable: true
+          description: (Optional) Used to determine the Card brand.
+
+    PaymentDetails:
+      type: object
+      properties:
+        fee:
+          type: number
+          format: double
+          description: Total amount of the fee for the given payment method, if waived the amount returned is 0.
+        balanceDue:
+          type: number
+          format: double
+          description: Amount balance due without the fee.
+        totalAmount:
+          type: number
+          format: double
+          description: Total amount for the booking including the fee.
+        feePercentage:
+          type: number
+          format: double
+          description: Total percentage of the fee for the given payment method.
+        paymentMethodCode:
+          type: string
+          description: Payment method code for the given paymentMethodCode
+          example: "IA"
+        brands:
+          type: array
+          description: Payment brands of the co-badged card. If there is no co-badging involved, the array only contains 1 brand.
+          items:
+            $ref: '#/components/schemas/PaymentBrand'
+
+    PaymentBrand:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The name of the supported brand.
+        cvcRequired:
+          type: boolean
+          description: Used to determine if a CVC code is required for the payment.
+        cvcLength:
+          type: integer
+          description: (Optional) The length of the CVC code if required for the payment.
+        cardPaymentMethodCode:
+          type: string
+          description: Card payment method code for the given card type used
+          example: "VI"
+
+    PaymentDetailsEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentDetails'
+        links:
+          type: array
+          nullable: true
+          description: Useful links for the added payment (i.e. to retrieve the status).
+          items:
+            $ref: '#/components/schemas/Link'
+
+    CommitPayment:
+      required:
+        - shoppingSessionId
+      type: object
+      properties:
+        shoppingSessionId: 
+          type: string
+          description: Id of the shopping session.
+    
+    AddCardPayment:
+      type: object
+      required:
+        - amount
+        - shoppingSessionId
+        - cardNumber
+        - cardExpiration
+        - cardHolderName
+        - ipAddress
+        - pointOfSale
+        - browserAccept
+        - browserUserAgent
+        - returnUrl
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the Card payment that should be added to the booking.
+        brand:
+          type: string
+          nullable: true
+          description: The brand of the selected co-badged card for the payment.  
+        shoppingSessionId:
+          type: string
+          description: The ID of the shopping session retrieved from the Shopping API.
+        cardNumber:
+          type: string
+          description: The Card number used for the payment of the booking. 
+        cardExpiration:
+          type: string
+          description: Expiration date of the Card. Expected format yyyyMM.
+        cardCvc:
+          type: string
+          nullable: true
+          description: 3 or 4-digit code used the verify the user of the Card
+        cardHolderName:
+          type: string
+          description: Name of the Card holder.   
+        ipAddress:
+          type: string
+          description: The remote IP address of the browser executing the Card payment.
+        pointOfSale:
+          type: string
+          description: The point of sale for which to add the Card payment (i.e. 'NL' or 'FR').
+          enum: [
+            Unknown,
+            EU,
+            BE,
+            DE,
+            ES,
+            FR,
+            IT,
+            NL,
+            PT,
+            UK
+          ]
+        browserAccept:
+          type: string
+          description: Identifies the format being using by the browser used for the the Card payment.  
+        browserUserAgent:
+          type: string
+          description: Identifier of the browser and operating system that is being used for the Card payment.
+        returnUrl:
+          type: string
+          description: The URL where to redirect the browser after executing the Card payment.
+
+    AddCard3Ds2Payment:
+      type: object
+      required:
+        - amount
+        - shoppingSessionId
+        - cardNumber
+        - cardExpiration
+        - cardCvc
+        - cardHolderName
+        - transactionStatus
+        - authenticationValue
+        - eci
+        - messageVersion
+        - dsTransactionId
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the Card payment that should be added to the booking.
+        brand:
+          type: string
+          nullable: true
+          description: The brand of the selected co-badged card for the payment.  
+        shoppingSessionId:
+          type: string
+          description: The ID of the shopping session retrieved from the Shopping API.
+        cardNumber:
+          type: string
+          description: The Card number used for the payment of the booking. 
+        cardExpiration:
+          type: string
+          description: Expiration date of the Card. Expected format yyyyMM.
+        cardCvc:
+          type: string
+          description: 3 or 4-digit code used the verify the user of the Card
+        cardHolderName:
+          type: string
+          description: Name of the Card holder.   
+        transactionStatus:
+          type: string
+          description: The status of the transaction.
+          example: 'Y' 
+        authenticationValue:
+          type: string
+          description: Cardholder authentication verification value (CAVV).
+        eci:
+          type: string
+          description: Electronic commerce indicator (ECI). The ECI value is part of the two data elements that indicate the transaction was processed electronically.
+          example: 05
+        messageVersion:
+          type: string
+          description: The 3DS2 version used for authentication.
+          example: 2.0.2
+        dsTransactionId:
+          type: string
+          description: Unique transaction identifier assigned by the Directory Server (DS) to identify a single transaction.     
+
+    AddCardMotoPayment:
+      type: object
+      required:
+        - amount
+        - shoppingSessionId
+        - cardNumber
+        - cardExpiration
+        - cardCvc
+        - cardHolderName
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the Card payment that should be added to the booking.
+        brand:
+          type: string
+          nullable: true
+          description: The brand of the selected co-badged card for the payment.  
+        shoppingSessionId:
+          type: string
+          description: The ID of the shopping session retrieved from the Shopping API.
+        cardNumber:
+          type: string
+          description: The Card number used for the payment of the booking. 
+        cardExpiration:
+          type: string
+          description: Expiration date of the Card. Expected format yyyyMM.
+        cardCvc:
+          type: string
+          description: 3 or 4-digit code used the verify the user of the Card
+        cardHolderName:
+          type: string
+          description: Name of the Card holder.   
+    AddSepaDirectDebitPayment:
+      type: object
+      required:
+        - amount
+        - shoppingSessionId
+        - accountNumber
+        - accountHolderName
+        - bicCode
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the Sepa Direct Debit payment that should be added to the booking.
+        shoppingSessionId:
+          type: string
+          description: Identifier for the session created by the Shopping API. 
+        accountNumber:
+          type: string
+          description: The account number used for the payment of the booking.
+        accountHolderName:
+          type: string
+          description: Account name of the debit holder.
+        bicCode:
+          type: string
+          description: BIC code of the issuing bank.
+
+    AddAgencyCreditPayment:
+      required:
+        - amount
+        - shoppingSessionId
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+          description: The amount of the AgencyCredit payment that should be added to the booking.
+        shoppingSessionId:
+          type: string
+          description: Identifier for the session created by the Shopping API. 
+
+    Add3DSAuthorization:
+      type: object
+      required:
+      - paRes
+      properties:
+        paRes:
+          type: string
+          description: Payment authorization response from NewSkies. 
+
+    AddAuthorization:
+      type: object
+      required:
+      - redirectResult
+      properties:
+        redirectResult:
+          type: string
+          description: Redirect result provided by Adyen after a payment has been completed
+
+    PaymentTransaction:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          description: The ID of the payment transaction.
+
+    PaymentTransactionEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentTransaction'
+        links:
+          type: array
+          nullable: true
+          description: Useful links for the added payment (i.e. to retrieve the status).
+          items:
+            $ref: '#/components/schemas/Link'
+
+    PaymentStatus:
+      type: object
+      properties:
+        status:
+            type: string
+            enum: [Unknown, Approved, Pending, Declined, Action]
+            description: The status of the payment
+        reason:
+            type: string
+            description: Reason for given status
+        bookingReference:
+          type: string
+          description: (Optional) BookingReference of the commited booking, only returned when status is approved.      
+
+    PaymentStatusEnvelope:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PaymentStatus'
+        links:
+          type: array
+          nullable: true
+          description: Useful links for the payment.
+          items:
+            $ref: '#/components/schemas/Link'
+
+    Link:
+      type: object
+      properties:
+        href:
+          type: string
+          description: The target URL of the link.
+        rel:
+          type: string
+          description: The relation type of the link.
+        method:
+          type: string
+          description: The HTTP method of the link.
+          
+    PaymentMethods:
+      type: object
+      properties:
+        data:
+          type: array
+          description: List of payment methods.
+          items:
+            $ref: '#/components/schemas/PaymentMethod'
+    
+    PaymentMethod:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Payment method name.
+          example: ideal
+        paymentFeeWaived:
+          type: boolean
+          description: Used to determine if the fee is waived for the payment method.   
+        issuers:
+          type: array
+          description: List of issuers (iDEAL only).
+          items:
+            $ref: '#/components/schemas/Issuer'
+    
+    Issuer:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID of the issuer.
+          example: 0031
+        name:
+          type: string
+          description: Name of the issuer.
+          example: ABN Amro
+    
+    InternalServerError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/internal-server-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/internal-server-error
+        title: 
+          type: string 
+          example: Internal Server Error.
+        status: 
+          type: integer 
+          example: 500
+        operationId:
+          type: string
+          example: fb05cc4403a30845aacabdcbf6b4f224
+      required:
+        - type
+        - operationId 
+    
+    Unauthorized:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/unauthorized
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/unauthorized
+        title: 
+          type: string 
+          example: No valid authentication credentials for requested resource.
+        status: 
+          type: integer 
+          example: 401
+        reason:
+          type: string
+          description: Optional, only used for FlyingBlue payments
+          example: FlyingBlueTokenAuthenticationFailed
+      required:
+        - type
+
+    Forbidden:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/forbidden
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/forbidden
+        title: 
+          type: string 
+          example: No valid scope present for requested resource.
+        status: 
+          type: integer 
+          example: 403
+      required:
+        - type
+
+    NotFound:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/not-found
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/not-found
+        title: 
+          type: string 
+          example: Session not found.
+        status: 
+          type: integer 
+          example: 404
+      required:
+        - type
+
+    ParameterValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/parameter-validation-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/parameter-validation-error
+        title: 
+          type: string 
+          example: One or more parameter values are not valid.
+        status: 
+          type: integer 
+          example: 400
+        invalid-parameters:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: include
+              reason:
+                type: string
+                example: must be a positive integer greater than 1.
+      required:
+        - type
+
+    OperationFailedError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: https://transavia.com/problems/operation-failed-error
+          description: Indicates the type of problem. Value should always be https://transavia.com/problems/operation-failed-error
+        title: 
+          type: string 
+          example: The operation failed.
+        status: 
+          type: integer 
+          example: 400
+        operationId:
+          type: string
+          example: 64de15d4-a5de-4fdf-af9a-29a5c0d0f9fe
+          description: Optional correlation-id for the operation
+        errorCode:
+          type: string
+          example: E123
+          description: Optional error code returned by the back-end system
+        errorType: 
+          type: string
+          example: Authentication
+          description: Optional error type returned by the back-end system          
+      required:
+        - type
+  
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

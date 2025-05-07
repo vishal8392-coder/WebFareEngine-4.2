@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="Exceptions" elementFormDefault="qualified" targetNamespace="Exceptions" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="MyFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExceptionCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExceptionText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HHInfoServiceVersion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ListenPort" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MachineIP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MachineName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MyFault" nillable="true" type="tns:MyFault" />
+</xs:schema>
