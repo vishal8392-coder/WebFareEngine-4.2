@@ -237,13 +237,21 @@ namespace WebFarePlugin.AirArabiaONEAPI
                                 continue;
                             }
 
-                            // Convert segments to Flights
                             var convertedFlights = option.flightSegments.Select(s => ConvertToFlight(s)).ToArray();
 
-                            // Init LegPaxFares and assign FlightIdentifier if missing
                             for (int i = 0; i < convertedFlights.Length; i++)
                             {
-                                InitFlightFares(m_Request, ref convertedFlights[i]);
+                                var paxFares = m_Request.Paxes.Select(p => new FaresResponsePassenger
+                                {
+                                    PassType = p.PassType,
+                                    DOB = p.DOB,
+                                    EquivFare = firstCabin.price.ToString("f", nfi),
+                                    EquivTax = "0.00",
+                                    Fare = firstCabin.price.ToString("f", nfi),
+                                    Tax = "0.00"
+                                }).ToArray();
+
+                                convertedFlights[i].LegPaxFares = paxFares;
 
                                 if (string.IsNullOrWhiteSpace(convertedFlights[i].FlightIdentifyer))
                                 {
@@ -252,26 +260,39 @@ namespace WebFarePlugin.AirArabiaONEAPI
                                 }
                             }
 
-                            // Create ResponseFare
+                            var firstSeg = convertedFlights[0].Segments[0];
+                            bool isOutbound = firstSeg.DepartureCode == m_szODs[0] && firstSeg.ArrivalCode == m_szODs[1];
+                            bool isInbound = !isOutbound && m_szODs.Length >= 4 && firstSeg.DepartureCode == m_szODs[2] && firstSeg.ArrivalCode == m_szODs[3];
+
+                            if (!isOutbound && !isInbound)
+                            {
+                                Console.WriteLine($"⚠️ Unknown direction for flight: {firstSeg.DepartureCode} to {firstSeg.ArrivalCode}");
+                                continue;
+                            }
+
                             var fare = new ResponseFare
                             {
                                 Currency = "AED",
-                                FlightsOut = convertedFlights,
-                                FlightsIn = new Flight[0]
+                                FlightsOut = isOutbound ? convertedFlights : new Flight[0],
+                                FlightsIn = isInbound ? convertedFlights : new Flight[0]
                             };
 
-                            string fareKey = $"{ondRoute}|{flightDate}|{firstCabin.price}";
+                            string fareKey = $"{ondRoute}|{flightDate}|{firstCabin.price}|{(isOutbound ? "OUT" : "IN")}";
 
                             if (!faresIDs.ContainsKey(fareKey))
                             {
                                 faresIDs[fareKey] = fare;
-                                faOutbound.AddRange(fare.FlightsOut);
-                                Console.WriteLine($"✅ Added fare: {fareKey}, segments: {fare.FlightsOut.Length}");
+
+                                if (isOutbound)
+                                    faOutbound.AddRange(convertedFlights);
+                                else
+                                    faInbound.AddRange(convertedFlights);
+
+                                Console.WriteLine($"✅ Added {(isOutbound ? "Outbound" : "Inbound")} fare: {fareKey}, segments: {convertedFlights.Length}");
                             }
                         }
                     }
                 }
-
                 if (faresIDs.Count > 0)
                     Fares = faresIDs.Select(x => x.Value).ToList();
 
@@ -284,7 +305,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
             return Fares.Count;
         }
-
 
         private Flight ConvertToFlight(FlightSegment s)
         {
@@ -324,106 +344,91 @@ namespace WebFarePlugin.AirArabiaONEAPI
             };
         }
 
-
         object ComposeFlightRQ(CarrierConfigData configData, LegFareDates[] faredates)
-    {
-        try
         {
-            // ✅ Validate Inputs
-            if (m_szODs == null || m_szODs.Length < 2)
+            try
             {
-                Console.WriteLine("🚨 Error: Missing origin/destination codes.");
-                return null;
-            }
+                if (m_szODs == null || m_szODs.Length < 2)
+                    return null;
 
-            if (faredates == null || faredates.Length == 0)
-            {
-                Console.WriteLine("🚨 Error: Fare dates are missing.");
-                return null;
-            }
+                var searchOnds = new List<object>();
 
-            // ✅ Extract Departure & Return Dates
-            string departureDate = WFEDate.GetSystemDate(WFEDate.AddWFEDays(faredates[0].m_DepDate, -Math.Min(faredates[0].m_CheckBack, 14))).ToString("yyyy-MM-dd");
-
-            string returnDate = (faredates.Length > 1)
-                ? WFEDate.GetSystemDate(WFEDate.AddWFEDays(faredates[1].m_DepDate, -Math.Min(faredates[1].m_CheckBack, 14))).ToString("yyyy-MM-dd")
-                : "";
-
-            // ✅ Validate Passenger Counts
-            int adultCount = GetNbOfAdults(m_Request.Paxes);
-            int childCount = GetNbOfChildren(m_Request.Paxes);
-            int infantCount = GetNbOfInfants(m_Request.Paxes);
-
-            if (adultCount < 0 || childCount < 0 || infantCount < 0)
-            {
-                Console.WriteLine("🚨 Error: Invalid passenger count.");
-                return null;
-            }
-
-            // ✅ Validate Branded Fare
-            string brandedFare = IsCalendarFares ? "Basic" :
-                (string.IsNullOrWhiteSpace(configData.PromoCode) || !"Basic,Plus,Max".Contains(configData.PromoCode) ? "All" : configData.PromoCode);
-
-            // ✅ Construct JSON Request
-            var flightRequest = new
-            {
-                searchOnds = new[]
-                {
-                new
+                // First leg (always exists)
+                string depDate1 = WFEDate.GetSystemDate(faredates[0].m_DepDate).ToString("yyyy-MM-dd");
+                searchOnds.Add(new
                 {
                     origin = new { code = m_szODs[0], locationType = "AIRPORT" },
                     destination = new { code = m_szODs[1], locationType = "AIRPORT" },
-                    searchStartDate = departureDate,
-                    searchEndDate = departureDate,
-                    preferredDate = departureDate,
+                    searchStartDate = depDate1,
+                    searchEndDate = depDate1,
+                    preferredDate = depDate1,
                     bookingType = "NORMAL",
                     cabinClass = "Y",
                     ondRef = $"{m_szODs[0]}/{m_szODs[1]}",
                     interlineQuoteDetails = (object)null
-                }
-            },
-                paxCounts = new[]
+                });
+
+                // Return leg (if exists)
+                if (faredates.Length > 1 && m_szODs.Length >= 4)
                 {
+                    string depDate2 = WFEDate.GetSystemDate(faredates[1].m_DepDate).ToString("yyyy-MM-dd");
+                    searchOnds.Add(new
+                    {
+                        origin = new { code = m_szODs[2], locationType = "AIRPORT" },
+                        destination = new { code = m_szODs[3], locationType = "AIRPORT" },
+                        searchStartDate = depDate2,
+                        searchEndDate = depDate2,
+                        preferredDate = depDate2,
+                        bookingType = "NORMAL",
+                        cabinClass = "Y",
+                        ondRef = $"{m_szODs[2]}/{m_szODs[3]}",
+                        interlineQuoteDetails = (object)null
+                    });
+                }
+
+                // Pax counts
+                int adultCount = GetNbOfAdults(m_Request.Paxes);
+                int childCount = GetNbOfChildren(m_Request.Paxes);
+                int infantCount = GetNbOfInfants(m_Request.Paxes);
+
+                string brandedFare = IsCalendarFares ? "Basic" :
+                    (string.IsNullOrWhiteSpace(configData.PromoCode) || !"Basic,Plus,Max".Contains(configData.PromoCode) ? "All" : configData.PromoCode);
+
+                var flightRequest = new
+                {
+                    searchOnds = searchOnds.ToArray(),
+                    paxCounts = new[]
+                    {
                 new { count = adultCount, paxType = "ADT" },
                 new { count = childCount, paxType = "CHD" },
                 new { count = infantCount, paxType = "INF" }
             },
-                isReturn = false,
-                currencyCode = "AED",
-                cabinClass = "Y",
-                metaData = new
-                {
-                    agentCode = "AABCMN8317",
-                    country = "AE",
-                    station = m_szODs[0],
-                    salesChannel = "OTA",
-                    otherMetaData = new[]
+                    isReturn = faredates.Length > 1,
+                    currencyCode = "AED",
+                    cabinClass = "Y",
+                    metaData = new
                     {
+                        agentCode = "AABCMN8317",
+                        country = "AE",
+                        station = m_szODs[0],
+                        salesChannel = "OTA",
+                        otherMetaData = new[]
+                        {
                     new { metaDataKey = "SKIP_OND_MERGE", metaDataValue = "false" }
                 }
-                }
-            };
+                    }
+                };
 
-            // ✅ Serialize JSON with Formatting
-            //string jsonFlightRequest = JsonConvert.SerializeObject(flightRequest, Formatting.Indented)
-            //    .Replace("{", "{\r\n")
-            //    .Replace("}", "\r\n}")
-            //    .Replace("[", "[\r\n")
-            //    .Replace("]", "\r\n]");
-
-            // ✅ Debugging Log
-            Console.WriteLine($"✅ Flight Request Created Successfully:\n{flightRequest}");
-            return flightRequest;
+                return flightRequest;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("ComposeFlightRQ error: " + ex.Message);
+                return null;
+            }
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"❌ Exception in ComposeFlightRQ: {ex.Message}");
-            return null;
-        }
-    }
 
-
-    public override string FillFareIDGeneralField(ResponseFare fare)
+        public override string FillFareIDGeneralField(ResponseFare fare)
 		{
 			// *** Add extra info to general field of FareID here
 			return base.FillFareIDGeneralField(fare) + ",SRC=FS";
@@ -448,8 +453,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			}
 			return m_Responses.Count;
 		}
-
-       
 
         int ParseAirShoppingRS(IATA_AirShoppingRS airShoppingRS, CarrierConfigData configData, FareDates faredates, ref List<ResponseFare> Fares, ref List<Flight> faOutbound, ref List<Flight> faInbound)
         {
