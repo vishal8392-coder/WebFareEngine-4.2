@@ -196,7 +196,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			return string.IsNullOrWhiteSpace(ruleResponse) ? WebFareErrors.ERR_UNABLE_TO_GET_RULE : 1;
 		}
 
-
 		protected override int GetPluginPaymentMethods(string CarrierUrl, string CarrierCode, string TransactionID, DetailRequest Request, int nTimeout, out PaymentMethod[] PaymentResponses, string[] PluginSpecifics, bool bSecure, int nEvaluatedPayment)
 		{
 			PaymentResponses = null;
@@ -204,7 +203,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
 			return PaymentResponses != null && PaymentResponses.Length > 0 ? PaymentResponses.Length : WebFareErrors.ERR_UNABLE_TO_GET_PAYMENTS;
 		}
-
 
 		protected override int GetPluginBoardingDetails(string CarrierUrl, string CarrierCode, string TransactionID, DetailRequest Request, int nTimeout, string[] PluginSpecifics, out BoardingDetails[] Responses)
 		{
@@ -214,14 +212,13 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			return Responses != null && Responses.Length != 0 ? Responses.Length : WebFareErrors.ERR_UNABLE_TO_GET_BOARDING;
 		}
 
+
         public override int GetSeatMaps(string CarrierUrl, string CarrierCode, string TransactionID, SeatMapRequest Request, out SeatMap[] Responses, int nTimeout, string[] PluginSpecifics)
         {
             Responses = null;
             CarrierConfigData configData = null;
             string[] flightIDs = null;
             SeatMapPassenger[] paxes = null;
-            int ret = 0;
-            string rawResponse = "";
             string origCurrency = "";
             string destCurrency = "";
 
@@ -232,23 +229,20 @@ namespace WebFarePlugin.AirArabiaONEAPI
                     return WebFareErrors.ERR_INVALID_CONFIG;
 
                 flightIDs = Request.FareID?.FlightIdentifiers ?? ParseFlightIDsFromFareID(Request.FareID?.FareIdentifier);
-                if (Request.Passengers?.Length > 0)
-                    paxes = Request.Passengers;
-                else if (!string.IsNullOrWhiteSpace(Request.FareID?.FareIdentifier))
-                    paxes = Request.FareID.FareIdentifier.Split('|')[4].Split(',').Select(p => new SeatMapPassenger(p, null)).ToArray();
+
+                paxes = Request.Passengers?.Length > 0
+                    ? Request.Passengers
+                    : Request.FareID?.FareIdentifier?.Split('|')[4].Split(',').Select(p => new SeatMapPassenger(p, null)).ToArray();
 
                 origCurrency = Request.FareID?.FareIdentifier?.Split('|')?.ElementAtOrDefault(8)?.Substring(0, 3);
                 destCurrency = Request.FareID?.CurrencyCode ?? origCurrency;
 
-                // Build SOAP XML request for each segment
                 string soapRequest = BuildSeatMapRequest(Request, configData);
                 string soapResponse = APIConnection.CallSoapApi(CarrierUrl, soapRequest, nTimeout);
-
                 if (string.IsNullOrWhiteSpace(soapResponse))
                     return WebFareErrors.ERR_UNABLE_TO_GET_SEATMAPS;
 
-                // Parse SOAP response
-                List<SeatMap> seatMaps = ParseSeatMapResponse(soapResponse, origCurrency, destCurrency, flightIDs, paxes, this.ResponseInfo);
+                List<SeatMap> seatMaps = ParseSeatMap(soapResponse, origCurrency, destCurrency, flightIDs, paxes, this.ResponseInfo);
                 if (seatMaps == null || seatMaps.Count == 0)
                     return WebFareErrors.ERR_NO_SEATS_AVAILABLE;
 
@@ -262,56 +256,76 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
             return WebFareErrors.ERR_UNABLE_TO_GET_SEATMAPS;
         }
+
         public static string BuildSeatMapRequest(SeatMapRequest request, CarrierConfigData configData)
         {
             StringBuilder sb = new StringBuilder();
-            string username = configData.UserName;
-            string password = configData.UserPassword;
+            string username = configData.AgentID;
+            string password = configData.Password;
 
             sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
-            sb.Append("<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://www.opentravel.org/OTA/2003/05\" xmlns:wsse=\"http://schemas.xmlsoap.org/ws/2002/12/secext\">");
+            sb.Append("<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" ");
+            sb.Append("xmlns:ns=\"http://www.opentravel.org/OTA/2003/05\" ");
+            sb.Append("xmlns:wsse=\"http://schemas.xmlsoap.org/ws/2002/12/secext\" ");
+            sb.Append("xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" ");
+            sb.Append("xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">");
+
             sb.Append("<soapenv:Header>");
-            sb.Append("<wsse:Security>");
+            sb.Append("<wsse:Security soapenv:mustUnderstand=\"1\">");
             sb.Append($"<wsse:UsernameToken><wsse:Username>{username}</wsse:Username><wsse:Password>{password}</wsse:Password></wsse:UsernameToken>");
             sb.Append("</wsse:Security>");
             sb.Append("</soapenv:Header>");
+
             sb.Append("<soapenv:Body>");
-            sb.Append("<ns:OTA_AirSeatMapRQ Version=\"1.0\" PrimaryLangID=\"EN\">\n");
-            sb.Append("<ns:SeatMapRequests>\n");
+            sb.Append("<ns:OTA_AirSeatMapRQ Version=\"1.0\" PrimaryLangID=\"EN\">");
+            sb.Append("<ns:SeatMapRequests>");
 
             foreach (var flightId in request.FareID.FlightIdentifiers)
             {
                 var parts = flightId.Split('|');
                 if (parts.Length < 8) continue;
+
                 string flightNumber = parts[3];
                 string departureDate = parts[2];
                 string origin = parts[0];
                 string destination = parts[1];
                 string airlineCode = parts[5];
 
+                // optional departure time logic
+                string departureTime = "00:00"; // fallback if not available
+                if (parts.Length >= 9)
+                    departureTime = parts[8];
+
                 sb.Append("<ns:SeatMapRequest>");
                 sb.Append("<ns:FlightSegmentInfo ");
-                sb.Append($"DepartureDateTime=\"{departureDate}T00:00:00\" FlightNumber=\"{flightNumber}\">");
+                sb.Append($"DepartureDateTime=\"{departureDate}T{departureTime}:00\" FlightNumber=\"{flightNumber}\">");
                 sb.Append($"<ns:DepartureAirport LocationCode=\"{origin}\" />");
                 sb.Append($"<ns:ArrivalAirport LocationCode=\"{destination}\" />");
                 sb.Append($"<ns:OperatingAirline Code=\"{airlineCode}\" />");
                 sb.Append("</ns:FlightSegmentInfo>");
-                sb.Append("</ns:SeatMapRequest>\n");
+                sb.Append("</ns:SeatMapRequest>");
             }
 
-            sb.Append("</ns:SeatMapRequests>\n</ns:OTA_AirSeatMapRQ>\n</soapenv:Body>\n</soapenv:Envelope>");
+            sb.Append("</ns:SeatMapRequests>");
+            sb.Append("</ns:OTA_AirSeatMapRQ>");
+            sb.Append("</soapenv:Body>");
+            sb.Append("</soapenv:Envelope>");
+
             return sb.ToString();
         }
-        public static List<SeatMap> ParseSeatMapResponse(string xmlResponse, string origCurrency, string destCurrency, string[] flightIDs, SeatMapPassenger[] paxes, ResponseInfoDetails responseInfo)
+
+
+        public static List<SeatMap> ParseSeatMap(string xmlResponse, string origCurrency, string destCurrency, string[] flightIDs, SeatMapPassenger[] paxes, ResponseInfoDetails responseInfo)
         {
             List<SeatMap> seatMaps = new List<SeatMap>();
+
             try
             {
                 string xmlns = "http://www.opentravel.org/OTA/2003/05";
                 XDocument doc = XDocument.Parse(xmlResponse);
                 var responses = doc.Descendants(XName.Get("SeatMapResponse", xmlns)).ToList();
-
                 int segmentIndex = 0;
+
                 foreach (var smResponse in responses)
                 {
                     string flightID = flightIDs.Length > segmentIndex ? flightIDs[segmentIndex] : "UNKNOWN";
@@ -332,7 +346,19 @@ namespace WebFarePlugin.AirArabiaONEAPI
                             string seatNumber = seat.Attribute("SeatNumber")?.Value;
                             string column = Regex.Replace(seatNumber, "\\d", "");
                             string priceStr = seat.Attribute("SeatCharacteristics")?.Value;
-                            double.TryParse(priceStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double price);
+                            string[] characteristics = priceStr?.Split(',');
+                            double price = 0;
+
+                            foreach (var val in characteristics)
+                            {
+                                if (double.TryParse(val, NumberStyles.Any, CultureInfo.InvariantCulture, out double p))
+                                {
+                                    price = p;
+                                    break;
+                                }
+                            }
+
+                            string allTags = string.Join(",", characteristics.Where(c => !double.TryParse(c, out _)));
 
                             SeatMapPrice smp = null;
                             if (price > 0)
@@ -358,11 +384,11 @@ namespace WebFarePlugin.AirArabiaONEAPI
                             seatDetails.Add(new SeatDetail
                             {
                                 SeatColumn = column,
-                                //SeatRow = rowNumber,
                                 PriceIndex = smp?.PriceIndex ?? 0,
                                 Availability = seat.Attribute("SeatAvailability")?.Value == "VAC" ? 1 : 0,
                                 Reserved = $"SEAT={seatNumber},",
-                                RestrictedSeat = 0
+                                Characteristic = allTags,
+                                RestrictedSeat = allTags.Contains("Child allowed") ? 0 : 1
                             });
                         }
 
@@ -387,6 +413,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
             {
                 WebFareBasePlugin.AddErrorToResponseInfo(responseInfo, ex.ToString());
             }
+
             return seatMaps;
         }
 
