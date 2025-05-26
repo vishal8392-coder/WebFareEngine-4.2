@@ -240,7 +240,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                             // Extract fare details
                             decimal baseFare = firstCabin.price;
                             decimal tax = 0m; // Optional: add tax parsing here if available
-                            string brandName = MapFareFamilyToBrand(firstCabin.fareFamily);
+                            string brandName = firstCabin.fareFamily;
                             string farebase = ""; // Not provided in this model
 
                             // Convert all flight segments
@@ -308,47 +308,135 @@ namespace WebFarePlugin.AirArabiaONEAPI
         }
 
 
+    //    private Flight ConvertToFlight(
+    //FlightSegment s,
+    //decimal baseFare,
+    //decimal tax,
+    //string brandName,
+    //string farebase)
+    //    {
+    //        var segment = new Segment
+    //        {
+    //            SegmentID = int.TryParse(s.flightSegmentId, out var id) ? id : 0,
+    //            CarrierCode = s.flightNumber?.Substring(0, 2),
+    //            DepartureCode = s.origin?.airportCode,
+    //            ArrivalCode = s.destination?.airportCode,
+    //            DepartureDate = s.departureDateTimeLocal?.Split('T')[0],
+    //            DepartureTime = s.departureDateTimeLocal?.Split('T').ElementAtOrDefault(1),
+    //            ArrivalDate = s.arrivalDateTimeLocal?.Split('T')[0],
+    //            ArrivalTime = s.arrivalDateTimeLocal?.Split('T').ElementAtOrDefault(1),
+    //            FlightNumber = s.flightNumber,
+    //            Farebase = farebase,
+    //            AvailSeats = 9,
+    //            ArrivalTerminal = s.destination?.terminal,
+    //            DepartureTerminal = s.origin?.terminal,
+    //            BookingClass = brandName, // Or actual class if known
+    //            CabinClass = 1,
+    //            TravelTime = 0,
+    //            OperatingCarrier = s.modelName,
+    //            BrandName = brandName,
+    //            EquipmentCode = s.aircraftModel,
+    //            SegmentStatus = "Confirmed",
+    //            Extensions = $"FLIGHTID={s.origin?.airportCode}{s.destination?.airportCode}{s.departureDateTimeLocal?.Split('T')[0]}{s.flightNumber}"
+    //        };
+
+    //        // 🎯 Build price part and baggage info
+    //        string pp = $"[{baseFare:F2}:::{tax:F2}::]";
+    //        string fb = brandName.ToUpper() == "BASIC" ? "NIL"
+    //                   : brandName.ToUpper() == "PLUS" ? "20K"
+    //                   : brandName.ToUpper() == "MAX" ? "30K"
+    //                   : "";
+
+    //        // 🆔 Final FlightIdentifyer
+    //        string flightID = BuildFlightID(new[] { segment }, $"FB={fb},PP={pp}");
+
+    //        return new Flight
+    //        {
+    //            Segments = new[] { segment },
+    //            FlightIdentifyer = flightID + "|AED" + (baseFare + tax).ToString("F2"),
+    //            MajorCarrier = segment.CarrierCode,
+    //            LegPaxFares = m_Request.Paxes.Select(p => new FaresResponsePassenger
+    //            {
+    //                PassType = p.PassType,
+    //                DOB = p.DOB,
+    //                Fare = baseFare.ToString("F2"),
+    //                Tax = tax.ToString("F2"),
+    //                EquivFare = baseFare.ToString("F2"),
+    //                EquivTax = tax.ToString("F2")
+    //            }).ToArray()
+    //        };
+    //    }
+   
         private Flight ConvertToFlight(
-            FlightSegment s,
-            decimal baseFare,
-            decimal tax,
-            string brandName,
-            string farebase)
+     FlightSegment s,
+     decimal baseFare,
+     decimal tax,
+     string brandName,
+     string farebase)
         {
+            // 1️⃣ DateTime formatting (to Transavia style)
+            var depDateTime = DateTime.Parse(s.departureDateTimeLocal);
+            var arrDateTime = DateTime.Parse(s.arrivalDateTimeLocal);
+
+            string formattedDepDate = depDateTime.ToString("yyyyMMdd");
+            string formattedDepTime = depDateTime.ToString("HHmm");
+            string formattedArrDate = arrDateTime.ToString("yyyyMMdd");
+            string formattedArrTime = arrDateTime.ToString("HHmm");
+
+            // 2️⃣ Use actual booking class if available
+            var bookingClass = brandName;
+
             var segment = new Segment
             {
                 SegmentID = int.TryParse(s.flightSegmentId, out var id) ? id : 0,
                 CarrierCode = s.flightNumber?.Substring(0, 2),
                 DepartureCode = s.origin?.airportCode,
                 ArrivalCode = s.destination?.airportCode,
-                DepartureDate = s.departureDateTimeLocal?.Split('T')[0],
-                DepartureTime = s.departureDateTimeLocal?.Split('T').ElementAtOrDefault(1),
-                ArrivalDate = s.arrivalDateTimeLocal?.Split('T')[0],
-                ArrivalTime = s.arrivalDateTimeLocal?.Split('T').ElementAtOrDefault(1),
+                DepartureDate = formattedDepDate,
+                DepartureTime = formattedDepTime,
+                ArrivalDate = formattedArrDate,
+                ArrivalTime = formattedArrTime,
                 FlightNumber = s.flightNumber,
                 Farebase = farebase,
                 AvailSeats = 9,
                 ArrivalTerminal = s.destination?.terminal,
                 DepartureTerminal = s.origin?.terminal,
-                BookingClass = brandName, // Or actual class if known
+                BookingClass = bookingClass,
                 CabinClass = 1,
                 TravelTime = 0,
                 OperatingCarrier = s.modelName,
-                BrandName = brandName,
+                BrandName = MapFareFamilyToBrand(brandName),
                 EquipmentCode = s.aircraftModel,
                 SegmentStatus = "Confirmed",
-                Extensions = $"FLIGHTID={s.origin?.airportCode}{s.destination?.airportCode}{s.departureDateTimeLocal?.Split('T')[0]}{s.flightNumber}"
+                Extensions = $"FLIGHTID={s.origin?.airportCode}{s.destination?.airportCode}{formattedDepDate}{s.flightNumber}"
             };
 
-            // 🎯 Build price part and baggage info
+            // 3️⃣ Build price part and baggage info (based on booking class)
             string pp = $"[{baseFare:F2}:::{tax:F2}::]";
-            string fb = brandName.ToUpper() == "BASIC" ? "NIL"
-                       : brandName.ToUpper() == "PLUS" ? "20K"
-                       : brandName.ToUpper() == "MAX" ? "30K"
-                       : "";
+            string fb = "";
+            switch (bookingClass.ToUpper())
+            {
+                case "Y":
+                    fb = "NIL";
+                    break;
+                case "B":
+                    fb = "20K";
+                    break;
+                case "A":
+                    fb = "30K";
+                    break;
+                default:
+                    fb = "";
+                    break;
+            }
 
-            // 🆔 Final FlightIdentifyer
-            string flightID = BuildFlightID(new[] { segment }, $"FB={fb},PP={pp}");
+            // 4️⃣ Final FlightIdentifyer (Transavia-style)
+            string flightID = $"{segment.CarrierCode},{segment.CarrierCode},{segment.FlightNumber}," +
+                              $"{segment.DepartureCode},{segment.ArrivalCode}," +
+                              $"{formattedDepDate},{formattedDepTime},{formattedArrDate},{formattedArrTime}," +
+                              $"{bookingClass},{farebase},{MapFareFamilyToBrand(brandName)}," +
+                              $"FLIGHTID={segment.DepartureCode}{segment.ArrivalCode}{formattedDepDate}{segment.FlightNumber};" +
+                              $"@FB={fb},PP={pp},@";
 
             return new Flight
             {
@@ -478,145 +566,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			return m_Responses.Count;
 		}
 
-        int ParseAirShoppingRS(IATA_AirShoppingRS airShoppingRS, CarrierConfigData configData, FareDates faredates, ref List<ResponseFare> Fares, ref List<Flight> faOutbound, ref List<Flight> faInbound)
-        {
-            try
-            {
-                OffersGroupType offergroup = (airShoppingRS.Items?.FirstOrDefault(x => x is AirShoppingResponseType) as AirShoppingResponseType).OffersGroup;
-                if (offergroup?.CarrierOffers == null)
-                    return 0;
-                DataListsType datalist = (airShoppingRS.Items?.FirstOrDefault(x => x is AirShoppingResponseType) as AirShoppingResponseType).DataLists;
-                if (datalist == null)
-                    return 0;
-
-                int paxNb = GetNbOfPaxesWithoutInfants(m_Request.Paxes);
-                DateTime depDateOut = WFEDate.GetSystemDate(faredates.m_szOutDate);
-                DateTime depDateIn = Oneway ? depDateOut : WFEDate.GetSystemDate(faredates.m_szInDate);
-                Dictionary<string, ResponseFare> faresIDs = new Dictionary<string, ResponseFare>();
-                TaxBreakDowns = InBooking ? new Dictionary<string, Dictionary<string, List<TaxDetail>>>() : null;
-                string rules = "";
-
-                foreach (CarrierOffersType carrieroffer in offergroup.CarrierOffers)
-                {
-                    if (carrieroffer.Offer != null)
-                    {
-                        foreach (NewOfferType offer in carrieroffer.Offer)
-                        {
-                            if ("VY TR".Contains(CarrierVersion))
-                                ParseFlights(offer, datalist, faredates, depDateOut, depDateIn, paxNb, ref faOutbound, ref faInbound, ref rules);
-                        }
-                    }
-                    //					ParseCalendar(airlineoffer, faredates, depDateOut, depDateIn, ref faresIDs, ref faOutbound, ref faInbound);
-                }
-                if (faresIDs.Count > 0)
-                    Fares = faresIDs.Select(x => x.Value).ToList();
-            }
-            catch (Exception ex)
-            {
-
-            }
-            return 0;
-        }
-
-        /////////////////////////////////////////////////////////////////////////////////////////////////////
-        int ParseFlights(NewOfferType offer, DataListsType datalist, FareDates faredates, DateTime depDateOut, DateTime depDateIn, int paxNb, ref List<Flight> faOutbound, ref List<Flight> faInbound, ref string rules)
-        {
-            try
-            {
-                FareDetailType[] flightPrices = null;
-                string offerID = "", fareBase = "";
-
-
-                NewOfferItemType[] prices = offer.OfferItem.Where(o => o.FareDetail?.ElementAtOrDefault(0) != null).ToArray();
-                string[] flightIDrefs = (offer.OfferItem.FirstOrDefault(i => i?.Service?.FirstOrDefault(s => s.OfferServiceAssociation.Item is PaxJourneyRefType) != null)?.Service?.FirstOrDefault()?.OfferServiceAssociation?.Item as PaxJourneyRefType)?.PaxJourneyRefID;
-                flightPrices = prices.ElementAtOrDefault(0)?.FareDetail;
-                offerID = offer.OfferID + "_" + offer.OwnerCode + ";" + string.Join(";", offer.OfferItem.Select(x => x.OfferItemID + ":" + x.Service?.ElementAtOrDefault(0)?.PaxRefID.Aggregate((s1, s2) => s1 + " " + s2))) + ".";
-
-                string farePrice = "", fee = "";
-                string currency = m_Request.CurrencyCode;
-                var paxPrices = ParsePaxPrices(CarrierVersion, prices, 1, ref currency, ref farePrice, ref fee, InBooking);
-                double childDiscount = 0.0, teenDiscount = 0.0;
-                var discountcode = GetSpecialDiscountCode(CarrierVersion, m_Request.SpecialDiscounts);
-
-                // rules
-                string ruleName = "", handBag = "", holdBag = "", hold = "";
-
-                // segments
-                foreach (var flightIDref in flightIDrefs)
-                {
-                    Segment[] Segs = BuildSegments(CarrierVersion, datalist, flightIDref, flightPrices, paxNb, m_Request.CabinClass, out int legTravelTime);
-                    if (Segs?.ElementAtOrDefault(0) == null)
-                        continue;
-                    if (CarrierVersion == "VY")
-                    {
-                        // Add BookingClass
-                        string bc = AuxAirArabiaONEAPI.GetValueRegex(offer.OfferID, @"\^\w+\~(\w)", 1);
-                        foreach (Segment s in Segs)
-                            s.BookingClass = bc;
-                    }
-
-                    bool outbound = Segs[0].DepartureCode == m_szODs[0] && Segs.Last().ArrivalCode == m_szODs[1];
-                    if (Segs?.ElementAtOrDefault(0) != null)
-                    {
-                        if (faredates.CheckDates(m_Request, Segs[0].DepartureDate, outbound) && faredates.CheckTimes(Segs, outbound))
-                        {
-                            int cell = 0;
-                            if (IsCalendarFares)
-                            {
-                                DateTime actDate = WFEDate.GetSystemDate(Segs[0].DepartureDate);
-                                if (!faredates.GetCalendarCells(m_Request, outbound ? depDateOut : depDateIn, actDate, outbound, out cell))
-                                    continue;
-                                Segs[0].EquipmentCode = cell.ToString();
-                            }
-                            holdBag = Segs[0].BrandName.Contains("OPTIMA") ? "25" : "0";
-                            string offerDesc = AuxAirArabiaONEAPI.BuildJSON(
-                                    "C", "oid", offer.OfferID,
-                                    "C", "owner", offer.OwnerCode,
-                                    "C", "exp", offer.OfferExpirationTimeLimitDateTimeSpecified ? offer.OfferExpirationTimeLimitDateTime.ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff'Z'") : "",
-                                    "C", "ototal", offer.TotalPrice?.TotalAmount?.Value.ToString("F2", nfi),
-                                    "A", "oiids", string.Join(",", offer.OfferItem.Select(x => "\"" + x.OfferItemID + ":" + x.Service?.ElementAtOrDefault(0)?.PaxRefID.Aggregate((s1, s2) => s1 + " " + s2) + "\"")),
-                                    "EA", "", "",
-                                    "C", "flightid", flightIDref,
-                                    "A", "segmentids", string.Join(",", Segs.Select(s => "\"" + s.Extensions + "\"").ToArray()),
-                                    "EA", "", "",
-                                    "A", "paxids", string.Join(",", datalist.PaxList.Select(p => p.PaxID).ToArray()),
-                                    "EA", "", ""
-                            );
-                            string flightID = BuildFlightID(Segs).Replace("@@", "@FB=" + holdBag + (discountcode != "" ? ",DISC=" + discountcode : "") + ",OFFERDESC=" + offerDesc + "@");
-
-                            Flight SingleFlight = new Flight()
-                            {
-                                FlightIdentifyer = flightID + "|" + currency + farePrice,
-                                Segments = Segs,
-                                ClassOfFlight = currency + "|" + farePrice + "|" + cell + "|" + currency + farePrice,
-                                LegTravelTime = legTravelTime,
-                                Reserved = offerDesc
-                            };
-#if DEBUG
-                            SingleFlight.Extensions = SingleFlight.Reserved;
-#endif
-                            if (InBooking && paxPrices.First().Value.Item4 != null)
-                                TaxBreakDowns[SingleFlight.FlightIdentifyer] = paxPrices.ToDictionary(x => x.Key, y => y.Value.Item4);
-                            InitFlightFares(m_Request, ref SingleFlight);
-                            for (int i = 0; i < SingleFlight.LegPaxFares.Length; i++)
-                            {
-                                var pax = SingleFlight.LegPaxFares[i];
-                                int idx = i + 1;
-                                Tuple<double, double, double, List<TaxDetail>> p;
-                                p = paxPrices.First(x => x.Key == pax.Extensions).Value;
-                                pax.EquivFare = p.Item1.ToString("f", nfi);
-                                pax.EquivTax = p.Item2.ToString("f", nfi);
-                            }
-                            (outbound ? faOutbound : faInbound).Add(SingleFlight);
-                        }
-                    }
-                }
-                return faOutbound.Count;
-            }
-            catch { }
-            return 0;
-        }
-
         public static Segment[] BuildSegments(string CarrierVersion, DataListsType datalist, string flightID, FareDetailType[] flightPrices, int paxNb, int cclass, out int legtraveltime)
         {
             legtraveltime = 0;
@@ -718,7 +667,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
         }
 
         /// ***********************************************************************************************
-
 
         public static string BuildFlightID(Segment[] segments, string pars = "")
         {

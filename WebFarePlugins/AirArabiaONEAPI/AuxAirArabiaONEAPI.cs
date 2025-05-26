@@ -212,7 +212,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			return Responses != null && Responses.Length != 0 ? Responses.Length : WebFareErrors.ERR_UNABLE_TO_GET_BOARDING;
 		}
 
-
         public override int GetSeatMaps(string CarrierUrl, string CarrierCode, string TransactionID, SeatMapRequest Request, out SeatMap[] Responses, int nTimeout, string[] PluginSpecifics)
         {
             Responses = null;
@@ -313,7 +312,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
             return sb.ToString();
         }
-
 
         public static List<SeatMap> ParseSeatMap(string xmlResponse, string origCurrency, string destCurrency, string[] flightIDs, SeatMapPassenger[] paxes, ResponseInfoDetails responseInfo)
         {
@@ -424,7 +422,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
 			return Responses != null && Responses.Length != 0 ? Responses.Length : WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
 		}
-
 
 		public override int GetSummaryPage(string szCarrierURL, string szCarrierCode, string szTransactionID, SummaryRequest Request, out string LinkToSummaryPage, int nTimeout, string[] PluginSpecifics)
 		{
