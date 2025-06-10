@@ -120,7 +120,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 object flightRQ = ComposeFlightRQ(configData, faredates);
                 if (flightRQ == null)
                 {
-                    Console.WriteLine("🚨 Error: Failed to compose Flight request.");
+                    Console.WriteLine(" Error: Failed to compose Flight request.");
                     return 0;
                 }
 
@@ -148,14 +148,14 @@ namespace WebFarePlugin.AirArabiaONEAPI
                         {
                             if (flightRS != null)
                                 break;
-                            Console.WriteLine("🔄 Retrying Flight API call...");
+                            Console.WriteLine("Retrying Flight API call...");
                             Thread.Sleep(1000);
                         }
                     }
 
                     if (flightRS == null)
                     {
-                        Console.WriteLine("🚨 Error: Invalid response from Flight API.");
+                        Console.WriteLine("Error: Invalid response from Flight API.");
                         return 0;
                     }
 
@@ -308,65 +308,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
         }
 
 
-    //    private Flight ConvertToFlight(
-    //FlightSegment s,
-    //decimal baseFare,
-    //decimal tax,
-    //string brandName,
-    //string farebase)
-    //    {
-    //        var segment = new Segment
-    //        {
-    //            SegmentID = int.TryParse(s.flightSegmentId, out var id) ? id : 0,
-    //            CarrierCode = s.flightNumber?.Substring(0, 2),
-    //            DepartureCode = s.origin?.airportCode,
-    //            ArrivalCode = s.destination?.airportCode,
-    //            DepartureDate = s.departureDateTimeLocal?.Split('T')[0],
-    //            DepartureTime = s.departureDateTimeLocal?.Split('T').ElementAtOrDefault(1),
-    //            ArrivalDate = s.arrivalDateTimeLocal?.Split('T')[0],
-    //            ArrivalTime = s.arrivalDateTimeLocal?.Split('T').ElementAtOrDefault(1),
-    //            FlightNumber = s.flightNumber,
-    //            Farebase = farebase,
-    //            AvailSeats = 9,
-    //            ArrivalTerminal = s.destination?.terminal,
-    //            DepartureTerminal = s.origin?.terminal,
-    //            BookingClass = brandName, // Or actual class if known
-    //            CabinClass = 1,
-    //            TravelTime = 0,
-    //            OperatingCarrier = s.modelName,
-    //            BrandName = brandName,
-    //            EquipmentCode = s.aircraftModel,
-    //            SegmentStatus = "Confirmed",
-    //            Extensions = $"FLIGHTID={s.origin?.airportCode}{s.destination?.airportCode}{s.departureDateTimeLocal?.Split('T')[0]}{s.flightNumber}"
-    //        };
-
-    //        // 🎯 Build price part and baggage info
-    //        string pp = $"[{baseFare:F2}:::{tax:F2}::]";
-    //        string fb = brandName.ToUpper() == "BASIC" ? "NIL"
-    //                   : brandName.ToUpper() == "PLUS" ? "20K"
-    //                   : brandName.ToUpper() == "MAX" ? "30K"
-    //                   : "";
-
-    //        // 🆔 Final FlightIdentifyer
-    //        string flightID = BuildFlightID(new[] { segment }, $"FB={fb},PP={pp}");
-
-    //        return new Flight
-    //        {
-    //            Segments = new[] { segment },
-    //            FlightIdentifyer = flightID + "|AED" + (baseFare + tax).ToString("F2"),
-    //            MajorCarrier = segment.CarrierCode,
-    //            LegPaxFares = m_Request.Paxes.Select(p => new FaresResponsePassenger
-    //            {
-    //                PassType = p.PassType,
-    //                DOB = p.DOB,
-    //                Fare = baseFare.ToString("F2"),
-    //                Tax = tax.ToString("F2"),
-    //                EquivFare = baseFare.ToString("F2"),
-    //                EquivTax = tax.ToString("F2")
-    //            }).ToArray()
-    //        };
-    //    }
-   
         private Flight ConvertToFlight(
      FlightSegment s,
      decimal baseFare,
@@ -454,7 +395,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 }).ToArray()
             };
         }
-
 
         object ComposeFlightRQ(CarrierConfigData configData, LegFareDates[] faredates)
         {
@@ -737,9 +677,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
             }
             return "";
         }
-      
     }
-
     // This class is required to check departure/arrivel date/times
     public class LegFareDates
 	{
@@ -831,7 +769,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 			return false;
 		}
 	}
-
     public class FareDates
     {
         public string m_szOutDate;

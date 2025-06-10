@@ -16,7 +16,7 @@ namespace WebFareGeneral
     public class WebFareErrors
     {
         public const int ERR_SUCCESS = 0;
-
+        
         #region List of standard errors (-1 to -999)
         // General error codes
         public const int ERR_NO_MATCHING_CARRIER_PLUGIN = -1;

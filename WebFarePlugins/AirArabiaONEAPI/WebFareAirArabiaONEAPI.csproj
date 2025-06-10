@@ -97,6 +97,7 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq, Version=3.5.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\System.Xml.Linq.3.5.21022.801\lib\net20\System.Xml.Linq.dll</HintPath>
@@ -154,19 +155,169 @@
     <Compile Include="GetFaresAirArabiaONEAPI.cs" />
     <Compile Include="ONEAPI.cs" />
     <Compile Include="PluginConfigData.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="SessionPool.cs" />
+    <Compile Include="Web References\com.isaaviations.g914\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
     <Compile Include="WebFareAirArabiaONEAPI.cs" />
     <Compile Include="WebRequester.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAAgentSeatMovemantRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAFlightInvBatchUpdateRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAFlightInventoryDataRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAFlightLoadInfoRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAFligthtLegPaxCountInfoRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAIOBoundPaxCountInfoRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAPNRPaxTicketingDataRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAResWebServices.wsdl" />
+    <None Include="Web References\com.isaaviations.g914\AASchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AAUpdateOptimizedInventoryRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AgentAvailCreditRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirAllPriceAvailRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirBaggageDetailsRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirMealDetailsRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirMultiMealDetailsRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirSSRDetailsRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirSSRSetAmountRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_AirTaxInvoiceGetRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_ETicketStatusUpdateRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_ItineraryRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_PaxCreditRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_PFSUpdateRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_ResAuditRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_TermsNConditionsRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\AA_OTA_TransactionsReconRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006A.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006A0.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006A1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006A2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006A3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA2003A2006B.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirAvailRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirBookRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirFlifoRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirPriceRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirScheduleRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_AirSeatMapRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_InsuranceQuoteRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_PingRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\OTA_ResRetrieveRS.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\com.isaaviations.g914\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Properties\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="https://g914.isaaviations.com/webservices/services/AAResWebServices%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.isaaviations.g914\</RelPath>
+      <UpdateFromURL>https://g914.isaaviations.com/webservices/services/AAResWebServices%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>WebFareAirArabiaONEAPI_com_isaaviations_g914_AAResWebServices</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
