@@ -13,6 +13,10 @@
 // 
 #pragma warning disable 1591
 
+using System.Collections.Generic;
+using System.Xml.Serialization;
+using WebFareAirArabiaONEAPI.com.isaaviations.g914;
+
 namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     using System.Diagnostics;
     using System;
@@ -20,8 +24,10 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     using System.ComponentModel;
     using System.Web.Services.Protocols;
     using System.Web.Services;
-    
-    
+    using System.Web.Services.Description;
+    using static System.Net.WebRequestMethods;
+
+
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9032.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -157,7 +163,87 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
         private System.Threading.SendOrPostCallback getBaggageDetailsOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
-        
+
+        public TraceHeader TraceHeaderValue;
+
+        //[System.Xml.Serialization.XmlRoot(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", ElementName = "Security")]
+        [System.Xml.Serialization.XmlTypeAttribute(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd")]
+        [System.Xml.Serialization.XmlRootAttribute(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", IsNullable = false)]
+
+        public class Security : SoapHeader
+        {
+            public UsernameToken UsernameToken;
+        }
+
+        [System.Xml.Serialization.XmlTypeAttribute(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd")]
+        [System.Xml.Serialization.XmlRootAttribute(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", IsNullable = false)]
+        public class UsernameToken
+        {
+            public Username Username;
+            public Password Password;
+            [System.Xml.Serialization.XmlAttributeAttribute(DataType = "ID")]
+            public string Id;
+            [System.Xml.Serialization.XmlAnyAttributeAttribute()]
+            public System.Xml.XmlAttribute[] AnyAttr;
+        }
+
+
+
+        //public class UsernameToken
+        //{
+        //    [XmlElement(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd")]
+        //    public string Username { get; set; }
+
+        //    [XmlElement(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd")]
+        //    public string Password { get; set; }
+        //}
+
+        //public SecurityHeader SecurityHeaderValue;
+
+        //[System.Xml.Serialization.XmlType(Namespace = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd")]
+        //public class UsernameToken
+        //{
+        //    [System.Xml.Serialization.XmlElement]
+        //    public string Username { get; set; }
+
+        //    [System.Xml.Serialization.XmlElement]
+        //    public string Password { get; set; }
+
+        //    [System.Xml.Serialization.XmlAttribute]
+        //    public string PasswordType { get; set; } =
+        //        "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText";
+        //}
+
+        //public class WSSecurityHeader : SoapHeader
+        //{
+        //    public UsernameToken UsernameToken { get; set; }
+
+        //    public WSSecurityHeader() { }
+
+        //    public WSSecurityHeader(string username, string password)
+        //    {
+        //        UsernameToken = new UsernameToken
+        //        {
+        //            Username = username,
+        //            Password = password,
+        //            PasswordType = "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText"
+        //        };
+        //    }
+        //}
+
+        //public partial class UsernameToken
+        //{
+        //    public string Username { get; set; }
+        //    public string Password { get; set; }
+
+        //    [XmlAttribute]
+        //    public string PasswordType { get; set; }
+        //}
+
+
+        public WSSecurityHeader SecurityHeaderValue;
+
+
         /// <remarks/>
         public AAResWebServices() {
             this.Url = global::WebFareAirArabiaONEAPI.Properties.Settings.Default.WebFareAirArabiaONEAPI_com_isaaviations_g914_AAResWebServices;
@@ -1123,16 +1209,31 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
                 this.manualSendEBIDailyReconRptCompleted(this, new System.ComponentModel.AsyncCompletedEventArgs(invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
-        
+
+
+        //[TraceExtensionAttribute]
+        //[SoapHeaderAttribute("TraceHeaderValue")]
+        ////[System.Web.Services.Protocols.SoapDocumentMethodAttribute("getBaggageDetails", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Bare)]
+        //[return: System.Xml.Serialization.XmlElementAttribute("AA_OTA_AirBaggageDetailsRS", Namespace = "http://www.opentravel.org/OTA/2003/05")]
+        ////[System.Web.Services.Protocols.SoapHeader("SecurityHeaderValue")]
+        //[SoapHeader("SecurityHeaderValue", Direction = SoapHeaderDirection.In)]
+        //[SoapDocumentMethodAttribute("getBaggageDetails", Use = SoapBindingUse.Literal, ParameterStyle = SoapParameterStyle.Bare)]
+
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("getPrice", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Bare)]
-        [return: System.Xml.Serialization.XmlElementAttribute("OTA_AirPriceRS", Namespace="http://www.opentravel.org/OTA/2003/05")]
-        public OTA_AirPriceRS getPrice([System.Xml.Serialization.XmlElementAttribute(Namespace="http://www.opentravel.org/OTA/2003/05")] OTA_AirPriceRQ OTA_AirPriceRQ) {
-            object[] results = this.Invoke("getPrice", new object[] {
-                        OTA_AirPriceRQ});
-            return ((OTA_AirPriceRS)(results[0]));
+        /// 
+        [TraceExtensionAttribute]
+        [SoapHeaderAttribute("TraceHeaderValue")]
+        [return: System.Xml.Serialization.XmlElementAttribute("getPriceResponse", Namespace = "http://www.opentravel.org/OTA/2003/05")]
+        [SoapHeader("SecurityHeaderValue", Direction = SoapHeaderDirection.In)]
+        [SoapDocumentMethodAttribute("getPrice", Use = SoapBindingUse.Literal, ParameterStyle = SoapParameterStyle.Bare)]
+
+        public getPriceResponse getPrice(OTA_AirPriceRQ request)
+        {
+            object[] results = this.Invoke("getPrice", new object[] { request });
+            return ((getPriceResponse)(results[0]));
         }
-        
+
+
         /// <remarks/>
         public void getPriceAsync(OTA_AirPriceRQ OTA_AirPriceRQ) {
             this.getPriceAsync(OTA_AirPriceRQ, null);
@@ -1162,8 +1263,19 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
                         AA_OTA_AgentAvailCreditRQ});
             return ((AA_OTA_AgentAvailCreditRS)(results[0]));
         }
-        
+
         /// <remarks/>
+        [System.CodeDom.Compiler.GeneratedCodeAttribute("xsd", "4.0.30319.1")]
+[System.SerializableAttribute()]
+[System.Xml.Serialization.XmlTypeAttribute(Namespace = "http://www.opentravel.org/OTA/2003/05", IncludeInSchema = false)]
+public enum ItemsChoiceType
+{
+    OTA_AirPriceRS
+}
+
+        /// 
+
+
         public void getAgentAvailableCreditAsync(AA_OTA_AgentAvailCreditRQ AA_OTA_AgentAvailCreditRQ) {
             this.getAgentAvailableCreditAsync(AA_OTA_AgentAvailCreditRQ, null);
         }
@@ -1423,16 +1535,22 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
                 this.getAllPriceAvailabilityCompleted(this, new getAllPriceAvailabilityCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
-        
+
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("getBaggageDetails", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Bare)]
+        [TraceExtensionAttribute]
+        [SoapHeaderAttribute("TraceHeaderValue")]
+        //[System.Web.Services.Protocols.SoapDocumentMethodAttribute("getBaggageDetails", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Bare)]
         [return: System.Xml.Serialization.XmlElementAttribute("AA_OTA_AirBaggageDetailsRS", Namespace="http://www.opentravel.org/OTA/2003/05")]
-        public AA_OTA_AirBaggageDetailsRS getBaggageDetails([System.Xml.Serialization.XmlElementAttribute(Namespace="http://www.opentravel.org/OTA/2003/05")] AA_OTA_AirBaggageDetailsRQ AA_OTA_AirBaggageDetailsRQ) {
-            object[] results = this.Invoke("getBaggageDetails", new object[] {
-                        AA_OTA_AirBaggageDetailsRQ});
-            return ((AA_OTA_AirBaggageDetailsRS)(results[0]));
+        //[System.Web.Services.Protocols.SoapHeader("SecurityHeaderValue")]
+        [SoapHeader("SecurityHeaderValue", Direction = SoapHeaderDirection.In)]
+        [SoapDocumentMethodAttribute("getBaggageDetails", Use = SoapBindingUse.Literal, ParameterStyle = SoapParameterStyle.Bare)]
+
+        public AA_OTA_AirBaggageDetailsRS getBaggageDetails(AA_OTA_AirBaggageDetailsRQ request)
+        {
+            object[] results = this.Invoke("getBaggageDetails", new object[] { request });
+            return (AA_OTA_AirBaggageDetailsRS)results[0];
         }
-        
+
         /// <remarks/>
         public void getBaggageDetailsAsync(AA_OTA_AirBaggageDetailsRQ AA_OTA_AirBaggageDetailsRQ) {
             this.getBaggageDetailsAsync(AA_OTA_AirBaggageDetailsRQ, null);
@@ -1915,13 +2033,17 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
         private CompanyNameType companyNameField;
         
         private string uRLField;
+
         
         private string typeField;
         
         private string instanceField;
         
         private string iD_ContextField;
-        
+
+        [System.Xml.Serialization.XmlAttributeAttribute()]
+        public string ID { get; set; }
+
         /// <remarks/>
         public CompanyNameType CompanyName {
             get {
@@ -3891,22 +4013,25 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
         private string lastModifierIDField;
         
         private string languageField;
-        
+
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("Image", typeof(string))]
         [System.Xml.Serialization.XmlElementAttribute("ListItem", typeof(ParagraphTypeListItem))]
         [System.Xml.Serialization.XmlElementAttribute("Text", typeof(FormattedTextTextType))]
-        [System.Xml.Serialization.XmlElementAttribute("URL", typeof(string), DataType="anyURI")]
-        [System.Xml.Serialization.XmlChoiceIdentifierAttribute("ItemsElementName")]
-        public object[] Items {
-            get {
-                return this.itemsField;
-            }
-            set {
-                this.itemsField = value;
-            }
+        [System.Xml.Serialization.XmlElementAttribute("URL", typeof(string), DataType = "anyURI")]
+        [System.Xml.Serialization.XmlElementAttribute("Errors", typeof(ErrorsType))]
+        [System.Xml.Serialization.XmlElementAttribute("PricedItineraries", typeof(PricedItinerariesType))]
+        [System.Xml.Serialization.XmlElementAttribute("Success", typeof(SuccessType))]
+        [System.Xml.Serialization.XmlElementAttribute("Warnings", typeof(WarningsType))]
+        [System.Xml.Serialization.XmlChoiceIdentifier("ItemsElementName")]
+        public object[] Items
+        {
+            get { return this.itemsField; }
+            set { this.itemsField = value; }
         }
-        
+
+
+
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute("ItemsElementName")]
         [System.Xml.Serialization.XmlIgnoreAttribute()]
@@ -4101,26 +4226,41 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
             }
         }
     }
-    
+
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://www.opentravel.org/OTA/2003/05", IncludeInSchema=false)]
-    public enum ItemsChoiceType {
-        
-        /// <remarks/>
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace = "http://www.opentravel.org/OTA/2003/05", IncludeInSchema = false)]
+    public enum ItemsChoiceType
+    {
+        [System.Xml.Serialization.XmlEnumAttribute("Image")]
         Image,
-        
-        /// <remarks/>
+
+        [System.Xml.Serialization.XmlEnumAttribute("ListItem")]
         ListItem,
-        
-        /// <remarks/>
+
+        [System.Xml.Serialization.XmlEnumAttribute("Text")]
         Text,
-        
-        /// <remarks/>
+
+        [System.Xml.Serialization.XmlEnumAttribute("URL")]
         URL,
+
+        [System.Xml.Serialization.XmlEnumAttribute("Errors")]
+        Errors,
+
+        [System.Xml.Serialization.XmlEnumAttribute("PricedItineraries")]
+        PricedItineraries,
+
+        [System.Xml.Serialization.XmlEnumAttribute("Success")]
+        Success,
+
+        [System.Xml.Serialization.XmlEnumAttribute("Warnings")]
+        Warnings,
+
+            OTA_AirPriceRS
     }
-    
+
+
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
@@ -45435,7 +45575,7 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType=true, Namespace="http://www.opentravel.org/OTA/2003/05")]
+    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType=true, Namespace= "http://www.w3.org/2001/XMLSchema-instance")]
     public partial class OTA_AirPriceRQ {
         
         private SourceType[] pOSField;
@@ -45858,8 +45998,8 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
                 this.stateCodeField = value;
             }
         }
-        
-        /// <remarks/>
+
+        /// <remarks/>getPriceResult
         public string TaxRegistrationNo {
             get {
                 return this.taxRegistrationNoField;
@@ -45873,176 +46013,151 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType=true, Namespace="http://www.opentravel.org/OTA/2003/05")]
-    public partial class OTA_AirPriceRS {
-        
+    [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true, Namespace = "http://www.opentravel.org/OTA/2003/05")]
+    [System.Xml.Serialization.XmlRootAttribute(Namespace = "http://www.opentravel.org/OTA/2003/05", IsNullable = false)]
+    public enum OTA_AirPriceRSItemsChoiceType
+    {
+        Errors,
+        PricedItineraries,
+        Success,
+        Warnings
+    }
+
+
+    public partial class OTA_AirPriceRS
+    {
         private object[] itemsField;
-        
+        //private OTA_AirPriceRSItemsChoiceType[] itemsElementNameField;
+        private OTA_AirPriceRSItemsChoiceType[] itemsElementNameField;
+
+
+
         private string echoTokenField;
-        
         private System.DateTime timeStampField;
-        
         private bool timeStampFieldSpecified;
-        
         private OTA_AirSeatMapRQTarget targetField;
-        
         private decimal versionField;
-        
         private string transactionIdentifierField;
-        
         private string sequenceNmbrField;
-        
         private OTA_AirSeatMapRQTransactionStatusCode transactionStatusCodeField;
-        
         private bool transactionStatusCodeFieldSpecified;
-        
         private bool retransmissionIndicatorField;
-        
         private bool retransmissionIndicatorFieldSpecified;
-        
-        public OTA_AirPriceRS() {
+
+        public OTA_AirPriceRS()
+        {
             this.targetField = OTA_AirSeatMapRQTarget.Production;
         }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("Errors", typeof(ErrorsType))]
-        [System.Xml.Serialization.XmlElementAttribute("PricedItineraries", typeof(PricedItinerariesType))]
-        [System.Xml.Serialization.XmlElementAttribute("Success", typeof(SuccessType))]
-        [System.Xml.Serialization.XmlElementAttribute("Warnings", typeof(WarningsType))]
-        public object[] Items {
-            get {
-                return this.itemsField;
-            }
-            set {
-                this.itemsField = value;
-            }
-        }
-        
-        /// <remarks/>
+        [System.Xml.Serialization.XmlElement("Errors", typeof(ErrorsType))]
+        [System.Xml.Serialization.XmlElement("PricedItineraries", typeof(PricedItinerariesType))]
+        [System.Xml.Serialization.XmlElement("Success", typeof(SuccessType))]
+        [System.Xml.Serialization.XmlElement("Warnings", typeof(WarningsType))]
+        [System.Xml.Serialization.XmlChoiceIdentifier("AirPriceItemsElementName")]
+        public object[] Items { get; set; }
+
+        [XmlIgnore]
+        public OTA_AirPriceRSItemsChoiceType[] AirPriceItemsElementName { get; set; }
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public string EchoToken {
-            get {
-                return this.echoTokenField;
-            }
-            set {
-                this.echoTokenField = value;
-            }
+        public string EchoToken
+        {
+            get { return this.echoTokenField; }
+            set { this.echoTokenField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public System.DateTime TimeStamp {
-            get {
-                return this.timeStampField;
-            }
-            set {
-                this.timeStampField = value;
-            }
+        public System.DateTime TimeStamp
+        {
+            get { return this.timeStampField; }
+            set { this.timeStampField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool TimeStampSpecified {
-            get {
-                return this.timeStampFieldSpecified;
-            }
-            set {
-                this.timeStampFieldSpecified = value;
-            }
+        public bool TimeStampSpecified
+        {
+            get { return this.timeStampFieldSpecified; }
+            set { this.timeStampFieldSpecified = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
         [System.ComponentModel.DefaultValueAttribute(OTA_AirSeatMapRQTarget.Production)]
-        public OTA_AirSeatMapRQTarget Target {
-            get {
-                return this.targetField;
-            }
-            set {
-                this.targetField = value;
-            }
+        public OTA_AirSeatMapRQTarget Target
+        {
+            get { return this.targetField; }
+            set { this.targetField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public decimal Version {
-            get {
-                return this.versionField;
-            }
-            set {
-                this.versionField = value;
-            }
+        public decimal Version
+        {
+            get { return this.versionField; }
+            set { this.versionField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public string TransactionIdentifier {
-            get {
-                return this.transactionIdentifierField;
-            }
-            set {
-                this.transactionIdentifierField = value;
-            }
+        public string TransactionIdentifier
+        {
+            get { return this.transactionIdentifierField; }
+            set { this.transactionIdentifierField = value; }
         }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlAttributeAttribute(DataType="nonNegativeInteger")]
-        public string SequenceNmbr {
-            get {
-                return this.sequenceNmbrField;
-            }
-            set {
-                this.sequenceNmbrField = value;
-            }
+
+        [System.Xml.Serialization.XmlAttributeAttribute(DataType = "nonNegativeInteger")]
+        public string SequenceNmbr
+        {
+            get { return this.sequenceNmbrField; }
+            set { this.sequenceNmbrField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public OTA_AirSeatMapRQTransactionStatusCode TransactionStatusCode {
-            get {
-                return this.transactionStatusCodeField;
-            }
-            set {
-                this.transactionStatusCodeField = value;
-            }
+        public OTA_AirSeatMapRQTransactionStatusCode TransactionStatusCode
+        {
+            get { return this.transactionStatusCodeField; }
+            set { this.transactionStatusCodeField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool TransactionStatusCodeSpecified {
-            get {
-                return this.transactionStatusCodeFieldSpecified;
-            }
-            set {
-                this.transactionStatusCodeFieldSpecified = value;
-            }
+        public bool TransactionStatusCodeSpecified
+        {
+            get { return this.transactionStatusCodeFieldSpecified; }
+            set { this.transactionStatusCodeFieldSpecified = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public bool RetransmissionIndicator {
-            get {
-                return this.retransmissionIndicatorField;
-            }
-            set {
-                this.retransmissionIndicatorField = value;
-            }
+        public bool RetransmissionIndicator
+        {
+            get { return this.retransmissionIndicatorField; }
+            set { this.retransmissionIndicatorField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool RetransmissionIndicatorSpecified {
-            get {
-                return this.retransmissionIndicatorFieldSpecified;
-            }
-            set {
-                this.retransmissionIndicatorFieldSpecified = value;
-            }
+        public bool RetransmissionIndicatorSpecified
+        {
+            get { return this.retransmissionIndicatorFieldSpecified; }
+            set { this.retransmissionIndicatorFieldSpecified = value; }
         }
     }
+
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("wsdl", "4.0.30319.1")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace = "http://www.opentravel.org/OTA/2003/05")]
+    [System.Xml.Serialization.XmlRootAttribute(Namespace = "http://www.opentravel.org/OTA/2003/05", IsNullable = false)]
+    public partial class getPriceResponse
+    {
+        [System.Xml.Serialization.XmlElement("OTA_AirPriceRS", typeof(OTA_AirPriceRS))]
+        [System.Xml.Serialization.XmlChoiceIdentifier("ItemsElementName")]
+        public object[] Items;
+
+        [System.Xml.Serialization.XmlIgnore()]
+        public ItemsChoiceType[] ItemsElementName;
+    }
+
     
+
+
+
+
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
@@ -49886,6 +50001,8 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType=true, Namespace="http://www.opentravel.org/OTA/2003/05")]
+    [System.Xml.Serialization.XmlRoot("AA_OTA_AirBaggageDetailsRQ", Namespace = "http://www.opentravel.org/OTA/2003/05")]
+
     public partial class AA_OTA_AirBaggageDetailsRQ {
         
         private SourceType[] pOSField;
@@ -50547,177 +50664,137 @@ namespace WebFareAirArabiaONEAPI.com.isaaviations.g914 {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
+   
     [System.Xml.Serialization.XmlTypeAttribute(AnonymousType=true, Namespace="http://www.opentravel.org/OTA/2003/05")]
-    public partial class AA_OTA_AirBaggageDetailsRS {
-        
+
+    public enum AA_OTA_AirBaggageDetailsRSItemsChoiceType
+    {
+        BaggageDetailsResponses,
+        Errors,
+        OnDBaggagesEnabled,
+        Success,
+        Warnings
+    }
+
+    public partial class AA_OTA_AirBaggageDetailsRS
+    {
         private object[] itemsField;
-        
+        private AA_OTA_AirBaggageDetailsRSItemsChoiceType[] itemsElementNameField;
+
         private string echoTokenField;
-        
         private System.DateTime timeStampField;
-        
         private bool timeStampFieldSpecified;
-        
         private OTA_AirSeatMapRQTarget targetField;
-        
         private decimal versionField;
-        
         private string transactionIdentifierField;
-        
         private string sequenceNmbrField;
-        
         private OTA_AirSeatMapRQTransactionStatusCode transactionStatusCodeField;
-        
         private bool transactionStatusCodeFieldSpecified;
-        
         private bool retransmissionIndicatorField;
-        
         private bool retransmissionIndicatorFieldSpecified;
-        
-        public AA_OTA_AirBaggageDetailsRS() {
+
+        public AA_OTA_AirBaggageDetailsRS()
+        {
             this.targetField = OTA_AirSeatMapRQTarget.Production;
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlElementAttribute("BaggageDetailsResponses", typeof(AA_OTA_AirBaggageDetailsRSBaggageDetailsResponses))]
         [System.Xml.Serialization.XmlElementAttribute("Errors", typeof(ErrorsType))]
         [System.Xml.Serialization.XmlElementAttribute("OnDBaggagesEnabled", typeof(bool))]
         [System.Xml.Serialization.XmlElementAttribute("Success", typeof(SuccessType))]
         [System.Xml.Serialization.XmlElementAttribute("Warnings", typeof(WarningsType))]
-        public object[] Items {
-            get {
-                return this.itemsField;
-            }
-            set {
-                this.itemsField = value;
-            }
+        [System.Xml.Serialization.XmlChoiceIdentifierAttribute("ItemsElementName")]
+        public object[] Items
+        {
+            get { return this.itemsField; }
+            set { this.itemsField = value; }
         }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlAttributeAttribute()]
-        public string EchoToken {
-            get {
-                return this.echoTokenField;
-            }
-            set {
-                this.echoTokenField = value;
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlAttributeAttribute()]
-        public System.DateTime TimeStamp {
-            get {
-                return this.timeStampField;
-            }
-            set {
-                this.timeStampField = value;
-            }
-        }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool TimeStampSpecified {
-            get {
-                return this.timeStampFieldSpecified;
-            }
-            set {
-                this.timeStampFieldSpecified = value;
-            }
+        public AA_OTA_AirBaggageDetailsRSItemsChoiceType[] ItemsElementName
+        {
+            get { return this.itemsElementNameField; }
+            set { this.itemsElementNameField = value; }
         }
-        
-        /// <remarks/>
+
+        [System.Xml.Serialization.XmlAttributeAttribute()]
+        public string EchoToken
+        {
+            get { return this.echoTokenField; }
+            set { this.echoTokenField = value; }
+        }
+
+        [System.Xml.Serialization.XmlAttributeAttribute()]
+        public System.DateTime TimeStamp
+        {
+            get { return this.timeStampField; }
+            set { this.timeStampField = value; }
+        }
+
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool TimeStampSpecified
+        {
+            get { return this.timeStampFieldSpecified; }
+            set { this.timeStampFieldSpecified = value; }
+        }
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
         [System.ComponentModel.DefaultValueAttribute(OTA_AirSeatMapRQTarget.Production)]
-        public OTA_AirSeatMapRQTarget Target {
-            get {
-                return this.targetField;
-            }
-            set {
-                this.targetField = value;
-            }
+        public OTA_AirSeatMapRQTarget Target
+        {
+            get { return this.targetField; }
+            set { this.targetField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public decimal Version {
-            get {
-                return this.versionField;
-            }
-            set {
-                this.versionField = value;
-            }
+        public decimal Version
+        {
+            get { return this.versionField; }
+            set { this.versionField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public string TransactionIdentifier {
-            get {
-                return this.transactionIdentifierField;
-            }
-            set {
-                this.transactionIdentifierField = value;
-            }
+        public string TransactionIdentifier
+        {
+            get { return this.transactionIdentifierField; }
+            set { this.transactionIdentifierField = value; }
         }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlAttributeAttribute(DataType="nonNegativeInteger")]
-        public string SequenceNmbr {
-            get {
-                return this.sequenceNmbrField;
-            }
-            set {
-                this.sequenceNmbrField = value;
-            }
+
+        [System.Xml.Serialization.XmlAttributeAttribute(DataType = "nonNegativeInteger")]
+        public string SequenceNmbr
+        {
+            get { return this.sequenceNmbrField; }
+            set { this.sequenceNmbrField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public OTA_AirSeatMapRQTransactionStatusCode TransactionStatusCode {
-            get {
-                return this.transactionStatusCodeField;
-            }
-            set {
-                this.transactionStatusCodeField = value;
-            }
+        public OTA_AirSeatMapRQTransactionStatusCode TransactionStatusCode
+        {
+            get { return this.transactionStatusCodeField; }
+            set { this.transactionStatusCodeField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool TransactionStatusCodeSpecified {
-            get {
-                return this.transactionStatusCodeFieldSpecified;
-            }
-            set {
-                this.transactionStatusCodeFieldSpecified = value;
-            }
+        public bool TransactionStatusCodeSpecified
+        {
+            get { return this.transactionStatusCodeFieldSpecified; }
+            set { this.transactionStatusCodeFieldSpecified = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlAttributeAttribute()]
-        public bool RetransmissionIndicator {
-            get {
-                return this.retransmissionIndicatorField;
-            }
-            set {
-                this.retransmissionIndicatorField = value;
-            }
+        public bool RetransmissionIndicator
+        {
+            get { return this.retransmissionIndicatorField; }
+            set { this.retransmissionIndicatorField = value; }
         }
-        
-        /// <remarks/>
+
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool RetransmissionIndicatorSpecified {
-            get {
-                return this.retransmissionIndicatorFieldSpecified;
-            }
-            set {
-                this.retransmissionIndicatorFieldSpecified = value;
-            }
+        public bool RetransmissionIndicatorSpecified
+        {
+            get { return this.retransmissionIndicatorFieldSpecified; }
+            set { this.retransmissionIndicatorFieldSpecified = value; }
         }
     }
-    
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9032.0")]
     [System.SerializableAttribute()]

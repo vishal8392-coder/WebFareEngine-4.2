@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://www.iata.org/IATA/EDIST/2017.2" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.iata.org/IATA/EDIST/2017.2" version="4.001" id="IATA2017.2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:include schemaLocation="http://demo.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/edist_commontypes.xsd" />
+  <xsd:include schemaLocation="http://demo.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/aidm_commontypes.xsd" />
+  <xsd:element name="InvGuaranteeRQ">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">The InventoryGuarantee transaction set requests that inventory is guaranteed for specified Offers, pending their conversion into a completed Order.
+
+The response returns an indication if the inventory has been guaranteed, and if so, the associated inventory guarantee time limit and a unique inventory guarantee reference ID.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="Document" />
+        <xsd:element ref="Party" />
+        <xsd:element name="Query">
+          <xsd:annotation>
+            <xsd:documentation>Inventory Guarantee Query.</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element minOccurs="0" ref="BookingReferences">
+                <xsd:annotation>
+                  <xsd:documentation>Existing Booking Reference (e.g. PNR Record Locator). Example: R1A3SK</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element minOccurs="0" ref="ShoppingResponseID" />
+              <xsd:element minOccurs="0" ref="OrderID">
+                <xsd:annotation>
+                  <xsd:documentation>Order ID. Example: ORDER7333</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element minOccurs="0" maxOccurs="unbounded" ref="OrderItemID">
+                <xsd:annotation>
+                  <xsd:documentation>Order Item ID(s). Example: ORD7333-001</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element minOccurs="0" name="OfferID">
+                <xsd:annotation>
+                  <xsd:documentation>Offer ID . Example offer 1234</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element minOccurs="0" maxOccurs="unbounded" ref="OfferItemID">
+                <xsd:annotation>
+                  <xsd:documentation>Offer Item ID(s). Example: OFFER1226</xsd:documentation>
+                </xsd:annotation>
+              </xsd:element>
+              <xsd:element minOccurs="0" name="Qualifiers">
+                <xsd:annotation>
+                  <xsd:documentation source="description" xml:lang="en">Qualifiers to influence inventory guarantee request processing.
+
+Note: These capabilities may not be supported by all EDIST-enabled systems or may be supported by bilateral agreement only. If supported, the technical implementation of the capability is not dictated by this specification. </xsd:documentation>
+                </xsd:annotation>
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element minOccurs="0" name="PaymentCards">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">PAYMENT CARD Qualifier(s).</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element maxOccurs="unbounded" name="PaymentCard" type="CardQualifierType">
+                            <xsd:annotation>
+                              <xsd:documentation source="description" xml:lang="en">Payment Card.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Programs">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">PROGRAM Qualifier(s).</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element maxOccurs="unbounded" name="Program" type="ProgramQualifierType">
+                            <xsd:annotation>
+                              <xsd:documentation source="description" xml:lang="en">Program Qualifier detail.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Promotions">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">PROMOTION Qualifier(s).</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element maxOccurs="unbounded" name="Promotion" type="PromoQualifierType">
+                            <xsd:annotation>
+                              <xsd:documentation source="description" xml:lang="en">Promotion(s) Information.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Seat">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">SEAT Qualifier(s).</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element maxOccurs="unbounded" name="Assignment" type="SeatCoreType">
+                            <xsd:annotation>
+                              <xsd:documentation source="description" xml:lang="en">Seat assignment information.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="SocialMedia" type="SocialQualiferType">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">Social Media Account Qualifier.</xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="SpecialNeeds">
+                      <xsd:annotation>
+                        <xsd:documentation>SPECIAL NEED Qualifier(s).</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element maxOccurs="unbounded" name="SpecialNeed" type="SpecialQualiferType">
+                            <xsd:annotation>
+                              <xsd:documentation source="description" xml:lang="en">Passenger Special Needs Attributes.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="TripPurpose" type="TripPurposeListType">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">TRIP PURPOSE Qualifier.</xsd:documentation>
+                      </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Locations">
+                      <xsd:annotation>
+                        <xsd:documentation source="description" xml:lang="en">Trip Flight Location information.
+
+Note: This information may be used for airport associated products, such as an annual lounge pass.</xsd:documentation>
+                      </xsd:annotation>
+                      <xsd:complexType>
+                        <xsd:complexContent mixed="false">
+                          <xsd:extension base="AssociatedObjectBaseType">
+                            <xsd:sequence>
+                              <xsd:element maxOccurs="unbounded" name="LocationCode">
+                                <xsd:annotation>
+                                  <xsd:documentation source="description" xml:lang="en">Airport or City Location code. Example: TPA
+
+Encoding Scheme: IATA/ A4A (three character) Airport or City Code</xsd:documentation>
+                                </xsd:annotation>
+                                <xsd:complexType>
+                                  <xsd:simpleContent>
+                                    <xsd:extension base="AirportCitySimpleType" />
+                                  </xsd:simpleContent>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:extension>
+                        </xsd:complexContent>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:element>
+        <xsd:element minOccurs="0" name="DataLists">
+          <xsd:annotation>
+            <xsd:documentation>Data Lists(s).</xsd:documentation>
+          </xsd:annotation>
+          <xsd:complexType>
+            <xsd:complexContent mixed="false">
+              <xsd:extension base="DataListType">
+                <xsd:sequence>
+                  <xsd:element minOccurs="0" name="PassengerList">
+                    <xsd:annotation>
+                      <xsd:documentation>Passenger data list definition.</xsd:documentation>
+                    </xsd:annotation>
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element maxOccurs="unbounded" name="Passenger" type="PassengerType">
+                          <xsd:annotation>
+                            <xsd:documentation>Any person except members of the crew carried or to be carried with the consent of the carrier, on board of any transport vehicle such as aircraft, train, bus, ship.</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element minOccurs="0" name="ContactList">
+                    <xsd:annotation>
+                      <xsd:documentation>Contact data list definition.</xsd:documentation>
+                    </xsd:annotation>
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element maxOccurs="unbounded" name="ContactInformation" type="ContactInformationType">
+                          <xsd:annotation>
+                            <xsd:documentation>The electronic or geographic address which a party has provided as the contact channel. For example, contact email, contact postal address, contact phone number.</xsd:documentation>
+                          </xsd:annotation>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:extension>
+            </xsd:complexContent>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+      <xsd:attributeGroup ref="IATA_PayloadStdAttributes" />
+    </xsd:complexType>
+  </xsd:element>
+</xsd:schema>

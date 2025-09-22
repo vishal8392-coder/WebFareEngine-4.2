@@ -1,0 +1,415 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5E083540-8411-4ADF-B616-2D38488DDAB0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebFareIBSNDCAPI</RootNamespace>
+    <AssemblyName>WebFareIBSNDCAPI</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\WebFareServer42\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;VERSION30; VERSION40;VERSION41;VERSION42;NDC172;</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\WebFareServer42\bin\Release\</OutputPath>
+    <DefineConstants>TRACE;VERSION30;VERSION40;VERSION41;VERSION42;NDC172</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.7.4114.6375, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Hitchhiker.CacheClient, Version=1.0.4.9, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\Hitchhiker.CacheClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Services2">
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\Microsoft.Web.Services2.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.XML" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml.Serialization" />
+    <Reference Include="WebFareGeneral42">
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\WebFareGeneral42.dll</HintPath>
+    </Reference>
+    <Reference Include="WebFarePluginSDK">
+      <HintPath>\\hhstore\distrib-apps\Internal\WebFare\Version_4.2\WebFarePluginSDK.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="APIConnection.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="AuxIBSNDCAPI.cs" />
+    <Compile Include="BookIBSNDCAPI.cs" />
+    <Compile Include="..\..\Base\CurrencyConverter.cs" />
+    <Compile Include="Connected Services\FHAvailAPI\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\IBSAPI\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Encryption.cs" />
+    <Compile Include="FHAvailability.cs" />
+    <Compile Include="GetFaresIBSNDCAPI.cs" />
+    <Compile Include="..\..\Base\HttpClient.cs" />
+    <Compile Include="..\..\Base\Logger.cs" />
+    <Compile Include="..\..\Base\LogWriter.cs" />
+    <Compile Include="..\..\Base\LogWriterForSoapService.cs" />
+    <Compile Include="LogAndHeaderWriter.cs" />
+    <Compile Include="PluginConfigData.cs" />
+    <Compile Include="SessionPool.cs" />
+    <Compile Include="..\..\Base\TimeTable.cs" />
+    <Compile Include="..\..\Base\WebCarrierCache.cs" />
+    <Compile Include="..\..\Base\WebFareBaseEngine.cs" />
+    <Compile Include="..\..\Base\WebFareBasePlugin.cs" />
+    <Compile Include="..\..\Base\WebFareCache.cs" />
+    <Compile Include="..\..\Base\WebFareErrors.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="WebFareIBSNDCAPI.cs" />
+    <Compile Include="..\..\Base\WebFarePluginInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="..\..\Base\WebFareProxy.cs" />
+    <Compile Include="..\..\Base\WebRequester.cs" />
+    <Compile Include="..\..\Base\WFEDate.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Connected Services\FHAvailAPI\AirAvailabilityRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\AirAvailabilityRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\AirAvailabilityWithAncillaryRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\AirAvailabilityWithAncillaryRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\AvailabilityPort.wsdl" />
+    <None Include="Connected Services\FHAvailAPI\CalendarRetrieveFaresRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\CalendarRetrieveFaresRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\CommonTypes.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\ComputeAvailabilityDisplayPriceRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\ComputeAvailabilityDisplayPriceRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\EnhancedAirAvailabilityRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\EnhancedAirAvailabilityRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\GetTimeTableInfoRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\GetTimeTableInfoRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\RES_CommonTypes.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\RES_SimpleTypes.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\RetrieveOandDPairsRQ.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\RetrieveOandDPairsRS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\SimpleTypes.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.AirAvailabilityRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.AirAvailabilityWithAncillaryRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.CalendarRetrieveFaresRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.computeAvailabilityDisplayPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.ComputeAvailabilityDisplayPriceRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.EnhancedAirAvailabilityRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.getAirAvailabilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.getAirAvailabilityWithAncillaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.getAllOandDPairsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.getEnhancedAirAvailabilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.GetTimeTableInfoRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.getTimeTableResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.retrieveCalendarFaresResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\WebFareIBSNDCAPI.FHAvailAPI.RetrieveOandDPairsRS.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA201735.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017351.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173510.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173511.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173512.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173513.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173514.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173515.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173516.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173517.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173518.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173519.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017352.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173520.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173521.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173522.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173523.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173524.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173525.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173526.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173527.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173528.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173529.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017353.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173530.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173531.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173532.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173533.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA20173534.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017354.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017355.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017356.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017357.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017358.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\IATA2017359.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\NdcService1.wsdl" />
+    <None Include="Connected Services\IBSAPI\res_commontypes1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\res_simpletypes1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.airDocDisplayResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.createOrderResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.fareRulesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.getBaggageAllowanceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.getBaggageChargeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.getBaggageListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.guaranteeInventoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.listOrderResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.listServicesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.offerPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.orderCancelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.orderReshopResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.releaseInventoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.shopAirResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\IBSAPI\WebFareIBSNDCAPI.IBSAPI.showSeatAvailabilityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\System.Xml.XmlElement.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\FHAvailAPI\" />
+    <WCFMetadataStorage Include="Connected Services\IBSAPI\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\IBSAPI\configuration91.svcinfo" />
+    <None Include="Connected Services\IBSAPI\configuration.svcinfo" />
+    <None Include="Connected Services\IBSAPI\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\FHAvailAPI\configuration91.svcinfo" />
+    <None Include="Connected Services\FHAvailAPI\configuration.svcinfo" />
+    <None Include="Connected Services\FHAvailAPI\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="releases.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\Base\WebFarePluginInstaller.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

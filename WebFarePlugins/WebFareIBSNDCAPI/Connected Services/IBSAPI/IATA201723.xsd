@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://www.iata.org/IATA/EDIST/2017.2" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.iata.org/IATA/EDIST/2017.2" version="5.000" id="IATA2017.2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:include schemaLocation="http://demo.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/edist_commontypes.xsd" />
+  <xsd:include schemaLocation="http://demo.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/aidm_commontypes.xsd" />
+  <xsd:element name="AirShoppingRS">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">The AirShopping transaction set supports both demanding and flexible shopping experiences for anonymous or personalized shopping.
+
+The combination of functionally-rich attribute and affinity shopping support date range or specific month (calendar) shopping as an example.
+
+The response returns offers which may include branded offers or itinerary-priced offers with or without ancillary services. It also returns applicable rules for the integrated fares as well as for each service.
+
+The message also returns multi-media content at message level as well as media references at the individual offer level.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:choice>
+        <xsd:sequence>
+          <xsd:element ref="Document" />
+          <xsd:element name="Success" type="SuccessType">
+            <xsd:annotation>
+              <xsd:documentation>The presence of the empty Success element explicitly indicates that the message succeeded.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Warnings" type="WarningsType">
+            <xsd:annotation>
+              <xsd:documentation>Used in conjunction with the Success element to define one or more business errors.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" ref="AirShoppingProcessing" />
+          <xsd:element minOccurs="0" ref="ShoppingResponseID" />
+          <xsd:element name="OffersGroup">
+            <xsd:annotation>
+              <xsd:documentation source="description" xml:lang="en">Offers Grouped by Airline Supplier.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element minOccurs="0" ref="AllOffersSnapshot" />
+                <xsd:element maxOccurs="unbounded" name="AirlineOffers">
+                  <xsd:annotation>
+                    <xsd:documentation source="description" xml:lang="en">Container element for the set of Offers constructed and returned by a single Offer Responsible Airline.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element minOccurs="0" ref="AirlineOfferSnapshot" />
+                      <xsd:element minOccurs="0" maxOccurs="unbounded" name="Offer">
+                        <xsd:annotation>
+                          <xsd:documentation source="description" xml:lang="en">A collection of Offer Items. </xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:complexContent mixed="false">
+                            <xsd:extension base="OfferType">
+                              <xsd:sequence>
+                                <xsd:element minOccurs="0" name="FlightsOverview">
+                                  <xsd:annotation>
+                                    <xsd:documentation>Summary of proposed flight information in the context of this specific Offer.</xsd:documentation>
+                                  </xsd:annotation>
+                                  <xsd:complexType>
+                                    <xsd:sequence>
+                                      <xsd:element maxOccurs="unbounded" name="FlightRef">
+                                        <xsd:annotation>
+                                          <xsd:documentation>Reference to the Flight ID specified within this Offer. Should be repeated for all Flights included.</xsd:documentation>
+                                        </xsd:annotation>
+                                        <xsd:complexType>
+                                          <xsd:simpleContent>
+                                            <xsd:extension base="xsd:IDREF">
+                                              <xsd:attribute name="ODRef" type="xsd:IDREF">
+                                                <xsd:annotation>
+                                                  <xsd:documentation>Reference to the Origin/Destination ID specified within this Offer.</xsd:documentation>
+                                                </xsd:annotation>
+                                              </xsd:attribute>
+                                              <xsd:attribute name="PriceClassRef" type="xsd:IDREF">
+                                                <xsd:annotation>
+                                                  <xsd:documentation>Flight-level price class</xsd:documentation>
+                                                </xsd:annotation>
+                                              </xsd:attribute>
+                                            </xsd:extension>
+                                          </xsd:simpleContent>
+                                        </xsd:complexType>
+                                      </xsd:element>
+                                      <xsd:element minOccurs="0" name="ItineraryPriceClassRef" type="xsd:IDREF">
+                                        <xsd:annotation>
+                                          <xsd:documentation>Itinerary-level price class (eg. most restrictive applies)</xsd:documentation>
+                                        </xsd:annotation>
+                                      </xsd:element>
+                                    </xsd:sequence>
+                                  </xsd:complexType>
+                                </xsd:element>
+                                <xsd:element maxOccurs="unbounded" name="OfferItem" type="OfferItemType">
+                                  <xsd:annotation>
+                                    <xsd:documentation source="description" xml:lang="en">A set of one or more Services. The Offer Item assigns a total price for all included services for all passengers and all segments referenced. Once constructed, the OfferItem cannot be modifed.</xsd:documentation>
+                                  </xsd:annotation>
+                                </xsd:element>
+                                <xsd:element minOccurs="0" maxOccurs="unbounded" name="BaggageAllowance">
+                                  <xsd:annotation>
+                                    <xsd:documentation source="description" xml:lang="en">This block contains references to the Baggage Allowance characteristics (no. of pieces / weight / dimensions, etc) included in the Flight services for one or more Passengers.</xsd:documentation>
+                                  </xsd:annotation>
+                                  <xsd:complexType>
+                                    <xsd:sequence>
+                                      <xsd:element name="FlightRefs" type="xsd:IDREFS">
+                                        <xsd:annotation>
+                                          <xsd:documentation source="description" xml:lang="en">Reference to FlightIDs in DataLists</xsd:documentation>
+                                        </xsd:annotation>
+                                      </xsd:element>
+                                      <xsd:element name="PassengerRefs" type="xsd:IDREFS">
+                                        <xsd:annotation>
+                                          <xsd:documentation source="description" xml:lang="en">Reference to PassengerIDs in DataLists</xsd:documentation>
+                                        </xsd:annotation>
+                                      </xsd:element>
+                                      <xsd:element name="BaggageAllowanceRef" type="xsd:IDREF">
+                                        <xsd:annotation>
+                                          <xsd:documentation source="description" xml:lang="en">Reference to BaggageAllowanceIDs in DataLists</xsd:documentation>
+                                        </xsd:annotation>
+                                      </xsd:element>
+                                    </xsd:sequence>
+                                  </xsd:complexType>
+                                </xsd:element>
+                              </xsd:sequence>
+                            </xsd:extension>
+                          </xsd:complexContent>
+                        </xsd:complexType>
+                      </xsd:element>
+                      <xsd:element minOccurs="0" name="ALaCarteOffer">
+                        <xsd:annotation>
+                          <xsd:documentation>Container for standalone optional OfferItems. This supports the shopping basket concept. The main purpose of this structure is to reduce the size of the message by inserting Offer Items which are applicable to multiple flight-related Offers defined above.
+
+NB. For the OfferID of the ALaCarteOffer: Default OfferID identifier for A La Carte Offer Items in a scenario where items here are not selected for a flight-related Offer above.</xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:complexContent mixed="false">
+                            <xsd:extension base="OfferType">
+                              <xsd:sequence>
+                                <xsd:element maxOccurs="unbounded" name="ALaCarteOfferItem" type="ALaCarteOfferItemType">
+                                  <xsd:annotation>
+                                    <xsd:documentation>One Service or Service  Bundle which is priced per unit. A La Carte Offer Items are optional and variable quantities of these can be selected by any of the eligible passengers for the applicable segments and/or price classes.</xsd:documentation>
+                                  </xsd:annotation>
+                                </xsd:element>
+                              </xsd:sequence>
+                            </xsd:extension>
+                          </xsd:complexContent>
+                        </xsd:complexType>
+                      </xsd:element>
+                      <xsd:element minOccurs="0" maxOccurs="unbounded" name="PriceCalendar">
+                        <xsd:annotation>
+                          <xsd:documentation>Calendar based Flight Price.
+
+Note: this contains lead-based flight prices for the requested travel date and requested lead calendar period.
+
+This capability supports multi-day calendar shopping, e.g. returning priced flight offers for a specified period before and/or after the actual requested date.
+
+The mandatory PriceCalendarDate contains the date associated with the price. If it is a lead calendar price, the @LeadPriceInd should be set to true. </xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element maxOccurs="unbounded" name="PriceCalendarDate">
+                              <xsd:annotation>
+                                <xsd:documentation>Price calendar date, example 2015-04-25. [Encoding Scheme] ISO 8601 Date Format (YYYY-MM-DD)</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:simpleContent>
+                                  <xsd:extension base="xsd:date">
+                                    <xsd:attribute name="OriginDestinationReference" type="xsd:IDREF">
+                                      <xsd:annotation>
+                                        <xsd:documentation>Association to one Origin/Destination instance. Example: od1</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:attribute>
+                                  </xsd:extension>
+                                </xsd:simpleContent>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="TotalPrice" type="EncodedPriceType">
+                              <xsd:annotation>
+                                <xsd:documentation>The total price for all Travelers associated with this offer.</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" maxOccurs="unbounded" name="PTC">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Passenger type code and travelers quantity. 
+
+Example: ADT
+	
+Encoding Scheme:  IATA (three character) Passenger Type Code</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:simpleContent>
+                                  <xsd:extension base="PaxSimpleType">
+                                    <xsd:attribute name="Quantity" type="xsd:integer" use="optional">
+                                      <xsd:annotation>
+                                        <xsd:documentation source="description" xml:lang="en">Number of Traveler(s) for associated passenger type and country of residence.
+
+Example: 2</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:attribute>
+                                  </xsd:extension>
+                                </xsd:simpleContent>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:attribute name="LeadPriceInd">
+                            <xsd:annotation>
+                              <xsd:documentation>When true, this is a lead calendar shopping price for a date that is prior to or after the required travel date.</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:attribute>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Payments">
+            <xsd:annotation>
+              <xsd:documentation>Payment information.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element maxOccurs="unbounded" name="Payment">
+                  <xsd:annotation>
+                    <xsd:documentation>Payment detail, including association(s).</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:complexContent mixed="false">
+                      <xsd:extension base="OrderPaymentFormType">
+                        <xsd:sequence>
+                          <xsd:element minOccurs="0" name="Offers">
+                            <xsd:complexType>
+                              <xsd:sequence>
+                                <xsd:element maxOccurs="unbounded" name="Offer">
+                                  <xsd:complexType>
+                                    <xsd:sequence>
+                                      <xsd:element minOccurs="0" maxOccurs="unbounded" name="OfferItemID" type="xsd:string">
+                                        <xsd:annotation>
+                                          <xsd:documentation>
+                            Association to one or multiple Offer Items instance(s). Example:OI1 OI2
+                          </xsd:documentation>
+                                        </xsd:annotation>
+                                      </xsd:element>
+                                    </xsd:sequence>
+                                    <xsd:attribute name="OfferID" type="xsd:string" use="required">
+                                      <xsd:annotation>
+                                        <xsd:documentation>Reference to the OfferID of the selected Offer (either a standard Offer or an a-la-carte Offer) returned in a previous shopping response.</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:attribute>
+                                    <xsd:attribute name="Owner" type="xsd:string" use="required">
+                                      <xsd:annotation>
+                                        <xsd:documentation>Designator of Airline that owns/ assigned these IDs. Examples: BA
+
+Encoding Scheme: IATA/ A4A (two or three character) Airline Designator Code</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:attribute>
+                                    <xsd:attribute name="ResponseID" type="xsd:string" use="required">
+                                      <xsd:annotation>
+                                        <xsd:documentation>Reference to unique shopping session response ID, as provided in the airline's previous shopping response.</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:attribute>
+                                  </xsd:complexType>
+                                </xsd:element>
+                              </xsd:sequence>
+                            </xsd:complexType>
+                          </xsd:element>
+                        </xsd:sequence>
+                      </xsd:extension>
+                    </xsd:complexContent>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Promotions">
+            <xsd:annotation>
+              <xsd:documentation>Promotion information.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element maxOccurs="unbounded" name="Promotion" type="PromotionType">
+                  <xsd:annotation>
+                    <xsd:documentation>Promotion Code.</xsd:documentation>
+                  </xsd:annotation>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" ref="Commission" />
+          <xsd:element minOccurs="0" name="DataLists">
+            <xsd:annotation>
+              <xsd:documentation>Data Lists(s).</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element minOccurs="0" name="PassengerList">
+                  <xsd:annotation>
+                    <xsd:documentation>Passenger data list definition.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="Passenger" type="PassengerType">
+                        <xsd:annotation>
+                          <xsd:documentation>Any person except members of the crew carried or to be carried with the consent of the carrier, on board of any transport vehicle such as aircraft, train, bus, ship.</xsd:documentation>
+                        </xsd:annotation>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ContactList">
+                  <xsd:annotation>
+                    <xsd:documentation>Contact data list definition.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="ContactInformation" type="ContactInformationType">
+                        <xsd:annotation>
+                          <xsd:documentation>The electronic or geographic address which a party has provided as the contact channel. For example, contact email, contact postal address, contact phone number.</xsd:documentation>
+                        </xsd:annotation>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" ref="BagDisclosureList" />
+                <xsd:element minOccurs="0" name="BaggageAllowanceList">
+                  <xsd:annotation>
+                    <xsd:documentation>Checked or Carry-On Baggage Allowance detail. Use BaggageCategory to specify which of the two.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="BaggageAllowance">
+                        <xsd:annotation>
+                          <xsd:documentation source="description" xml:lang="en">Checked or Carry-On Baggage Allowance detail. Use BaggageCategory to specify which of the two.</xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element name="BaggageCategory" type="BaggageCategoryListType">
+                              <xsd:annotation>
+                                <xsd:documentation>Enumeration:
+
+CarryOn
+Checked</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" ref="AllowanceDescription" />
+                            <xsd:element minOccurs="0" ref="DimensionAllowance" />
+                            <xsd:element minOccurs="0" maxOccurs="unbounded" ref="PieceAllowance" />
+                            <xsd:element minOccurs="0" ref="WeightAllowance" />
+                            <xsd:element minOccurs="0" name="BaggageDeterminingCarrier" type="BaggageDeterminingCarrierType">
+                              <xsd:annotation>
+                                <xsd:documentation>Baggage Determining Carrier as defined in resolution 722 (f), and who’s baggage rules apply.</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:attribute name="BaggageAllowanceID" type="xsd:ID" use="required" />
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" ref="ClassOfServiceList" />
+                <xsd:element minOccurs="0" ref="ContentSourceList" />
+                <xsd:element minOccurs="0" name="DescriptionList">
+                  <xsd:annotation>
+                    <xsd:documentation>Description Details</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" ref="Description" />
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" ref="DisclosureList" />
+                <xsd:element minOccurs="0" ref="FareList" />
+                <xsd:element minOccurs="0" name="FlightSegmentList">
+                  <xsd:annotation>
+                    <xsd:documentation>List of Flight Segments</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="FlightSegment" type="ListOfFlightSegmentType" />
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="FlightList">
+                  <xsd:annotation>
+                    <xsd:documentation>List of Flight elements.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="Flight">
+                        <xsd:annotation>
+                          <xsd:documentation>Journey information describing the travel between an airport/city where travel commences and an airport/city where travel ultimately terminates. A journey may be comprised of one or more segments. Note: This node will be renamed to journey in future releases.</xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element minOccurs="0" name="Journey" type="TotalJourneyType">
+                              <xsd:annotation>
+                                <xsd:documentation>Flight journey information.</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element ref="SegmentReferences" />
+                            <xsd:element minOccurs="0" name="Settlement">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Interline Settlement information between airlines, including method of settlement, interline settlement value and currency.</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element name="Method" type="IATA_CodeType">
+                                    <xsd:annotation>
+                                      <xsd:documentation source="description" xml:lang="en">Service settlement method.
+Examples:
+AD (Internal Airline Document)
+DS (Direct Settlement)
+EA (EMD Associated or Internal Airline Document)
+ES (EMD Standalone )
+FI (Fare Integrated)
+MA (Flight Associated, Settled via MCO)
+MS (Standalone, Settled via MCO)
+
+Encoding Scheme: IATA PADIS Codeset SST (Service Settlement Type)</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                  <xsd:element minOccurs="0" name="InterlineSettlementValue" type="CurrencyAmountOptType">
+                                    <xsd:annotation>
+                                      <xsd:documentation source="description" xml:lang="en">Settlement (Price) Value. Example: 300 (USD)
+
+Note: This represents a Settlement value that is only used between the POA and ORA.</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:attributeGroup ref="ObjAssociationAttrGroup" />
+                          <xsd:attribute name="FlightKey" type="KeyIdentifier">
+                            <xsd:annotation>
+                              <xsd:documentation>A globally unique identifier for this Flight instance. Example: flight1</xsd:documentation>
+                            </xsd:annotation>
+                          </xsd:attribute>
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="OriginDestinationList">
+                  <xsd:annotation>
+                    <xsd:documentation>List of Origin/Destination elements.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" ref="OriginDestination" />
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" ref="InstructionsList" />
+                <xsd:element minOccurs="0" ref="MediaList" />
+                <xsd:element minOccurs="0" ref="PenaltyList" />
+                <xsd:element minOccurs="0" name="PriceClassList">
+                  <xsd:annotation>
+                    <xsd:documentation>Price Class list.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="PriceClass" type="PriceClassType" />
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" name="ServiceDefinitionList">
+                  <xsd:annotation>
+                    <xsd:documentation>Description and characteristics of a Service</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element maxOccurs="unbounded" name="ServiceDefinition" type="ServiceDefinitionType" />
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+                <xsd:element minOccurs="0" ref="TermsList" />
+                <xsd:element minOccurs="0" name="SeatDefinitionList">
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element minOccurs="0" maxOccurs="unbounded" name="SeatDefinition">
+                        <xsd:annotation>
+                          <xsd:documentation>Seat information by aircraft section.</xsd:documentation>
+                        </xsd:annotation>
+                        <xsd:complexType>
+                          <xsd:sequence>
+                            <xsd:element minOccurs="0" maxOccurs="unbounded" name="Description">
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:sequence>
+                                    <xsd:element minOccurs="0" name="Text">
+                                      <xsd:annotation>
+                                        <xsd:documentation source="description" xml:lang="en">Description value.</xsd:documentation>
+                                      </xsd:annotation>
+                                      <xsd:complexType>
+                                        <xsd:simpleContent>
+                                          <xsd:extension base="DescriptionSimpleType">
+                                            <xsd:attributeGroup ref="ObjAssociationAttrGroup" />
+                                          </xsd:extension>
+                                        </xsd:simpleContent>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                    <xsd:element minOccurs="0" name="MarkupStyle" type="ProperNameSimpleType">
+                                      <xsd:annotation>
+                                        <xsd:documentation source="description" xml:lang="en">Mark-up Style. Example: HTML</xsd:documentation>
+                                      </xsd:annotation>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                  <xsd:element minOccurs="0" name="Link" type="xsd:string">
+                                    <xsd:annotation>
+                                      <xsd:documentation source="description" xml:lang="en">LINK to Description information source.</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                  <xsd:element minOccurs="0" maxOccurs="unbounded" name="Media">
+                                    <xsd:annotation>
+                                      <xsd:documentation source="description" xml:lang="en">Description-associated Media Object(s).</xsd:documentation>
+                                    </xsd:annotation>
+                                    <xsd:complexType>
+                                      <xsd:choice>
+                                        <xsd:element name="ObjectID" type="MediaID_Type">
+                                          <xsd:annotation>
+                                            <xsd:documentation source="description" xml:lang="en">Description-associated MEDIA OBJECT ID or Key. Example: IMG1</xsd:documentation>
+                                          </xsd:annotation>
+                                        </xsd:element>
+                                        <xsd:element ref="MediaLink">
+                                          <xsd:annotation>
+                                            <xsd:documentation source="description" xml:lang="en">Description-associated MEDIA LINK.</xsd:documentation>
+                                          </xsd:annotation>
+                                        </xsd:element>
+                                        <xsd:element name="AttachmentID" type="MediaID_Type">
+                                          <xsd:annotation>
+                                            <xsd:documentation source="description" xml:lang="en">Description-associated Media Attachment ID. Example: ATT1.</xsd:documentation>
+                                          </xsd:annotation>
+                                        </xsd:element>
+                                      </xsd:choice>
+                                    </xsd:complexType>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="Marketing">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Images and/or links for the entire section defined by the range of rows.</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:complexContent mixed="false">
+                                  <xsd:extension base="SeatMapMessageType" />
+                                </xsd:complexContent>
+                              </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" maxOccurs="unbounded" name="SeatCharacteristicCode" type="CodesetValueSimpleType">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Refers to aircraft seat characteristics; seat option codes.  Examples: E (EXIT ROW), M (Middle Seat), A (Aisle seat), L (Left side of aircraft), Q (Bulk Head).  Refer to PADIS code list 9825.</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="UOM" type="SizeUnitSimpleType">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Associated Keyword Unit of Measure, if relevant. Example: INCH</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="SeatWidthLow" type="xsd:decimal">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Lowest Width Measurement value for this section. Example: 20</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="SeatPitchLow" type="xsd:decimal">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Lowest Pitch Measurement value for this section. Example: 32</xsd:documentation>
+                              </xsd:annotation>
+                            </xsd:element>
+                            <xsd:element minOccurs="0" name="Keywords">
+                              <xsd:annotation>
+                                <xsd:documentation source="description" xml:lang="en">Seat Description Key-Value Word Pairs.
+Examples:
+ReclineDegree - 25
+BedLengthLowEnd - 68
+BedLengthHighEnd - 78
+WidthLowEnd - 20
+WidthHighEnd - 21.5
+PitchLowEnd - 32
+PitchHighEnd - 34.4
+</xsd:documentation>
+                              </xsd:annotation>
+                              <xsd:complexType>
+                                <xsd:sequence>
+                                  <xsd:element maxOccurs="unbounded" name="KeyWord" type="KeyWordType">
+                                    <xsd:annotation>
+                                      <xsd:documentation source="description" xml:lang="en">Key-Value detail.</xsd:documentation>
+                                    </xsd:annotation>
+                                  </xsd:element>
+                                </xsd:sequence>
+                              </xsd:complexType>
+                            </xsd:element>
+                          </xsd:sequence>
+                          <xsd:attribute name="SeatDefinitionID" type="xsd:ID" use="required" />
+                        </xsd:complexType>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Metadata" type="AirShopResMetadataType">
+            <xsd:annotation>
+              <xsd:documentation source="description" xml:lang="en">Metadata List(s).</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" ref="Policies">
+            <xsd:annotation>
+              <xsd:documentation source="description" xml:lang="en">Message Policy information.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:sequence>
+          <xsd:element ref="Errors" />
+        </xsd:sequence>
+      </xsd:choice>
+      <xsd:attributeGroup ref="IATA_PayloadStdAttributes" />
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="AirShopResMetadataType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">Air Shopping Response Metadata definition.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="Shopping">
+        <xsd:annotation>
+          <xsd:documentation>Shopping Query-Related Metadata.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="ShopMetadataGroup" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="Passenger">
+        <xsd:annotation>
+          <xsd:documentation>Passenger Metadata List(s).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="PassengerMetadata" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="Other">
+        <xsd:annotation>
+          <xsd:documentation source="description" xml:lang="en">Other Metadata Lists(s).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" name="OtherMetadata">
+              <xsd:annotation>
+                <xsd:documentation source="description" xml:lang="en">Other Metadata List.</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:choice>
+                  <xsd:element ref="AircraftMetadatas" />
+                  <xsd:element ref="AirportMetadatas" />
+                  <xsd:element ref="CityMetadatas" />
+                  <xsd:element ref="CodesetMetadatas" />
+                  <xsd:element ref="ContactMetadatas" />
+                  <xsd:element ref="CountryMetadatas" />
+                  <xsd:element ref="CurrencyMetadatas" />
+                  <xsd:element ref="DescriptionMetadatas" />
+                  <xsd:element ref="EquivalentID_Metadatas" />
+                  <xsd:element ref="LanguageMetadatas" />
+                  <xsd:element ref="PaymentCardMetadatas" />
+                  <xsd:element ref="PaymentFormMetadatas" />
+                  <xsd:element ref="PriceMetadatas" />
+                  <xsd:element ref="RuleMetadatas" />
+                  <xsd:element ref="StateProvMetadatas" />
+                  <xsd:element ref="ZoneMetadatas" />
+                  <xsd:element ref="AddressMetadatas" />
+                </xsd:choice>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="AirShoppingProcessing" type="OrdViewProcessType">
+    <xsd:annotation>
+      <xsd:documentation>Transaction Processing Results, including processing status, alerts, business warnings, supplemental marketing messages and policy.</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:complexType name="OrdViewProcessType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">Response Message Processing.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="OrderProcessResultType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" ref="Alerts" />
+          <xsd:element minOccurs="0" ref="Notices" />
+          <xsd:element minOccurs="0" ref="Remarks" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

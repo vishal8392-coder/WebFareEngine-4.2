@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://www.iata.org/IATA/EDIST/2017.2" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.iata.org/IATA/EDIST/2017.2" version="3.000" id="IATA2017.2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/edist_commontypes.xsd" />
+  <xsd:element name="FareRulesRS">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">The FareRules transaction set returns the filed details of a specific fare basis code (FBC).</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:choice>
+        <xsd:sequence>
+          <xsd:element ref="Document" />
+          <xsd:element name="Success" type="SuccessType">
+            <xsd:annotation>
+              <xsd:documentation>The presence of the empty Success element explicitly indicates that the message succeeded.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Warnings" type="WarningsType">
+            <xsd:annotation>
+              <xsd:documentation>Used in conjunction with the Success element to define one or more business errors.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element minOccurs="0" ref="Party" />
+          <xsd:element minOccurs="0" name="Processing" type="ProcessingResultType" />
+          <xsd:element minOccurs="0" name="Rules">
+            <xsd:annotation>
+              <xsd:documentation>Fare Rules.</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element ref="Departure" />
+                <xsd:element ref="Arrival" />
+                <xsd:element ref="FareBasisCode" />
+                <xsd:element ref="AirlineID" />
+                <xsd:element minOccurs="0" ref="FareCode" />
+                <xsd:element maxOccurs="unbounded" name="Rule">
+                  <xsd:annotation>
+                    <xsd:documentation>Fare Rule Category and Description.</xsd:documentation>
+                  </xsd:annotation>
+                  <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element ref="FareRuleCategory" />
+                      <xsd:element maxOccurs="unbounded" name="Text" type="DescriptionSimpleType">
+                        <xsd:annotation>
+                          <xsd:documentation>Fare Rule Text.</xsd:documentation>
+                        </xsd:annotation>
+                      </xsd:element>
+                    </xsd:sequence>
+                  </xsd:complexType>
+                </xsd:element>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" name="Metadata">
+            <xsd:annotation>
+              <xsd:documentation>Metadata List(s).</xsd:documentation>
+            </xsd:annotation>
+            <xsd:complexType>
+              <xsd:complexContent mixed="false">
+                <xsd:extension base="FareRulesResMetadataType" />
+              </xsd:complexContent>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element minOccurs="0" ref="Policies">
+            <xsd:annotation>
+              <xsd:documentation source="description" xml:lang="en">Message Policy information.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:sequence>
+          <xsd:element ref="Errors" />
+        </xsd:sequence>
+      </xsd:choice>
+      <xsd:attributeGroup ref="IATA_PayloadStdAttributes" />
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:complexType name="FareRulesResMetadataType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">Fare Rules Response Metadata definition.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="Shopping">
+        <xsd:annotation>
+          <xsd:documentation>Shopping Query-Related Metadata.</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element ref="ShopMetadataGroup" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element minOccurs="0" name="Other">
+        <xsd:annotation>
+          <xsd:documentation source="description" xml:lang="en">Other Metadata Lists(s).</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" name="OtherMetadata">
+              <xsd:annotation>
+                <xsd:documentation source="description" xml:lang="en">Other Metadata List.</xsd:documentation>
+              </xsd:annotation>
+              <xsd:complexType>
+                <xsd:choice>
+                  <xsd:element ref="AircraftMetadatas" />
+                  <xsd:element ref="AirportMetadatas" />
+                  <xsd:element ref="CityMetadatas" />
+                  <xsd:element ref="CodesetMetadatas" />
+                  <xsd:element ref="ContactMetadatas" />
+                  <xsd:element ref="CountryMetadatas" />
+                  <xsd:element ref="CurrencyMetadatas" />
+                  <xsd:element ref="DescriptionMetadatas" />
+                  <xsd:element ref="EquivalentID_Metadatas" />
+                  <xsd:element ref="LanguageMetadatas" />
+                  <xsd:element ref="PaymentCardMetadatas" />
+                  <xsd:element ref="PaymentFormMetadatas" />
+                  <xsd:element ref="PriceMetadatas" />
+                  <xsd:element ref="RuleMetadatas" />
+                  <xsd:element ref="StateProvMetadatas" />
+                  <xsd:element ref="ZoneMetadatas" />
+                  <xsd:element ref="AddressMetadatas" />
+                </xsd:choice>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

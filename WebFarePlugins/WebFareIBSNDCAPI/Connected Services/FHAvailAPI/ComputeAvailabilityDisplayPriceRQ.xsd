@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:urn="http://www.ibsplc.com/iRes/simpleTypes/" targetNamespace="http://www.ibsplc.com/iRes/simpleTypes/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/SimpleTypes.xsd" />
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CommonTypes.xsd" />
+  <xs:element name="ComputeAvailabilityDisplayPriceRQ">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AirlineCode" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Airline on which the guest travels.Mandatory field
+					Max Length: 6</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element maxOccurs="unbounded" name="FareDetailsTypes" type="urn:FareDetailsType">
+          <xs:annotation>
+            <xs:documentation>Fare Details of each fare component group.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element maxOccurs="unbounded" name="PaxCountDetails" type="urn:PaxCountType">
+          <xs:annotation>
+            <xs:documentation>PaxType and count details</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element maxOccurs="unbounded" name="FareComponentMappingIds" type="urn:FareComponentMappingType">
+          <xs:annotation>
+            <xs:documentation>Origin and Destination are mapped to each FareDetailsType#FareDetailsId. </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="PublishedCurrency" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Published Currency</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="PointOfPurchase" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>point of purchase will determine the currency of the fares and the calculation of the taxes.This is the two-letter country code of the Point of Purchase</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="BookingChannel" type="urn:BookingChannelKeyType">
+          <xs:annotation>
+            <xs:documentation>Channel from which this request has come.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="TicketedDate" type="xs:dateTime">
+          <xs:annotation>
+            <xs:documentation>Ticketed date.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

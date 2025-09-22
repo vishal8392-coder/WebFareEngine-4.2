@@ -3,6 +3,9 @@
 //   Version    Date         Author      Comment
 //   -----------------------------------------------------------------------------------------------------------
 //
+//   4.2.4.18   2025-05-30   IP          Console debuglog includes functionname after SENDING/RECEIVING texts
+//   4.2.4.17   2025-04-22   IP          agent and functionName was added to the constructor
+//                                       Logging was completly updated to the new form (xml)
 //   4.2.1.16   2023-02-16   IP          DefaultRequestHeaders.TryAddWithoutValidation instead of DefaultRequestHeaders.Add
 //                                       New function: public void AddToSpecialHeaders(string key, string value)
 //   4.2.1.15   2021-09-23   EW          Added Token Authentication
@@ -37,7 +40,7 @@ using System.Text.RegularExpressions;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections;
-
+using System.Runtime.Remoting.Messaging;
 
 namespace WebFarePlugin
 {
@@ -88,17 +91,22 @@ namespace WebFarePlugin
 		public int ProxyIndex = 0;
 		public string m_szProxySessionID = "";
 		public ProxyData m_Proxy = null;  //it will overwrite general CarrierProxy if not null
+		public string m_szAPIname = "";
 
 		private string _CarrierCode = "";
 		private string _TransactionID = "";
-		private Authentication _Authentication = null;
+    private string _logAgent = "";
+		private string _logFunctionName = "";
+    private Authentication _Authentication = null;
 
 
-		public WebRequester1(string carriercode, string transactionid, bool storeresponse = false, Encoding encoding = null)
+		public WebRequester1(string carriercode, string transactionid, bool storeresponse = false, Encoding encoding = null, string agent = "", string functionName = "")
 		{
 			_CarrierCode = carriercode;
 			_TransactionID = transactionid;
-			StoreResponse = storeresponse;
+			_logAgent = agent;
+      _logFunctionName = functionName;
+      StoreResponse = storeresponse;
 			Referer = "";
 			AllowAutoRedirect = true;
 			AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
@@ -159,13 +167,15 @@ namespace WebFarePlugin
 		}
 		public string SEND(string Url, int Timeout, Send Sendmode, ref CookieCollection Cookies, object Param, string LogFile, CancellationToken Cancellationtoken)
 		{
-			try
-			{
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      try
+      {
 				ResponseHeaders = null;
 				LogFile = InitLogFile(LogFile);
 
 #if DEBUG
-				Console.WriteLine(DateTime.Now.ToLongTimeString() + " SENDING: " + Url);
+				Console.WriteLine(DateTime.Now.ToLongTimeString() + " SENDING: " + _logFunctionName + " " + Url);
 #endif
 
 				void dwDumpCookies(StringBuilder log, CookieCollection cookiescoll)
@@ -174,15 +184,16 @@ namespace WebFarePlugin
 					{
 						if (cookiescoll != null && cookiescoll.Count > 0)
 						{
-							log.AppendFormat("{0}\t COOKIES: Name:Value, Domain, Path, Expires, Secure, HttpOnly{0}", Environment.NewLine);
+							log.AppendLine("\t<Cookies desc=\"Name:Value, Domain, Path, Expires, Secure, HttpOnly\">");
 							foreach (Cookie c in cookiescoll)
 							{
 								if (c == null)
 									continue;
-								log.AppendFormat("\t\t {0}: {1}, {2}, {3}, {4}, {5}, {6}{7}", c.Name ?? "", c.Value ?? "", c.Domain ?? "", c.Path ?? "", c.Expires == null ? "" : c.Expires.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture), c.Secure ? "Secure" : "", c.HttpOnly ? "HttpOnly" : "", Environment.NewLine);
+								log.AppendFormat("\t\t{0}: {1}, {2}, {3}, {4}, {5}, {6}{7}", c.Name ?? "", c.Value ?? "", c.Domain ?? "", c.Path ?? "", c.Expires == null ? "" : c.Expires.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture), c.Secure ? "Secure" : "", c.HttpOnly ? "HttpOnly" : "", Environment.NewLine);
 							}
-						}
-					}
+              log.AppendLine("\t</Cookies>");
+            }
+          }
 					catch { }
 				}
 
@@ -295,19 +306,36 @@ namespace WebFarePlugin
 
 					if (!string.IsNullOrWhiteSpace(LogFile))
 					{
-						StringBuilder log = new StringBuilder("*** START REQUEST ***********************************************");
-						log.AppendFormat("{0}\t URL: {1}{0}" + (!string.IsNullOrWhiteSpace(Url) && Url.Contains("%") ? "\t URL(UrlDecoded): {2}{0}" : "") +
-														 "\t BODY: {3}{0}" + (!string.IsNullOrWhiteSpace(Body) && Body.Contains("%") ? "\t BODY(UrlDecoded): {4}{0}" : "") + "\t HEADERS: ", Environment.NewLine, MaskStrings(Url), MaskStrings(System.Web.HttpUtility.UrlDecode(Url)), MaskStrings(Body), MaskStrings(System.Web.HttpUtility.UrlDecode(Body)));
-						foreach (var header in client.DefaultRequestHeaders)
-							log.AppendFormat("{0}\t\t {1}: {2}", Environment.NewLine, header.Key, MaskStrings((header.Value == null) ? "" : header.Value.Aggregate((s1, s2) => s1 + "," + s2)));
-						if (!string.IsNullOrEmpty(ContentType) || Sendmode != Send.GET)
-							log.AppendFormat("{0}\t\t {1}: {2}", Environment.NewLine, "Content-Type", string.IsNullOrEmpty(ContentType) ? "application/x-www-form-urlencoded" : ContentType);
-						log.AppendFormat("{1}\t METHOD: {0}", Enum.GetName(typeof(Send), Sendmode), Environment.NewLine);
-						log.AppendFormat("{1}\t PROXY: {0}", useproxy ? proxy.ProxyAddress : "", Environment.NewLine);
-						if (!string.IsNullOrWhiteSpace(proxy?.ProxyUser))
-							log.AppendFormat("{1}\t PROXYUSER: {0}", ((NetworkCredential)msproxy.Credentials).UserName, Environment.NewLine);
-						dwDumpCookies(log, handler == null || handler.CookieContainer == null ? null : handler.CookieContainer.GetCookies(new Uri(Url)));
-						LogWriter.AddToLog(LogFile, log.ToString());
+						string decodedUrl = Url.Contains("%") ? " urlDecoded=\"" + MaskStrings(System.Web.HttpUtility.UrlDecode(Url)) + "\"" : "";
+						string sproxy = useproxy ? " proxy=\"" + proxy.ProxyAddress + "\"" : "";
+						string sproxyuser = !string.IsNullOrWhiteSpace(proxy?.ProxyUser) ? " proxyUser=\"" + ((NetworkCredential)msproxy.Credentials).UserName + "\"" : "";
+            string scontent = string.IsNullOrEmpty(ContentType) ? "application/x-www-form-urlencoded" : ContentType;
+
+						StringBuilder log = new StringBuilder($"{m_szAPIname}HttpClient req:{Environment.NewLine}");
+						log.AppendLine("<HttpClient_RQ>");
+            log.AppendLine($"\t<Host method=\"{Enum.GetName(typeof(Send), Sendmode)}\" url=\"{MaskStrings(Url)}\"{decodedUrl}{sproxy}{sproxyuser} />");
+						log.AppendLine("\t<Headers>");
+            foreach (var header in client.DefaultRequestHeaders)
+              log.AppendLine($"\t\t{header.Key}: {MaskStrings((header.Value == null) ? "" : header.Value.Aggregate((s1, s2) => s1 + "," + s2))}");
+            if (!string.IsNullOrEmpty(scontent) || Sendmode != Send.GET)
+              log.AppendLine($"\t\tContent-Type: {scontent}");
+            log.AppendLine("\t</Headers>");
+            dwDumpCookies(log, handler == null || handler.CookieContainer == null ? null : handler.CookieContainer.GetCookies(new Uri(Url)));
+						if (Sendmode != Send.GET)
+						{
+							log.AppendLine("\t<Request>");
+							if (!string.IsNullOrEmpty(Body))
+								log.AppendLine(MaskStrings(Body));
+							log.AppendLine("\t</Request>");
+							if (!string.IsNullOrWhiteSpace(Body) && Body.Contains("%"))
+							{
+								log.AppendLine("\t<DecodedRequest>");
+								log.AppendLine(MaskStrings(System.Web.HttpUtility.UrlDecode(Url)));
+								log.AppendLine("\t</DecodedRequest>");
+							}
+						}
+            log.AppendLine("</HttpClient_RQ>");
+            LogWriter.AddToLog(LogFile, log.ToString());
 					}
 
 					using (HttpResponseMessage response = CreateTask(client, Url, Sendmode, Param, Cancellationtoken).Result)
@@ -323,23 +351,26 @@ namespace WebFarePlugin
 						}
 						catch { }
 
-						try
+						StringBuilder log = new StringBuilder();
+
+            try
 						{
 							ResponseHeaders = response.Headers;
 							ResponseStatusCode = response.StatusCode;
 
 							if (!string.IsNullOrWhiteSpace(LogFile))
 							{
-								StringBuilder log = new StringBuilder("RESPONSE:\n\t ResponseStatusCode: " + ResponseStatusCode.ToString());
+                log.AppendLine($"{m_szAPIname}HttpClient res:");
+                log.AppendLine("<HttpClient_RS>");
+                log.AppendLine($"\t<ResponseStatusCode value=\"{(int)ResponseStatusCode}\" desc=\"{ResponseStatusCode}\" />");
 								if (!string.IsNullOrEmpty(ResponseUri) && ResponseUri != Url)
-									log.AppendFormat("{0}\t ResponseUri: {1}", Environment.NewLine, ResponseUri);
-								foreach (var header in response.Headers)
-									log.AppendFormat("{0}\t {1}: {2}", Environment.NewLine, header.Key ?? "",
-											MaskStrings((header.Value == null) ? "" :
-													(header.Value.Count() < 2 ? header.Value.Aggregate((s1, s2) => s1 + "," + s2) : header.Value.Aggregate((s1, s2) => s1 + Environment.NewLine + "\t\t " + s2))));
-								dwDumpCookies(log, Cookies);
-								log.AppendFormat("\n\t CONTENT:\n");
-								LogWriter.AddToLog(LogFile, log.ToString());
+									log.AppendLine($"\t<ResponseUri url=\"{ResponseUri}\" />");
+                log.AppendLine("\t<Headers>");
+                foreach (var header in response.Headers)
+									log.AppendFormat("\t\t{1}: {2}{0}", Environment.NewLine, header.Key ?? "",
+											MaskStrings((header.Value == null) ? "" : (header.Value.Count() < 2 ? header.Value.Aggregate((s1, s2) => s1 + "," + s2) : header.Value.Aggregate((s1, s2) => s1 + Environment.NewLine + "\t\t " + s2))));
+                log.AppendLine("\t</Headers>");
+                dwDumpCookies(log, Cookies);
 							}
 						}
 						catch { }
@@ -348,14 +379,19 @@ namespace WebFarePlugin
 						{
 							System.IO.StreamReader reader = new System.IO.StreamReader(stream);
 							string szContent = reader.ReadToEnd();
-							if (DecodeHtmlResponse) szContent = System.Web.HttpUtility.HtmlDecode(szContent);
+							if (DecodeHtmlResponse) 
+								szContent = System.Web.HttpUtility.HtmlDecode(szContent);
+							sw.Stop();
 
 							try
 							{
 								if (!string.IsNullOrWhiteSpace(LogFile))
 								{
-									LogWriter.AddToLog(LogFile, string.IsNullOrEmpty(szContent) ? "(NO RESULT RECEIVED): " + MaskStrings(Url) : szContent);
-									LogWriter.AddToLog(LogFile, @"*** END REQUEST *************************************************");
+                  log.AppendLine($"\t<Response EllapsedTime=\"{sw.ElapsedMilliseconds}ms\">");
+                  log.AppendLine(string.IsNullOrEmpty(szContent) ? "(NO RESULT RECEIVED): " + MaskStrings(Url) : szContent);
+									log.AppendLine($"\t</Response>");
+									log.AppendLine($"</HttpClient_RS>");
+									LogWriter.AddToLog(LogFile, log.ToString());
 								}
 							}
 							catch { }
@@ -363,7 +399,7 @@ namespace WebFarePlugin
 							if (StoreResponse)
 								AddtoLastResponse(_TransactionID, szContent);
 #if DEBUG
-							Console.WriteLine(DateTime.Now.ToLongTimeString() + " RECEIVING: " + Url);
+							Console.WriteLine(DateTime.Now.ToLongTimeString() + " RECEIVING: " + _logFunctionName + " " + Url);
 #endif
 							return szContent;
 						}
@@ -488,7 +524,7 @@ namespace WebFarePlugin
 			if (string.IsNullOrWhiteSpace(logFile) || logFile.Length < 6)
 			{
 				if (LogWriter.IsTraceEnabled(_CarrierCode))
-					logFile = _CarrierCode + (StoreResponse ? "|Info|" : "|Trace|") + _TransactionID;
+					logFile = _CarrierCode + (StoreResponse ? "|Info|" : "|Debug|") + _logAgent + "|" + _TransactionID + "|" + _logFunctionName;
 			}
 			return logFile;
 		}

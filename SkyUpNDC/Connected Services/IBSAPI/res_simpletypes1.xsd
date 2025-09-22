@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:urn="http://www.ibsplc.com/iFlyRes/simpleTypes/2017.2" targetNamespace="http://www.ibsplc.com/iFlyRes/simpleTypes/2017.2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:simpleType name="TimeSimpleType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">A data type for Time encoding constraint: SO 8601 Military/ 24 Hour (HH:MM)
+Example: 14:00</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:length value="5" />
+      <xsd:pattern value="([0-1][0-9]|2[0-3]):[0-5][0-9]" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="CurrencySimpleType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">A data type for Currency Code encoding constraint: ISO 4217 (three alpha character) Currency Code</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[A-Z]{3}" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="InstanceClassRefSimpleType">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">A data type definition for Globally Unique XML Instance or Other Class Reference Association size constraint.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:IDREFS" />
+  </xsd:simpleType>
+  <xsd:attributeGroup name="AmountCurrencyOptGroup">
+    <xsd:annotation>
+      <xsd:documentation source="description" xml:lang="en">Optional currency encoding for the Amount value.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:attribute name="Code" type="urn:CurrencySimpleType" use="optional">
+      <xsd:annotation>
+        <xsd:documentation source="description" xml:lang="en">Currency code. Example: USD
+Encoding Scheme: ISO 4217 (three alpha character) Currency Code</xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+  </xsd:attributeGroup>
+</xsd:schema>

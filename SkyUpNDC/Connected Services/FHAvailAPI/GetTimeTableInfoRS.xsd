@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:urn="http://www.ibsplc.com/iRes/simpleTypes/" targetNamespace="http://www.ibsplc.com/iRes/simpleTypes/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/SimpleTypes.xsd" />
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CommonTypes.xsd" />
+  <xs:element name="GetTimeTableInfoRS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="FromScheduleResults" type="urn:ScheduleInfoDetails">
+          <xs:annotation>
+            <xs:documentation>Contains the Schedules that match the search criterea (In city Search this contains FromStation list)</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="ToScheduleResults" type="urn:ScheduleInfoDetails">
+          <xs:annotation>
+            <xs:documentation>Contains the Schedules that match the search criterea (In city Search this contains toStation list)</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="FromPageNo" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Retrieved Page No
+					Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ToPageNo" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Retrieved Page No
+					Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SessionId" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Contains the Schedules that match the search criterea 
+						Max Length: 128</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ErrorType" type="urn:ErrorType">
+          <xs:annotation>
+            <xs:documentation>Contains Any Error Messages generated while processing request. Populated only if there are any errors while processing the request. Refer Appendix - ErrorType</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="FromTotalPages" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Total no of pages
+						Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ToTotalPages" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Total no of pages
+						Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ScheduleInfoDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Origin" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Origin
+					Max Length: 5</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Destination" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Destination
+					Max Length: 5</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Connectionpoint" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Connectionpoint
+					Max Length: 5</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Flightnumber" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Flight Number
+					Max Length: 5</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="FlightSuffix" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Suffix of the flight. This is used to differentiate between flights having same flight numbers having same FlightDate
+					Max Length: 1</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Startdate" type="urn:DateOnlyType">
+        <xs:annotation>
+          <xs:documentation>Start date of the schedule</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Enddate" type="urn:DateOnlyType">
+        <xs:annotation>
+          <xs:documentation>End date of the schedule</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Operationfreq" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Days of Operation
+					Max Length: 7</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="DepTime" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Departure time of flight
+					Max Length: 10</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="ArrTime" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Arrival time of flight
+					Max Length: 10</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Aircrafttype" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>Type of Aircraft
+					Max Length: 10</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="DEIInfo" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>DEI Information</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="NoOfStopsOfCnx" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>No of Stops for Connection flight
+					Max Length: 5</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DataElements" type="urn:DataElementType">
+        <xs:annotation>
+          <xs:documentation>Contains the Data Element Details.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

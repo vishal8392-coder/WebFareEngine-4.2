@@ -153,6 +153,7 @@
     <Compile Include="AuxAirArabiaONEAPI.cs" />
     <Compile Include="BookAirArabiaONEAPI.cs" />
     <Compile Include="GetFaresAirArabiaONEAPI.cs" />
+    <Compile Include="LogWriterForSoapWebService.cs" />
     <Compile Include="ONEAPI.cs" />
     <Compile Include="PluginConfigData.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -161,6 +162,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="SessionPool.cs" />
+    <Compile Include="SoapClientWithWsSecurity.cs" />
     <Compile Include="Web References\com.isaaviations.g914\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -168,6 +170,7 @@
     </Compile>
     <Compile Include="WebFareAirArabiaONEAPI.cs" />
     <Compile Include="WebRequester.cs" />
+    <Compile Include="WSSecurityHeader.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

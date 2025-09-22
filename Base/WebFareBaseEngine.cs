@@ -3,6 +3,7 @@
 //   Version    Date         Author      Comment
 //   -----------------------------------------------------------------------------------------------------------
 //
+//   4.2.4.15   2025-04-24   IP          Logging was updated (Start/Finish) in all Internal function
 //   4.2.3.14   2023-11-10   IP          AddErrorToResponseInfo bugfixed
 //   4.2.3.13   2023-09-26   IP          AddErrorToResponseInfo fuctions
 //   4.2.3.12   2022-03-03   IP          InternalModifyBooking FillPhoneFields is optional
@@ -34,15 +35,12 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Linq;
 
-
-
 #pragma warning disable
 
 [assembly: ApplicationActivation(ActivationOption.Server)]
 [assembly: ApplicationAccessControl(false)]
 [assembly: ApplicationName("WebFareEngine")]
 [assembly: CLSCompliant(true)]
-
 
 namespace WebFarePlugin
 {
@@ -88,6 +86,9 @@ namespace WebFarePlugin
     protected int m_nEvaluatedPayment = 0;
     protected int m_nTraceLevel = 0;
     protected int m_nStrictCurrency = 0;
+
+    private string m_prebookLogLevel = "Info";
+    private string m_bookLogLevel = "Info";
 
     public int ErrorCode
     {
@@ -243,6 +244,14 @@ namespace WebFarePlugin
       // Creating the response array
       m_Responses = new ArrayList();
 
+      string method = "GetRoutings", agent = WebFareBaseAux.GetAgent(m_szCarrierCode, m_Agents)?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseAux AuxRequests = NewAuxInstance();
@@ -253,7 +262,12 @@ namespace WebFarePlugin
       }
       catch (Exception ex)
       {
-        DumpToLog("GetRoutings: " + ex.ToString(), 1);
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, m_TransactionID, method, $"Error: {ex.ToString()}");
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
     }
 
@@ -266,13 +280,32 @@ namespace WebFarePlugin
       m_ErrorCode = WebFareErrors.ERR_UNHANDLED_EXCEPTION;
       m_Responses = new ArrayList();
 
-      if (m_Request != null)
-      {
-        GetFares(false);
-      }
-      else
-        m_ErrorCode = WebFareErrors.ERR_AVAILFARESREQUEST_IS_MISSING;
+      string method = "GetFares", agent = WebFareBaseAux.GetAgent(m_szCarrierCode, m_Request.Agents)?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Starting ({pluginVersion})");
 
+      try
+      {
+        if (m_Request != null)
+        {
+          GetFares(false);
+        }
+        else
+          m_ErrorCode = WebFareErrors.ERR_AVAILFARESREQUEST_IS_MISSING;
+      }
+      catch (Exception e)
+      {
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, m_TransactionID, method, $"Error: {e.ToString()}");
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
     }
 
 
@@ -282,14 +315,34 @@ namespace WebFarePlugin
       calendars = null;
       m_Responses = new ArrayList();
 
-      if (m_Request != null)
+      string method = "GetCalendarFares", agent = WebFareBaseAux.GetAgent(m_szCarrierCode, m_Request.Agents)?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Starting ({pluginVersion})");
+
+      try
       {
-        GetFares(true);
-        if (m_ErrorCode > 0 && m_Responses != null && m_Responses.Count > 0)
-          calendars = (CalendarResponse[])m_Responses.ToArray(typeof(CalendarResponse));
+        if (m_Request != null)
+        {
+          GetFares(true);
+          if (m_ErrorCode > 0 && m_Responses != null && m_Responses.Count > 0)
+            calendars = (CalendarResponse[])m_Responses.ToArray(typeof(CalendarResponse));
+        }
+        else
+          m_ErrorCode = WebFareErrors.ERR_AVAILFARESREQUEST_IS_MISSING;
       }
-      else
-        m_ErrorCode = WebFareErrors.ERR_AVAILFARESREQUEST_IS_MISSING;
+      catch (Exception e)
+      {
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, m_TransactionID, method, $"Error: {e.ToString()}");
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, m_TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
       return m_ErrorCode;
     }
 
@@ -358,9 +411,9 @@ namespace WebFarePlugin
                 if (A.Request_WithoutLogin < 2)
                 {
                   if (A.Request_WithoutLogin == 1 && !string.IsNullOrWhiteSpace(A.CorporateCodes?.ElementAtOrDefault(0)))
-									{
+                  {
                     AgentPack.Add(new Agent(A) { CorporateCodes = null });
-                    foreach(string code in A.CorporateCodes)
+                    foreach (string code in A.CorporateCodes)
                       AgentPack.Add(new Agent(A) { CorporateCodes = new string[] { code } });
                   }
                   else
@@ -529,7 +582,8 @@ namespace WebFarePlugin
       }
       catch (Exception ex)
       {
-        DumpToLog("GetAvailableFares: " + ex.ToString(), 1);
+        LogFileWriter.LogWriter.AddToLog(WebFareBaseAux.CreateLogFile(m_szCarrierCode, "Error", m_TransactionID, WebFareBaseAux.GetAgent(m_szCarrierCode, m_Request.Agents)?.Agent_ID, "GetFares"), ex.ToString());
+//        DumpToLog("GetAvailableFares: " + ex.ToString(), 1);
       }
     }
 
@@ -542,6 +596,14 @@ namespace WebFarePlugin
       m_ErrorCode = WebFareErrors.ERR_UNHANDLED_EXCEPTION;
       RuleResponse = "";
       FillVersion(ref ResponseInfo);
+
+      string method = "GetFareRules", agent = AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Starting ({pluginVersion})");
 
       try
       {
@@ -559,10 +621,15 @@ namespace WebFarePlugin
         // Calling the function to retrieve the routings
         m_ErrorCode = AuxRequests.GetFareRule(m_szCarrierURL, m_szCarrierCode, TransactionID, FareIdentifier, out RuleResponse, m_nTimeout, szLanguageCode, m_PluginSpecifics, AgentID);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetFareRules: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
 
       return m_ErrorCode;
@@ -579,6 +646,14 @@ namespace WebFarePlugin
       PaymentResponses = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "GetPaymentMethods", agent = Request?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseAux AuxRequests = NewAuxInstance();
@@ -587,13 +662,18 @@ namespace WebFarePlugin
 
         m_ErrorCode = AuxRequests.GetPaymentMethods(m_szCarrierURL, m_szCarrierCode, TransactionID, Request, out PaymentResponses, m_nTimeout, GetCache(), m_PluginSpecifics, (m_nSecureBooking > 0), m_nEvaluatedPayment);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetPaymentMethods: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -606,6 +686,14 @@ namespace WebFarePlugin
       Responses = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "GetBoardingDetails", agent = Request?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseAux AuxRequests = NewAuxInstance();
@@ -614,13 +702,18 @@ namespace WebFarePlugin
 
         m_ErrorCode = AuxRequests.GetBoardingDetails(m_szCarrierURL, m_szCarrierCode, TransactionID, Request, out Responses, m_nTimeout, GetCache(), m_PluginSpecifics, (m_nSecureBooking > 0));
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetBoardingDetails: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -634,6 +727,14 @@ namespace WebFarePlugin
       Response = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "GetSeatMaps", agent = string.IsNullOrWhiteSpace(Request?.BookingID?.ConfirmationKey) ? Request?.FareID?.AgentID?.Agent_ID : Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, szTransactionID, method, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseAux AuxRequests = NewAuxInstance();
@@ -644,13 +745,18 @@ namespace WebFarePlugin
         if (m_ErrorCode > 0)
           FillSeatMapPassengers(Request, ref Response);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("SeatMapReqest: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, szTransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, szTransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
     public virtual void FillSeatMapRequest(ref SeatMapRequest Request)
@@ -679,6 +785,14 @@ namespace WebFarePlugin
       Responses = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "GetAdditionalServices", agent = string.IsNullOrWhiteSpace(Request?.BookingID?.ConfirmationKey) ? Request?.FareID?.AgentID?.Agent_ID : Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseAux AuxRequests = NewAuxInstance();
@@ -687,13 +801,18 @@ namespace WebFarePlugin
 
         m_ErrorCode = AuxRequests.GetAdditionalServices(m_szCarrierURL, m_szCarrierCode, TransactionID, Request, out Responses, m_nTimeout, GetCache(), m_PluginSpecifics);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetAdditionalServices: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, m_prebookLogLevel, agent, TransactionID, method, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -707,71 +826,79 @@ namespace WebFarePlugin
       BookResponse = null;
       FillVersion(ref ResponseInfo);
 
-
-      if (FlightToBook == null)
-        return WebFareErrors.ERR_NO_BOOKING_REQUEST;
-
-      //Fill old FlightIDOut/In
-      if (FlightToBook.FlightIdentifiers?.ElementAtOrDefault(0) != null)
-        FlightToBook.FlightIdentifierOut = FlightToBook.FlightIdentifiers[0];
-      if (FlightToBook.FlightIdentifiers?.ElementAtOrDefault(1) != null)
-        FlightToBook.FlightIdentifierIn = FlightToBook.FlightIdentifiers[1];
-      //Fill old payment fields
-      if (FlightToBook.Payment != null)
-      {
-        FlightToBook.PaymentIdentifier = FlightToBook.Payment.PaymentIdentifier;
-        FlightToBook.CCOrBankAccountHolderFirstName = FlightToBook.Payment.CCOrBankAccountHolderFirstName;
-        FlightToBook.CCOrBankAccountHolderLastName = FlightToBook.Payment.CCOrBankAccountHolderLastName;
-        FlightToBook.CCOrBankAccountNumber = FlightToBook.Payment.CCOrBankAccountNumber;
-        FlightToBook.CCExpiryDate = FlightToBook.Payment.CCExpiryDate;
-        FlightToBook.CCSwitchIssueNumberOrCVC = FlightToBook.Payment.CCSwitchIssueNumberOrCVC;
-        FlightToBook.CCUserName = FlightToBook.Payment.CCUserName;
-        FlightToBook.CCPassword = FlightToBook.Payment.CCPassword;
-        FlightToBook.BankCodeNumber = FlightToBook.Payment.BankCodeNumber;
-        FlightToBook.CCOrBankCountryCode = FlightToBook.Payment.CCOrBankCountryCode;
-        FlightToBook.BankName = FlightToBook.Payment.BankName;
-      }
-      //Fill old fields of pax
-      if (FlightToBook.Passengers != null)
-        foreach (Passenger pax in FlightToBook.Passengers)
-        {
-          if (pax.FrequentFlyerCards?.ElementAtOrDefault(0) != null)
-          {
-            pax.FrequentFlyerType = pax.FrequentFlyerCards[0].BonusProgramType;
-            pax.FrequentFlyerNumber = pax.FrequentFlyerCards[0].BonusProgramNumber;
-          }
-          if (!string.IsNullOrWhiteSpace(pax.APISDetails?.PassportType))
-            pax.IDCardType = pax.APISDetails.PassportType;
-          if (!string.IsNullOrWhiteSpace(pax.APISDetails?.PassportNumber))
-            pax.IDCardNumber = pax.APISDetails.PassportNumber;
-        }
-
-      if (FlightToBook.ContactAddress != null && !FillPhoneFields(ref FlightToBook.ContactAddress))
-        return WebFareErrors.ERR_INVALID_PHONE;
-      if (FlightToBook.InvoiceAddress != null && !FillPhoneFields(ref FlightToBook.InvoiceAddress))
-        return WebFareErrors.ERR_INVALID_PHONE;
+      string method = "GetFareQuote", agent = FlightToBook.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
 
       try
       {
+        if (FlightToBook == null)
+          return m_ErrorCode = WebFareErrors.ERR_NO_BOOKING_REQUEST;
+
+        //Fill old FlightIDOut/In
+        if (FlightToBook.FlightIdentifiers?.ElementAtOrDefault(0) != null)
+          FlightToBook.FlightIdentifierOut = FlightToBook.FlightIdentifiers[0];
+        if (FlightToBook.FlightIdentifiers?.ElementAtOrDefault(1) != null)
+          FlightToBook.FlightIdentifierIn = FlightToBook.FlightIdentifiers[1];
+        //Fill old payment fields
+        if (FlightToBook.Payment != null)
+        {
+          FlightToBook.PaymentIdentifier = FlightToBook.Payment.PaymentIdentifier;
+          FlightToBook.CCOrBankAccountHolderFirstName = FlightToBook.Payment.CCOrBankAccountHolderFirstName;
+          FlightToBook.CCOrBankAccountHolderLastName = FlightToBook.Payment.CCOrBankAccountHolderLastName;
+          FlightToBook.CCOrBankAccountNumber = FlightToBook.Payment.CCOrBankAccountNumber;
+          FlightToBook.CCExpiryDate = FlightToBook.Payment.CCExpiryDate;
+          FlightToBook.CCSwitchIssueNumberOrCVC = FlightToBook.Payment.CCSwitchIssueNumberOrCVC;
+          FlightToBook.CCUserName = FlightToBook.Payment.CCUserName;
+          FlightToBook.CCPassword = FlightToBook.Payment.CCPassword;
+          FlightToBook.BankCodeNumber = FlightToBook.Payment.BankCodeNumber;
+          FlightToBook.CCOrBankCountryCode = FlightToBook.Payment.CCOrBankCountryCode;
+          FlightToBook.BankName = FlightToBook.Payment.BankName;
+        }
+        //Fill old fields of pax
+        if (FlightToBook.Passengers != null)
+          foreach (Passenger pax in FlightToBook.Passengers)
+          {
+            if (pax.FrequentFlyerCards?.ElementAtOrDefault(0) != null)
+            {
+              pax.FrequentFlyerType = pax.FrequentFlyerCards[0].BonusProgramType;
+              pax.FrequentFlyerNumber = pax.FrequentFlyerCards[0].BonusProgramNumber;
+            }
+            if (!string.IsNullOrWhiteSpace(pax.APISDetails?.PassportType))
+              pax.IDCardType = pax.APISDetails.PassportType;
+            if (!string.IsNullOrWhiteSpace(pax.APISDetails?.PassportNumber))
+              pax.IDCardNumber = pax.APISDetails.PassportNumber;
+          }
+
+        if (FlightToBook.ContactAddress != null && !FillPhoneFields(ref FlightToBook.ContactAddress))
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
+        if (FlightToBook.InvoiceAddress != null && !FillPhoneFields(ref FlightToBook.InvoiceAddress))
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} GetFareQuote start.   Plugin: {Assembly.GetExecutingAssembly().GetName().Name}, Version: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}  +++");
+        m_ErrorCode = BookRequest.GetFareQuote(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_PluginSpecifics, logFile);
 
-        m_ErrorCode = BookRequest.GetFareQuote(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_PluginSpecifics, szLog);
-        
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} GetFareQuote end.  Result: {m_ErrorCode}  +++");
-        LogWriter.AddToLog(szLog, "");
-            }
-      catch (Exception ex)
+      }
+      catch (Exception e)
       {
-        DumpToLog("GetFareQuote: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, m_TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -787,12 +914,21 @@ namespace WebFarePlugin
       BookResponse = null;
       FillVersion(ref ResponseInfo);
 
-
-      if (FlightToBook == null)
-        return WebFareErrors.ERR_NO_BOOKING_REQUEST;
+      string method = "BookFlight", agent = FlightToBook?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
 
       try
       {
+        if (FlightToBook == null)
+          return m_ErrorCode = WebFareErrors.ERR_NO_BOOKING_REQUEST;
+
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion}) Name: {FlightToBook.ContactAddress?.LastName} EMail: {FlightToBook.ContactAddress?.EMail}");
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
@@ -836,27 +972,27 @@ namespace WebFarePlugin
 
 
         if (!FillPhoneFields(ref FlightToBook.ContactAddress))
-          return WebFareErrors.ERR_INVALID_PHONE;
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
         if (!FillPhoneFields(ref FlightToBook.InvoiceAddress))
-          return WebFareErrors.ERR_INVALID_PHONE;
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
 
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " BookFlight start.   Name: " + FlightToBook.ContactAddress.LastName + " Email: " + FlightToBook.ContactAddress.EMail + "    Plugin: " + Assembly.GetExecutingAssembly().GetName().Name + ", Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString() + "  +++");
         BookRequest.TimeoutToken = (new CancellationTokenSource((FlightToBook.AlarmTimeout > 0 ? FlightToBook.AlarmTimeout : 120) * 1000)).Token;
 
-        m_ErrorCode = BookRequest.BookFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_nFareIncludesTax, m_nSecureBooking, m_nConfirmBooking, m_nMustRegister, szLog, m_PluginSpecifics, m_nStrictCurrency);
-        SetLastResponse(TransactionID, ref ResponseInfo, szLog);
-        
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " BookFlight end. Name: " + FlightToBook.ContactAddress.LastName + " Email: " + FlightToBook.ContactAddress.EMail + " Result: " + m_ErrorCode + ((BookResponse != null && BookResponse.ConfirmationKey != null) ? " Filekey: " + BookResponse.ConfirmationKey : "") + "  +++");
-        LogWriter.AddToLog(szLog, "");
+        m_ErrorCode = BookRequest.BookFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_nFareIncludesTax, m_nSecureBooking, m_nConfirmBooking, m_nMustRegister, logFile, m_PluginSpecifics, m_nStrictCurrency);
+        SetLastResponse(TransactionID, ref ResponseInfo, logFile);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("BookFlight: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -871,35 +1007,40 @@ namespace WebFarePlugin
       BookResponse = null;
       FillVersion(ref ResponseInfo);
 
-
-      if (FlightToBook == null)
-        return WebFareErrors.ERR_NO_BOOKING_REQUEST;
+      string method = "BookExternalFlight", agent = FlightToBook?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
 
       try
       {
+        if (FlightToBook == null)
+          return m_ErrorCode = WebFareErrors.ERR_NO_BOOKING_REQUEST;
+
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion}) Name: {FlightToBook.ContactAddress?.LastName} EMail: {FlightToBook.ContactAddress?.EMail}");
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
-        string szLog = this.m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " BookFlight start. Name: " + FlightToBook.ContactAddress.LastName + " Email: " + FlightToBook.ContactAddress.EMail + " Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString() + "  +++");
-
-        m_ErrorCode = BookRequest.BookExternalFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_nFareIncludesTax, m_nSecureBooking, m_nConfirmBooking, m_nMustRegister, szLog, m_PluginSpecifics, m_nStrictCurrency);
-
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " BookFlight end. Name: " + FlightToBook.ContactAddress.LastName + " Email: " + FlightToBook.ContactAddress.EMail + " Result: " + m_ErrorCode + ((BookResponse != null && BookResponse.ConfirmationKey != null) ? " Filekey: " + BookResponse.ConfirmationKey : "") + "  +++");
-        LogWriter.AddToLog(szLog, "");
+        m_ErrorCode = BookRequest.BookExternalFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, FlightToBook, out BookResponse, m_nTimeout, m_nFareIncludesTax, m_nSecureBooking, m_nConfirmBooking, m_nMustRegister, logFile, m_PluginSpecifics, m_nStrictCurrency);
 
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("BookFlight: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
 
       return m_ErrorCode;
-
-      BookResponse = null;
-      return WebFareErrors.ERR_FUNCTION_NOT_SUPPORTED;
     }
 
 
@@ -913,12 +1054,20 @@ namespace WebFarePlugin
       ResponsePNR = null;
       FillVersion(ref ResponseInfo);
 
-
-      if (Request.ConfirmationKey.Length == 0)
-        return WebFareErrors.ERR_NO_FILEKEY_RECEIVED;
+      string method = "GetPNR", agent = Request?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
 
       try
       {
+        if (string.IsNullOrWhiteSpace(Request?.ConfirmationKey))
+          return m_ErrorCode = WebFareErrors.ERR_NO_FILEKEY_RECEIVED;
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
@@ -935,18 +1084,23 @@ namespace WebFarePlugin
         }
         if (ResponsePNR?.Flights != null)
         {
-            foreach (Flight f in ResponsePNR.Flights)
-            {
-                for (int s = 0; s < f.Segments.Length; s++)
-                    if (f.Segments[s].SegmentID <= 0)
-                        f.Segments[s].SegmentID = s + 1;
-            }
+          foreach (Flight f in ResponsePNR.Flights)
+          {
+            for (int s = 0; s < f.Segments.Length; s++)
+              if (f.Segments[s].SegmentID <= 0)
+                f.Segments[s].SegmentID = s + 1;
+          }
         }
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetPNR: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
 
       return m_ErrorCode;
@@ -963,28 +1117,38 @@ namespace WebFarePlugin
       CancelFee = null;
       FillVersion(ref ResponseInfo);
 
-      if (Request.BookingID == null)
-        return WebFareErrors.ERR_NO_BOOKING_DATA;
+      string method = "CancelBooking", agent = Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
+
       try
       {
+        if (string.IsNullOrWhiteSpace(Request?.BookingID?.ConfirmationKey))
+          return m_ErrorCode = WebFareErrors.ERR_NO_BOOKING_DATA;
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} CancelBooking start: {Request.BookingID.ConfirmationKey}   Version: " + Assembly.GetExecutingAssembly().GetName().Version.ToString() + "  +++");
 
-        m_ErrorCode = BookRequest.CancelBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out CancelFee, szLog);
-        SetLastResponse(TransactionID, ref ResponseInfo, szLog);
-
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " CancelBooking end." + " Result: " + m_ErrorCode + "  +++");
-        LogWriter.AddToLog(szLog, "");
-                
+        m_ErrorCode = BookRequest.CancelBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out CancelFee, logFile);
+        SetLastResponse(TransactionID, ref ResponseInfo, logFile);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("CancelBooking: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
       }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
+
       return m_ErrorCode;
     }
 
@@ -998,23 +1162,37 @@ namespace WebFarePlugin
       Responses = null;
       FillVersion(ref ResponseInfo);
 
-      if (Request == null)
-        return WebFareErrors.ERR_INVALID_APIS_INFORMATION;
-      if (Request.BookingID == null)
-        return WebFareErrors.ERR_NO_BOOKING_DATA;
+      string method = "SetAPISInformation", agent = Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
 
       try
       {
+        if (Request == null)
+          return WebFareErrors.ERR_INVALID_APIS_INFORMATION;
+        if (Request.BookingID == null)
+          return WebFareErrors.ERR_NO_BOOKING_DATA;
+
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
         m_ErrorCode = BookRequest.SetAPISInfo(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Responses);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("Setting APIS: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
 
       return m_ErrorCode;
@@ -1031,19 +1209,26 @@ namespace WebFarePlugin
       Response = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "ReBookFlight", agent = Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseBook BookRequest = NewBookInstance();
         BookRequest.ResponseInfo = ResponseInfo;
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} ReBookFlight start: {Request.BookingID.ConfirmationKey}   Version: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}  +++");
 
-        m_ErrorCode = BookRequest.ReBookFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, szLog);
+        m_ErrorCode = BookRequest.ReBookFlight(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, logFile);
         if (m_ErrorCode < 0 && Request.RebookingMode == ReBookRequest.RebookingModeEnum.CONFIRM)
-            SetLastResponse(TransactionID, ref ResponseInfo, szLog);
+          SetLastResponse(TransactionID, ref ResponseInfo, logFile);
 
-        if (m_ErrorCode >= 0)        
+        if (m_ErrorCode >= 0)
         {
           if (Request.RebookingMode == ReBookRequest.RebookingModeEnum.QUERY && Response.QueryResponse != null)
           {
@@ -1068,21 +1253,22 @@ namespace WebFarePlugin
                 fare.ResponseLegs = legs.ToArray();
               }
             }
-          }        
+          }
         }
-
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " ReBookFlight end." + " Result: " + m_ErrorCode + "  +++");
-        LogWriter.AddToLog(szLog, "");
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("ReBooking: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
       }
 
       return m_ErrorCode;
     }
-
 
 
     ///************************************************************************************************
@@ -1095,6 +1281,15 @@ namespace WebFarePlugin
       Response = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "ConfirmBooking", agent = Request?.ConfirmationID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseBook BookRequest = NewBookInstance();
@@ -1102,23 +1297,24 @@ namespace WebFarePlugin
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
         if (!FillPhoneFields(ref Request.ConfirmationID.ContactPerson))
-          return WebFareErrors.ERR_INVALID_PHONE;
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
 
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} ConfirmBooking start: {Request.ConfirmationID.ConfirmationKey}   Version: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}  +++");
         BookRequest.TimeoutToken = (new CancellationTokenSource((Request.AlarmTimeout > 0 ? Request.AlarmTimeout : 120) * 1000)).Token;
 
-        m_ErrorCode = BookRequest.ConfirmBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, szLog);
-        SetLastResponse(TransactionID, ref ResponseInfo, szLog);
-
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " ConfirmBooking end." + " Result: " + m_ErrorCode + "  +++");
-        LogWriter.AddToLog(szLog, "");
+        m_ErrorCode = BookRequest.ConfirmBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, logFile);
+        SetLastResponse(TransactionID, ref ResponseInfo, logFile);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("ConfirmBooking: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
       }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
+
       return m_ErrorCode;
     }
 
@@ -1133,6 +1329,15 @@ namespace WebFarePlugin
       Response = null;
       FillVersion(ref ResponseInfo);
 
+      string method = "ModifyBooking", agent = Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
+
       try
       {
         WebFareBaseBook BookRequest = NewBookInstance();
@@ -1140,61 +1345,70 @@ namespace WebFarePlugin
         BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
         if (Request.BookingID.ContactPerson?.Phones?.ElementAtOrDefault(0) != null && !FillPhoneFields(ref Request.BookingID.ContactPerson))
-          return WebFareErrors.ERR_INVALID_PHONE;
+          return m_ErrorCode = WebFareErrors.ERR_INVALID_PHONE;
 
-        string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-        LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} ModifyBooking start: {Request.BookingID.ConfirmationKey}   Version: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}  +++");
-
-        m_ErrorCode = BookRequest.ModifyBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, szLog);
-        SetLastResponse(TransactionID, ref ResponseInfo, szLog);
-
-        LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " ModifyBooking end." + " Result: " + m_ErrorCode + "  +++");
-        LogWriter.AddToLog(szLog, "");
+        m_ErrorCode = BookRequest.ModifyBooking(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, logFile);
+        SetLastResponse(TransactionID, ref ResponseInfo, logFile);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("ModifyBooking: " + ex.ToString(), 1);
-        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
       }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
+
       return m_ErrorCode;
     }
 
 
-		///************************************************************************************************
-		/// 
-		/// ***********************************************************************************************
-		public virtual int InternalNameChange(string TransactionID, NameChangeRequest Request, out BookingResponse Response, ref ResponseInfoDetails ResponseInfo)
-		{
+    ///************************************************************************************************
+    /// 
+    /// ***********************************************************************************************
+    public virtual int InternalNameChange(string TransactionID, NameChangeRequest Request, out BookingResponse Response, ref ResponseInfoDetails ResponseInfo)
+    {
 
-			m_ErrorCode = WebFareErrors.ERR_UNHANDLED_EXCEPTION;
-			Response = null;
-			FillVersion(ref ResponseInfo);
+      m_ErrorCode = WebFareErrors.ERR_UNHANDLED_EXCEPTION;
+      Response = null;
+      FillVersion(ref ResponseInfo);
 
-			try
-			{
-				WebFareBaseBook BookRequest = NewBookInstance();
-				BookRequest.ResponseInfo = ResponseInfo;
-				BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
+      string method = "NameChange", agent = Request?.BookingID?.AgentID?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, agent, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
 
-				string szLog = m_szCarrierCode + "|Info|" + TransactionID;
-				LogWriter.AddToLog(szLog, $"+++  {m_szCarrierCode} NameChange start: {Request.BookingID.ConfirmationKey}   Version: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}  +++");
+      try
+      {
+        WebFareBaseBook BookRequest = NewBookInstance();
+        BookRequest.ResponseInfo = ResponseInfo;
+        BookRequest.CarrierVersion = !string.IsNullOrEmpty(m_PluginSpecifics?[10]) ? m_PluginSpecifics[10] : m_szCarrierCode;
 
-				m_ErrorCode = BookRequest.NameChange(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, szLog);
-				SetLastResponse(TransactionID, ref ResponseInfo, szLog);
+        m_ErrorCode = BookRequest.NameChange(m_szCarrierURL, m_szCarrierCode, TransactionID, m_nTimeout, m_PluginSpecifics, Request, out Response, logFile);
+        SetLastResponse(TransactionID, ref ResponseInfo, logFile);
+      }
+      catch (Exception e)
+      {
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", agent, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-				LogWriter.AddToLog(szLog, "+++  " + m_szCarrierCode + " NameChange end." + " Result: " + m_ErrorCode + "  +++");
-				LogWriter.AddToLog(szLog, "");
-			}
-			catch (Exception ex)
-			{
-				DumpToLog("NameChange: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
-			return m_ErrorCode;
-		}
+      return m_ErrorCode;
+    }
 
 
-		void SetLastResponse(string TransactionID, ref ResponseInfoDetails ResponseInfo, string logfile)
+    void SetLastResponse(string TransactionID, ref ResponseInfoDetails ResponseInfo, string logfile)
     {
       try
       {
@@ -1241,11 +1455,10 @@ namespace WebFarePlugin
       }
       catch (Exception ex)
       {
-        DumpToLog("GetSummaryPage: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        AddErrorToResponseInfo(ResponseInfo, ex.ToString());
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
     ///************************************************************************************************
@@ -1259,6 +1472,15 @@ namespace WebFarePlugin
       FillVersion(ref ResponseInfo);
       TermsURLs = (string[])m_TermsURLs.Clone();
 
+      string method = "GetTermsAndConditions", AgentID = agent?.Agent_ID;
+      if (m_PluginSpecifics?.ElementAtOrDefault(16) != null)
+        m_PluginSpecifics[16] = method;
+      System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
+      sw.Start();
+      string pluginVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+      string logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, m_bookLogLevel, TransactionID, AgentID, method);
+      LogFileWriter.LogWriter.AddToLog(logFile, $"Starting ({pluginVersion})");
+
       try
       {
         if ((m_TermsURLs.Length <= 0) || ((m_TermsURLs.Length == 1) && (m_TermsURLs[0] == "")))
@@ -1271,13 +1493,18 @@ namespace WebFarePlugin
         // Calling the function to retrieve the routings
         m_ErrorCode = AuxRequests.GetTermsAndConditions(TransactionID, ref TermsURLs, LanguageCode, m_szCarrierCode, agent, out TermsResponse, m_nTimeout, GetCache(), m_PluginSpecifics);
       }
-      catch (Exception ex)
+      catch (Exception e)
       {
-        DumpToLog("GetTermsAndConditions: " + ex.ToString(), 1);
-				AddErrorToResponseInfo(ResponseInfo, ex.ToString());
-			}
+        LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", AgentID, TransactionID, method, $"Error: {e.ToString()}");
+        AddErrorToResponseInfo(ResponseInfo, e.ToString());
+      }
+      finally
+      {
+        sw.Stop();
+        LogFileWriter.LogWriter.AddToLog(logFile, $"Finished: {m_ErrorCode} ({sw.ElapsedMilliseconds}ms)");
+      }
 
-			return m_ErrorCode;
+      return m_ErrorCode;
     }
 
 
@@ -1288,43 +1515,43 @@ namespace WebFarePlugin
       ResponseInfo.PluginVersion = v.Version.ToString();
     }
 
-		public static void AddErrorToResponseInfo(ResponseInfoDetails ResponseInfo, string errorText)
-		{
-			if (ResponseInfo == null || string.IsNullOrWhiteSpace(errorText))
-				return;
+    public static void AddErrorToResponseInfo(ResponseInfoDetails ResponseInfo, string errorText)
+    {
+      if (ResponseInfo == null || string.IsNullOrWhiteSpace(errorText))
+        return;
       if (ResponseInfo.ExceptionAndErrorTexts == null)
         ResponseInfo.ExceptionAndErrorTexts = new string[] { errorText };
       else
       {
-				List<string> errs = ResponseInfo.ExceptionAndErrorTexts.ToList();
-				errs.Add(errorText);
-				ResponseInfo.ExceptionAndErrorTexts = errs.ToArray();
+        List<string> errs = ResponseInfo.ExceptionAndErrorTexts.ToList();
+        errs.Add(errorText);
+        ResponseInfo.ExceptionAndErrorTexts = errs.ToArray();
       }
-		}
+    }
 
-		public static void AddErrorToResponseInfo(ResponseInfoDetails ResponseInfo, string[] errorTexts)
-		{
-			if (ResponseInfo == null || errorTexts?.ElementAtOrDefault(0) == null)
-				return;
+    public static void AddErrorToResponseInfo(ResponseInfoDetails ResponseInfo, string[] errorTexts)
+    {
+      if (ResponseInfo == null || errorTexts?.ElementAtOrDefault(0) == null)
+        return;
       if (ResponseInfo.ExceptionAndErrorTexts == null)
         ResponseInfo.ExceptionAndErrorTexts = errorTexts;
       else
       {
         List<string> errs = ResponseInfo.ExceptionAndErrorTexts.ToList();
         errs.AddRange(errorTexts);
-				ResponseInfo.ExceptionAndErrorTexts = errs.ToArray();
-			}
-		}
+        ResponseInfo.ExceptionAndErrorTexts = errs.ToArray();
+      }
+    }
 
-		#endregion
+    #endregion
 
 
 
-		///************************************************************************************************
-		/// 
-		/// ***********************************************************************************************        
+    ///************************************************************************************************
+    /// 
+    /// ***********************************************************************************************        
 
-		WebFareCacheGlobal m_spCache = null;
+    WebFareCacheGlobal m_spCache = null;
     private int m_nRoutingCacheTimeout = 1440;
     private int m_nTermsCacheTimeout = 1440;
     private int m_nPaymentCacheTimeout = 60;
@@ -1478,7 +1705,7 @@ namespace WebFarePlugin
 
         // fliter by RoutingTypeflag
         if (Request.RequestLegs.Length == 2 && Request.RoutingTypeFlag == 0)
-				{
+        {
           List<string[]> tempDP = DeparturePack.Where(d => d[0] == d[3] && d[1] == d[2]).ToList();
           if (tempDP.Count > 0)
             DeparturePack = tempDP;
@@ -1609,7 +1836,7 @@ namespace WebFarePlugin
       {
         string ccode = "";
 
-        if (string.IsNullOrWhiteSpace(CountryCode))  
+        if (string.IsNullOrWhiteSpace(CountryCode))
           return ccode;
         for (int i = 1; i < 4; i++)
         {
@@ -1946,5 +2173,4 @@ namespace WebFarePlugin
         };
     #endregion
   }
-
 }

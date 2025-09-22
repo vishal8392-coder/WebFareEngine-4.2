@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://www.ibsplc.com/wsdl/ndc" xmlns:ndc="http://www.iata.org/IATA/EDIST/2017.2" name="NdcService" targetNamespace="http://www.ibsplc.com/wsdl/ndc" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xs:schema targetNamespace="http://www.iata.org/IATA/EDIST/2017.2">
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirShoppingRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirShoppingRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageAllowanceRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageAllowanceRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/ServiceListRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/ServiceListRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCreateRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderViewRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderRetrieveRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/FareRulesRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/FareRulesRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderListRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderListRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirDocDisplayRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirDocDisplayRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/SeatAvailabilityRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/SeatAvailabilityRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OfferPriceRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OfferPriceRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageListRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageListRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageChargesRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageChargesRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvGuaranteeRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvGuaranteeRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvReleaseNotif.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/Acknowledgement.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCancelRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCancelRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderChangeRQ.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderReshopRS.xsd" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderReshopRQ.xsd" />
+      <xs:import schemaLocation="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/res_commontypes.xsd" namespace="http://www.ibsplc.com/iFlyRes/simpleTypes/2017.2" />
+    </xs:schema>
+  </types>
+  <message name="shopAirRequest">
+    <part name="parameters" element="ndc:AirShoppingRQ" />
+  </message>
+  <message name="orderCreateRequest">
+    <part name="parameters" element="ndc:OrderCreateRQ" />
+  </message>
+  <message name="invGuaranteeRequest">
+    <part name="parameters" element="ndc:InvGuaranteeRQ" />
+  </message>
+  <message name="baggageChargeRequest">
+    <part name="parameters" element="ndc:BaggageChargesRQ" />
+  </message>
+  <message name="orderCancelRequest">
+    <part name="parameters" element="ndc:OrderCancelRQ" />
+  </message>
+  <message name="baggageAllowanceRequest">
+    <part name="parameters" element="ndc:BaggageAllowanceRQ" />
+  </message>
+  <message name="orderReshopResponse">
+    <part name="parameters" element="ndc:OrderReshopRS" />
+  </message>
+  <message name="acknowledgement">
+    <part name="parameters" element="ndc:Acknowledgement" />
+  </message>
+  <message name="invReleaseNotif">
+    <part name="parameters" element="ndc:InvReleaseNotif" />
+  </message>
+  <message name="serviceListResponse">
+    <part name="parameters" element="ndc:ServiceListRS" />
+  </message>
+  <message name="airDocDisplayRequest">
+    <part name="parameters" element="ndc:AirDocDisplayRQ" />
+  </message>
+  <message name="baggageAllowanceResponse">
+    <part name="parameters" element="ndc:BaggageAllowanceRS" />
+  </message>
+  <message name="fareRulesResponse">
+    <part name="parameters" element="ndc:FareRulesRS" />
+  </message>
+  <message name="orderCancelResponse">
+    <part name="parameters" element="ndc:OrderCancelRS" />
+  </message>
+  <message name="offerPriceResponse">
+    <part name="parameters" element="ndc:OfferPriceRS" />
+  </message>
+  <message name="offerPriceRequest">
+    <part name="parameters" element="ndc:OfferPriceRQ" />
+  </message>
+  <message name="orderChangeRequest">
+    <part name="parameters" element="ndc:OrderChangeRQ" />
+  </message>
+  <message name="seatAvailabilityRequest">
+    <part name="parameters" element="ndc:SeatAvailabilityRQ" />
+  </message>
+  <message name="orderListRequest">
+    <part name="parameters" element="ndc:OrderListRQ" />
+  </message>
+  <message name="invGuaranteeResponse">
+    <part name="parameters" element="ndc:InvGuaranteeRS" />
+  </message>
+  <message name="serviceListRequest">
+    <part name="parameters" element="ndc:ServiceListRQ" />
+  </message>
+  <message name="orderListResponse">
+    <part name="parameters" element="ndc:OrderListRS" />
+  </message>
+  <message name="baggageListResponse">
+    <part name="parameters" element="ndc:BaggageListRS" />
+  </message>
+  <message name="fareRulesRequest">
+    <part name="parameters" element="ndc:FareRulesRQ" />
+  </message>
+  <message name="airDocDisplayResponse">
+    <part name="parameters" element="ndc:AirDocDisplayRS" />
+  </message>
+  <message name="baggageListRequest">
+    <part name="parameters" element="ndc:BaggageListRQ" />
+  </message>
+  <message name="baggageChargeResponse">
+    <part name="parameters" element="ndc:BaggageChargesRS" />
+  </message>
+  <message name="shopAirResponse">
+    <part name="parameters" element="ndc:AirShoppingRS" />
+  </message>
+  <message name="orderViewResponse">
+    <part name="parameters" element="ndc:OrderViewRS" />
+  </message>
+  <message name="seatAvailabilityResponse">
+    <part name="parameters" element="ndc:SeatAvailabilityRS" />
+  </message>
+  <message name="orderReshopRequest">
+    <part name="parameters" element="ndc:OrderReshopRQ" />
+  </message>
+  <message name="orderRetrieveRequest">
+    <part name="parameters" element="ndc:OrderRetrieveRQ" />
+  </message>
+  <portType name="NdcResService17_2Port">
+    <operation name="shopAir">
+      <input message="tns:shopAirRequest" />
+      <output message="tns:shopAirResponse" />
+    </operation>
+    <operation name="releaseInventory">
+      <input message="tns:invReleaseNotif" />
+      <output message="tns:acknowledgement" />
+    </operation>
+    <operation name="guaranteeInventory">
+      <input message="tns:invGuaranteeRequest" />
+      <output message="tns:invGuaranteeResponse" />
+    </operation>
+    <operation name="getBaggageAllowance">
+      <input message="tns:baggageAllowanceRequest" />
+      <output message="tns:baggageAllowanceResponse" />
+    </operation>
+    <operation name="listServices">
+      <input message="tns:serviceListRequest" />
+      <output message="tns:serviceListResponse" />
+    </operation>
+    <operation name="createOrder">
+      <input message="tns:orderCreateRequest" />
+      <output message="tns:orderViewResponse" />
+    </operation>
+    <operation name="retrieveOrder">
+      <input message="tns:orderRetrieveRequest" />
+      <output message="tns:orderViewResponse" />
+    </operation>
+    <operation name="fareRules">
+      <input message="tns:fareRulesRequest" />
+      <output message="tns:fareRulesResponse" />
+    </operation>
+    <operation name="listOrder">
+      <input message="tns:orderListRequest" />
+      <output message="tns:orderListResponse" />
+    </operation>
+    <operation name="showSeatAvailability">
+      <input message="tns:seatAvailabilityRequest" />
+      <output message="tns:seatAvailabilityResponse" />
+    </operation>
+    <operation name="airDocDisplay">
+      <input message="tns:airDocDisplayRequest" />
+      <output message="tns:airDocDisplayResponse" />
+    </operation>
+    <operation name="getBaggageList">
+      <input message="tns:baggageListRequest" />
+      <output message="tns:baggageListResponse" />
+    </operation>
+    <operation name="getBaggageCharge">
+      <input message="tns:baggageChargeRequest" />
+      <output message="tns:baggageChargeResponse" />
+    </operation>
+    <operation name="offerPrice">
+      <input message="tns:offerPriceRequest" />
+      <output message="tns:offerPriceResponse" />
+    </operation>
+    <operation name="orderCancel">
+      <input message="tns:orderCancelRequest" />
+      <output message="tns:orderCancelResponse" />
+    </operation>
+    <operation name="orderChange">
+      <input message="tns:orderChangeRequest" />
+      <output message="tns:orderViewResponse" />
+    </operation>
+    <operation name="orderReshop">
+      <input message="tns:orderReshopRequest" />
+      <output message="tns:orderReshopResponse" />
+    </operation>
+  </portType>
+  <binding name="NdcResService172SOAPBinding" type="tns:NdcResService17_2Port">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="shopAir">
+      <soap:operation soapAction="shopAir" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="releaseInventory">
+      <soap:operation soapAction="releaseInventory" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="guaranteeInventory">
+      <soap:operation soapAction="guaranteeInventory" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="createOrder">
+      <soap:operation soapAction="createOrder" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getBaggageAllowance">
+      <soap:operation soapAction="getBaggageAllowance" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listServices">
+      <soap:operation soapAction="listServices" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="retrieveOrder">
+      <soap:operation soapAction="retrieveOrder" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="fareRules">
+      <soap:operation soapAction="fareRules" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="listOrder">
+      <soap:operation soapAction="listOrder" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="showSeatAvailability">
+      <soap:operation soapAction="showSeatAvailability" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="airDocDisplay">
+      <soap:operation soapAction="airDocDisplay" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getBaggageList">
+      <soap:operation soapAction="getBaggageList" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getBaggageCharge">
+      <soap:operation soapAction="getBaggageCharge" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="offerPrice">
+      <soap:operation soapAction="offerPrice" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="orderCancel">
+      <soap:operation soapAction="orderCancel" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="orderChange">
+      <soap:operation soapAction="orderChange" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="orderReshop">
+      <soap:operation soapAction="orderReshop" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="NdcRes172Service">
+    <port name="NdcResService172SOAPPort" binding="tns:NdcResService172SOAPBinding">
+      <soap:address location="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort" />
+    </port>
+  </service>
+</definitions>

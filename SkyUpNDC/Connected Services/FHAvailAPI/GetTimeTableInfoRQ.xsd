@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:urn="http://www.ibsplc.com/iRes/simpleTypes/" targetNamespace="http://www.ibsplc.com/iRes/simpleTypes/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/SimpleTypes.xsd" />
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CommonTypes.xsd" />
+  <xs:element name="GetTimeTableInfoRQ">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AirlineCode" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>IATA airlineCode
+					Max Length: 2</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="BookingChannel" type="urn:BookingChannelKeyType">
+          <xs:annotation>
+            <xs:documentation>ChannelType and Channel from where the request has originated</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="Searchtype" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>To specify the search is City(CT) or OD based
+					Max Length: 2</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="Origin" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Origin airport or City(Station)
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="Destination" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Destination airport
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="StartDate" type="urn:DateOnlyType">
+          <xs:annotation>
+            <xs:documentation>Start Date of the Schedule.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="EndDate" type="urn:DateOnlyType">
+          <xs:annotation>
+            <xs:documentation>End Date of the Schedule</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="CarrierCode" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Carrier Code is mandatory only when FlightNumber is specified in the request.Filtering based on CarrierCode (along with FlightNumber) will work only when Searchtype is 'OD'.
+					Max Length: 2</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="FlightNumber" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Flight number .Filtering based on Flight number will work only when Searchtype is'OD'.If flight number is specified in request ,then CarrierCode is mandatory. 
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="FlightSuffix" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Suffix of the flight. This is used to differentiate between flights having same flight numbers having same FlightDate
+					Max Length: 1</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="RetrieveAllInd" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>Indicator for getting all the Flights.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="SessionId" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Sessionid to be passed to get more data.
+					Max Length: 128</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="FetchSize" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>No of rows to be fetched.
+					Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="FromPageNo" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Page No to be fetched(In cityTimeTable this is page no of From City list)
+					Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ToPageNo" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Page No to be fetched(In cityTimeTable this is page no of To City list)
+					Max Length: 10</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

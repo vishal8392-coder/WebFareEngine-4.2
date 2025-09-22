@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:urn="http://www.ibsplc.com/iRes/simpleTypes/" targetNamespace="http://www.ibsplc.com/iRes/simpleTypes/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/SimpleTypes.xsd" />
+  <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CommonTypes.xsd" />
+  <xs:element name="CalendarRetrieveFaresRQ">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AirlineCode" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>IATA airline Code
+					Max Length: 6</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="OnwardOriginAirport" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Onward origin airport code.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="OnwardDestinationAirport" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Onward destination airport.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnOriginAirport" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Return origin airport code.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnDestinationAirport" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Return destination airport code.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="OnwardDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Onward date.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Return date.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="OnwardStartTime" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Onward Start Time as number of seconds.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="OnwardEndTime" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Onward End Time as number of seconds.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnStartTime" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Return Start Time as number of seconds.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnEndTime" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Return End Time as number of seconds.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="IsOnwardAnyTime" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>This variable is set to true, if the search is for ANYTIME .
+					</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="IsReturnAnyTime" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>This variable is set to true, if the search is for ANYTIME .
+					</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="TotalPaxCount" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Represents the total guest Count.
+					Max Length: 5</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="DayRange" type="xs:int">
+          <xs:annotation>
+            <xs:documentation>Represents the dayRange +/-.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="IsRoundTrip" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>Represents whether the search is for round-trip.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="IsOneWay" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>Represents whether the search is for oneway.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="IsOpenJaw" type="xs:boolean">
+          <xs:annotation>
+            <xs:documentation>Represents whether the search is for open jaw.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element maxOccurs="unbounded" name="PaxCountDetails" type="urn:PaxCountType">
+          <xs:annotation>
+            <xs:documentation>Stores the Pax Types and the corresponding pax counts.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="PointOfPurchase" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Holds the point of purchase.
+					Max Length: 3</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="BookingChannel" type="urn:BookingChannelKeyType">
+          <xs:annotation>
+            <xs:documentation>ChannelType and Channel from where the request has originated. The services will be executed based on the access</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="OnwardEndDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Indicates the onwardEndDate in the search criteria, while searching for a date range.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="ReturnEndDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Indicates the returnEndDate in the search criteria, while searching for a date range.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SelectedDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Date selected in the Onward Calendar.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SelectedFareBasis" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Indicates the farebasis of the fare selected by the Guest in the Onward Calendar.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SelectedFareClass" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Indicates the fare class of the fare selected by the used in the Onward Calendar.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SelectedOnwDepartureDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Date selected for the onward journey</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="SelectedRtnDepartureDate" type="xs:date">
+          <xs:annotation>
+            <xs:documentation>Date selected for the return journey.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="CabinClass" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Cabin Class</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="TravelAgencyId" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Travel Agency Id</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

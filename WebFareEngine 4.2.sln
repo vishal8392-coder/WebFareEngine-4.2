@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFareTransaviaAPI", "WebF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFareAirArabiaONEAPI", "WebFarePlugins\AirArabiaONEAPI\WebFareAirArabiaONEAPI.csproj", "{7EA8133A-6AB8-4D57-BCE9-543B47E9F779}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFareIBSNDCAPI", "WebFarePlugins\WebFareIBSNDCAPI\WebFareIBSNDCAPI.csproj", "{5E083540-8411-4ADF-B616-2D38488DDAB0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,14 @@ Global
 		{7EA8133A-6AB8-4D57-BCE9-543B47E9F779}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7EA8133A-6AB8-4D57-BCE9-543B47E9F779}.Release|x86.ActiveCfg = Release|Any CPU
 		{7EA8133A-6AB8-4D57-BCE9-543B47E9F779}.Release|x86.Build.0 = Release|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Debug|x86.Build.0 = Debug|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Release|x86.ActiveCfg = Release|Any CPU
+		{5E083540-8411-4ADF-B616-2D38488DDAB0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

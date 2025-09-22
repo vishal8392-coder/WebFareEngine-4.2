@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="fe5c3953-6d32-4ee0-9f82-36b19d58a565" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="CalendarRetrieveFaresRS.xsd" MetadataType="Schema" ID="29e22a23-26b6-4b22-bd79-93faeeeb3f91" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CalendarRetrieveFaresRS.xsd" />
+    <MetadataFile FileName="ComputeAvailabilityDisplayPriceRQ.xsd" MetadataType="Schema" ID="1446ea56-ce06-4f64-ade1-34ba7b27d396" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/ComputeAvailabilityDisplayPriceRQ.xsd" />
+    <MetadataFile FileName="AirAvailabilityRQ.xsd" MetadataType="Schema" ID="b126793c-89ca-453a-a22f-7be684daf2b2" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityRQ.xsd" />
+    <MetadataFile FileName="RetrieveOandDPairsRS.xsd" MetadataType="Schema" ID="a6224ccf-876a-4ef3-8a4d-c69e27cd7cca" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RetrieveOandDPairsRS.xsd" />
+    <MetadataFile FileName="CalendarRetrieveFaresRQ.xsd" MetadataType="Schema" ID="98ce03ed-cb6b-4949-8040-0d9042ffc86c" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CalendarRetrieveFaresRQ.xsd" />
+    <MetadataFile FileName="AvailabilityPort.wsdl" MetadataType="Wsdl" ID="d853e341-5c81-4b99-9b98-2ee810c8e408" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?wsdl" />
+    <MetadataFile FileName="RES_CommonTypes.xsd" MetadataType="Schema" ID="8191ec9d-3af4-49b2-a70c-96126b6b19c6" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RES_CommonTypes.xsd" />
+    <MetadataFile FileName="GetTimeTableInfoRQ.xsd" MetadataType="Schema" ID="ee3c2697-6eaf-4860-90bb-8b7ab3aec051" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/GetTimeTableInfoRQ.xsd" />
+    <MetadataFile FileName="GetTimeTableInfoRS.xsd" MetadataType="Schema" ID="0ab71547-1e61-46e8-af39-0afc9705a1e6" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/GetTimeTableInfoRS.xsd" />
+    <MetadataFile FileName="RetrieveOandDPairsRQ.xsd" MetadataType="Schema" ID="3cc67753-77e6-4797-b7a8-6e3101405b06" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RetrieveOandDPairsRQ.xsd" />
+    <MetadataFile FileName="AirAvailabilityWithAncillaryRS.xsd" MetadataType="Schema" ID="dda50bdf-f5d1-4a85-9d5f-5aee59a4ca9b" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityWithAncillaryRS.xsd" />
+    <MetadataFile FileName="EnhancedAirAvailabilityRS.xsd" MetadataType="Schema" ID="288700f5-86bb-4e66-a302-a4efeb12d0d4" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/EnhancedAirAvailabilityRS.xsd" />
+    <MetadataFile FileName="ComputeAvailabilityDisplayPriceRS.xsd" MetadataType="Schema" ID="60e231fb-f426-407b-988d-204f9059f67f" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/ComputeAvailabilityDisplayPriceRS.xsd" />
+    <MetadataFile FileName="AirAvailabilityRS.xsd" MetadataType="Schema" ID="09889ecf-16e0-4725-a3e6-821dfac7b8d2" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityRS.xsd" />
+    <MetadataFile FileName="RES_SimpleTypes.xsd" MetadataType="Schema" ID="ffc69598-c98b-4b56-8f13-7ac7704809b8" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RES_SimpleTypes.xsd" />
+    <MetadataFile FileName="AirAvailabilityWithAncillaryRQ.xsd" MetadataType="Schema" ID="b93e19ef-768a-4777-b0da-c175b71ce7b4" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityWithAncillaryRQ.xsd" />
+    <MetadataFile FileName="SimpleTypes.xsd" MetadataType="Schema" ID="552e1591-34a3-43c5-9188-739e3b680460" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/SimpleTypes.xsd" />
+    <MetadataFile FileName="CommonTypes.xsd" MetadataType="Schema" ID="b738e82d-55a2-4f39-a22e-22dfc92c3404" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CommonTypes.xsd" />
+    <MetadataFile FileName="EnhancedAirAvailabilityRQ.xsd" MetadataType="Schema" ID="765d939d-2c71-46f0-afe2-85fe6b6b6a05" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/EnhancedAirAvailabilityRQ.xsd" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

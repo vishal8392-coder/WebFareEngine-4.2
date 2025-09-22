@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:y="http://www.ibsplc.com/wsdl" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns="http://www.ibsplc.com/iRes/simpleTypes/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.ibsplc.com/wsdl" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xs:schema xmlns:urn="http://www.ibsplc.com/iRes/simpleTypes/" targetNamespace="http://www.ibsplc.com/iRes/simpleTypes/">
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/EnhancedAirAvailabilityRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/EnhancedAirAvailabilityRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/GetTimeTableInfoRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/GetTimeTableInfoRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RetrieveOandDPairsRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/RetrieveOandDPairsRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CalendarRetrieveFaresRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/CalendarRetrieveFaresRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/ComputeAvailabilityDisplayPriceRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/ComputeAvailabilityDisplayPriceRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityWithAncillaryRQ.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+      <xs:include schemaLocation="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort?xsd=../../xsd/booking/AirAvailabilityWithAncillaryRS.xsd" namespace="http://www.ibsplc.com/iRes/simpleTypes/" />
+    </xs:schema>
+  </types>
+  <message name="RetrieveOandDPairsRequest">
+    <part name="RetrieveOandDPairsRequest" element="ns:RetrieveOandDPairsRQ" />
+  </message>
+  <message name="EnhancedAirAvailabilityRequest">
+    <part name="EnhancedAirAvailabilityRequest" element="ns:EnhancedAirAvailabilityRQ" />
+  </message>
+  <message name="EnhancedAirAvailabilityResponse">
+    <part name="EnhancedAirAvailabilityResponse" element="ns:EnhancedAirAvailabilityRS" />
+  </message>
+  <message name="AirAvailabilityWithAncillaryResponse">
+    <part name="AirAvailabilityWithAncillaryResponse" element="ns:AirAvailabilityWithAncillaryRS" />
+  </message>
+  <message name="GetTimeTableInfoRequest">
+    <part name="GetTimeTableInfoRequest" element="ns:GetTimeTableInfoRQ" />
+  </message>
+  <message name="CalendarRetrieveFaresRequest">
+    <part name="CalendarRetrieveFaresRequest" element="ns:CalendarRetrieveFaresRQ" />
+  </message>
+  <message name="RetrieveOandDPairsResponse">
+    <part name="RetrieveOandDPairsResponse" element="ns:RetrieveOandDPairsRS" />
+  </message>
+  <message name="ComputeAvailabilityDisplayPriceRequest">
+    <part name="ComputeAvailabilityDisplayPriceRequest" element="ns:ComputeAvailabilityDisplayPriceRQ" />
+  </message>
+  <message name="ComputeAvailabilityDisplayPriceResponse">
+    <part name="ComputeAvailabilityDisplayPriceResponse" element="ns:ComputeAvailabilityDisplayPriceRS" />
+  </message>
+  <message name="AirAvailabilityResponse">
+    <part name="AirAvailabilityResponse" element="ns:AirAvailabilityRS" />
+  </message>
+  <message name="CalendarRetrieveFaresResponse">
+    <part name="CalendarRetrieveFaresResponse" element="ns:CalendarRetrieveFaresRS" />
+  </message>
+  <message name="AirAvailabilityWithAncillaryRequest">
+    <part name="AirAvailabilityWithAncillaryRequest" element="ns:AirAvailabilityWithAncillaryRQ" />
+  </message>
+  <message name="AirAvailabilityRequest">
+    <part name="AirAvailabilityRequest" element="ns:AirAvailabilityRQ" />
+  </message>
+  <message name="GetTimeTableInfoResponse">
+    <part name="GetTimeTableInfoResponse" element="ns:GetTimeTableInfoRS" />
+  </message>
+  <portType name="AvailabilityPort">
+    <operation name="getAirAvailability">
+      <input message="y:AirAvailabilityRequest" />
+      <output message="y:AirAvailabilityResponse" />
+    </operation>
+    <operation name="getEnhancedAirAvailability">
+      <input message="y:EnhancedAirAvailabilityRequest" />
+      <output message="y:EnhancedAirAvailabilityResponse" />
+    </operation>
+    <operation name="getTimeTable">
+      <input message="y:GetTimeTableInfoRequest" />
+      <output message="y:GetTimeTableInfoResponse" />
+    </operation>
+    <operation name="getAllOandDPairs">
+      <input message="y:RetrieveOandDPairsRequest" />
+      <output message="y:RetrieveOandDPairsResponse" />
+    </operation>
+    <operation name="retrieveCalendarFares">
+      <documentation>This gives the lowest fare in a day for each fare type.
+			</documentation>
+      <input message="y:CalendarRetrieveFaresRequest" />
+      <output message="y:CalendarRetrieveFaresResponse" />
+    </operation>
+    <operation name="computeAvailabilityDisplayPrice">
+      <documentation>The service converts the input fare provided in published currency (or POS currency) to different currencies configured in the global parameter DISPLAY_CURRENCIES_FOR_PRICE.
+			</documentation>
+      <input message="y:ComputeAvailabilityDisplayPriceRequest" />
+      <output message="y:ComputeAvailabilityDisplayPriceResponse" />
+    </operation>
+    <operation name="getAirAvailabilityWithAncillary">
+      <input message="y:AirAvailabilityWithAncillaryRequest" />
+      <output message="y:AirAvailabilityWithAncillaryResponse" />
+    </operation>
+  </portType>
+  <binding name="AvailabilitySOAPBinding" type="y:AvailabilityPort">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="getAirAvailability">
+      <soap:operation soapAction="urn:#getAirAvailability" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getEnhancedAirAvailability">
+      <soap:operation soapAction="urn:#getEnhancedAirAvailability" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getTimeTable">
+      <soap:operation soapAction="urn:#getTimeTable" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getAllOandDPairs">
+      <soap:operation soapAction="urn:#getAllOandDPairs" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="retrieveCalendarFares">
+      <soap:operation soapAction="urn:#retrieveCalendarFares" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="computeAvailabilityDisplayPrice">
+      <soap:operation soapAction="urn:#computeAvailabilityDisplayPrice" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+    <operation name="getAirAvailabilityWithAncillary">
+      <soap:operation soapAction="urn:#getAirAvailabilityWithAncillary" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="availability">
+    <port name="AvailabilityPort" binding="y:AvailabilitySOAPBinding">
+      <soap:address location="https://fhstg.ibsplc.aero/iRes_Booking_WS/services/AvailabilityPort" />
+    </port>
+  </service>
+</definitions>

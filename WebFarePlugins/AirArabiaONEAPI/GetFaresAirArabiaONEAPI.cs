@@ -20,7 +20,8 @@ namespace WebFarePlugin.AirArabiaONEAPI
         public SessionData SessionData = null;
         public bool ReturnOfferID = false;
         public bool Apis = false;
-
+        public string logFile = "";
+        public string logAgent = "";
         string[] CorporateCodes = null;
         public Dictionary<string, Dictionary<string, List<TaxDetail>>> TaxBreakDowns = null;
         public WebFareGeneral.FaresRequestPassenger[] paxes = null;
@@ -36,7 +37,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
         protected override int GetFaresPlugin()
         {
-
             try
             {
                 CarrierConfigData carrierConfigData = null;
@@ -44,6 +44,8 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 ResponseFare[] Responses = null;
                 if ((carrierConfigData = PluginConfigData.GetCarrierConfigData(m_szCarrierCode, m_Request.Agents, out actagent)) == null)
                     return WebFareErrors.ERR_UNKNOWN_AGENT;
+                logAgent = WebFareBaseAux.GetAgent(m_szCarrierCode, m_Request.Agents)?.Agent_ID;
+                logFile = WebFareBaseAux.CreateLogFile(m_szCarrierCode, InBooking ? "Info" : "Debug", m_TransactionID, logAgent, m_PluginSpecifics?.ElementAtOrDefault(16));
 
                 CorporateCodes = (carrierConfigData.PromoCode ?? "").Split(';');
 
@@ -101,7 +103,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
             }
             catch (Exception ex)
             {
-                LogFileWriter.LogWriter.AddToLog(m_szCarrierCode + "|Error|" + m_TransactionID, ex.ToString());
+                LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", logAgent, m_TransactionID, m_PluginSpecifics?.ElementAtOrDefault(16), ex.ToString());
             }
             return m_Responses.Count;
         }
@@ -112,8 +114,6 @@ namespace WebFarePlugin.AirArabiaONEAPI
         /// ***********************************************************************************************
         int GetFlights(CarrierConfigData configData, ref List<ResponseFare> Fares, ref List<Flight> faOutbound, ref List<Flight> faInbound)
         {
-            string logfile = InBooking ? $"{m_szCarrierCode}|i|{m_TransactionID}" : "";
-
             try
             {
                 LegFareDates[] faredates = LegFareDates.GenerateLegFareDates(m_Request);
@@ -142,7 +142,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                             m_nTimeout,
                             ref SessionData,
                             actionState,
-                            logfile
+                            logFile
                         );
                         if (InBooking)
                         {
@@ -184,7 +184,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                         m_nTimeout,
                         ref SessionData,
                         actionState,
-                        logfile
+                        logFile
                     );
 
                     if (flightRS != null)
@@ -197,7 +197,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
             }
             catch (Exception ex)
             {
-                LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", m_TransactionID, ex.ToString());
+                LogFileWriter.LogWriter.AddToLog(m_szCarrierCode, "Error", logAgent, m_TransactionID, m_PluginSpecifics?.ElementAtOrDefault(16), ex.ToString());
             }
 
             return Fares.Count;

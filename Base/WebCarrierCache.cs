@@ -52,48 +52,18 @@ namespace WebFareCache
 
       if (routings != null)
       {
-        if (szOrigin == "")
+        foreach (var orig in routings)
         {
-          foreach (var orig in routings)
+          if (!string.IsNullOrWhiteSpace(szOrigin) && orig.Key != "***" && !orig.Key.Contains(szOrigin))
+            continue;
+          foreach (var v in orig.Value)
           {
-            foreach (var v in orig.Value)
-            {
-              if (szDestination == "" || v.Value.DestinationCode == "***" || v.Value.DestinationCode.Contains(szDestination))
-                Responses.Add(v.Value);
-            }
+            if (!string.IsNullOrWhiteSpace(szDestination) && v.Key != "***" && !v.Key.Contains(szDestination))
+              continue;
+            Responses.Add(v.Value);
           }
         }
-        else
-        {
-          if (routings.ContainsKey(szOrigin))
-          {
-            if (szDestination == "")
-            {
-              foreach (var v in routings[szOrigin])
-                Responses.Add(v.Value);
-            }
-            else
-            {
-              if (routings[szOrigin].ContainsKey(szDestination))
-                Responses.Add(routings[szOrigin][szDestination]);
-            }
-          }
-					if (routings.ContainsKey("***"))
-					{
-						if (szDestination == "")
-						{
-							foreach (var v in routings["***"])
-								Responses.Add(v.Value);
-						}
-						else
-						{
-							if (routings["***"].ContainsKey(szDestination))
-								Responses.Add(routings["***"][szDestination]);
-							if (routings["***"].ContainsKey("***"))
-								Responses.Add(routings["***"]["***"]);
-						}
-					}
-				}
+
 				return Responses.Count;
       }
       return -1001;

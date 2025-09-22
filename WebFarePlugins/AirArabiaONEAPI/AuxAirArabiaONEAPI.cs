@@ -25,6 +25,13 @@ using WebFareAirArabiaONEAPI.com.isaaviations.g914;
 using System.Globalization;
 using System.Linq;
 using System.Xml.Serialization;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Security.Policy;
+using static WebFareAirArabiaONEAPI.com.isaaviations.g914.AAResWebServices;
+using NLog.Fluent;
+using System.Web.Services.Description;
+
 
 
 namespace WebFarePlugin.AirArabiaONEAPI
@@ -88,15 +95,18 @@ namespace WebFarePlugin.AirArabiaONEAPI
         protected override int GetPluginRouting(string CarrierURL, string CarrierCode, string TransactionID, string Origin, string Destination, ref ArrayList Responses, int nTimeout, string[] PluginSpecifics, Agent[] Agents)
         {
             // Enable full logging
-            LogWriter.SetLogLevel(CarrierCode, 4);
-            var logger = new HitchHiker.Logger.ApplicationLogger();
-            logger.AddInfoLog("✅ Logger initialized for " + CarrierCode);
+            //LogWriter.SetLogLevel(CarrierCode, 4);
+            //var logger = new HitchHiker.Logger.ApplicationLogger();
+            //logger.AddInfoLog("✅ Logger initialized for " + CarrierCode);
+            string logAgent = WebFareBaseAux.GetAgent(CarrierCode, Agents)?.Agent_ID;
 
             try
             {
                 CarrierConfigData configData = PluginConfigData.GetCarrierConfigData(CarrierCode, null);
                 if (configData == null)
                     return WebFareErrors.ERR_INVALID_CONFIG;
+
+                string logFile = WebFareBaseAux.CreateLogFile(CarrierCode, "Debug", TransactionID, logAgent, PluginSpecifics?.ElementAtOrDefault(16));
 
                 WebRequester1 req = new WebRequester1(CarrierCode, TransactionID);
                 CookieCollection Cookies = null;
@@ -108,11 +118,11 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 {
                     if (i > 0)
                         Thread.Sleep(5000);
-                    szContent = req.SEND(szUrl, nTimeout, WebRequester1.Send.GET, ref Cookies);
+                    szContent = req.SEND(szUrl, nTimeout, WebRequester1.Send.GET, ref Cookies, null, logFile);
                     i++;
                 }
 
-                LogWriter.AddToLog(CarrierCode, "Info", TransactionID, $"szContent length: {szContent.Length}");
+                //LogWriter.AddToLog(CarrierCode, "Info", TransactionID, $"szContent length: {szContent.Length}");
 
                 // Step 1: Parse airports[]
                 Dictionary<int, string> airportMap = new Dictionary<int, string>();
@@ -122,7 +132,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                     int index = int.Parse(match.Groups[1].Value);
                     string code = match.Groups[2].Value;
                     airportMap[index] = code;
-                    LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, $"Airport mapped: {index} → {code}");
+                    LogWriter.AddToLog(logFile, $"Airport mapped: {index} → {code}");
                 }
 
                 // Step 2: Normalize CarrierCode (custom fix for known T-suffixes)
@@ -130,7 +140,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 if (normalizedCarrier.EndsWith("T"))
                     normalizedCarrier = normalizedCarrier.Substring(0, normalizedCarrier.Length - 1);
 
-                LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, $"Normalized Carrier: {normalizedCarrier}");
+                LogWriter.AddToLog(logFile, $"Normalized Carrier: {normalizedCarrier}");
 
                 // Step 3: Parse origins[n]
                 var allOriginsPattern = @"origins\[(\d+)\]\s*=\s*(\[\[.*?\]\]);";
@@ -143,7 +153,7 @@ namespace WebFarePlugin.AirArabiaONEAPI
 
                     if (!airportMap.TryGetValue(originIndex, out string originCode))
                     {
-                        LogWriter.AddToLog(CarrierCode, "Trace", TransactionID, $"❌ Origin index {originIndex} not found.");
+                        LogWriter.AddToLog(logFile, $"❌ Origin index {originIndex} not found.");
                         continue;
                     }
 
@@ -158,13 +168,13 @@ namespace WebFarePlugin.AirArabiaONEAPI
                         var carriers = carrierList.Split(',').Select(c => c.Trim());
                         if (!carriers.Contains(normalizedCarrier))
                         {
-                            LogWriter.AddToLog(CarrierCode, "Trace", TransactionID, $"🔁 Skipped carrier: {carrierList}");
+                            LogWriter.AddToLog(logFile, $"🔁 Skipped carrier: {carrierList}");
                             continue;
                         }
 
                         if (!airportMap.TryGetValue(destIndex, out string destinationCode))
                         {
-                            LogWriter.AddToLog(CarrierCode, "Trace", TransactionID, $"❌ Destination index {destIndex} not found.");
+                            LogWriter.AddToLog(logFile, $"❌ Destination index {destIndex} not found.");
                             continue;
                         }
 
@@ -176,16 +186,16 @@ namespace WebFarePlugin.AirArabiaONEAPI
                             DestinationCode = destinationCode
                         });
 
-                        LogWriter.AddToLog(CarrierCode, "Info", TransactionID, $"✅ Route Added: {originCode} → {destinationCode}");
+                        LogWriter.AddToLog(logFile, $"✅ Route Added: {originCode} → {destinationCode}");
                     }
                 }
 
-                LogWriter.AddToLog(CarrierCode, "Info", TransactionID, $"✅ Final response count: {Responses.Count}");
+                LogWriter.AddToLog(logFile, $"✅ Final response count: {Responses.Count}");
                 return Responses.Count > 0 ? Responses.Count : WebFareErrors.ERR_UNABLE_TO_GET_ROUTING;
             }
             catch (Exception ex)
             {
-                LogWriter.AddToLog(CarrierCode, "Error", TransactionID, ex.ToString());
+                LogWriter.AddToLog(CarrierCode, "Error", logAgent, TransactionID, PluginSpecifics?.ElementAtOrDefault(16), ex.ToString());
                 return WebFareErrors.ERR_UNABLE_TO_GET_ROUTING;
             }
         }
@@ -225,29 +235,29 @@ namespace WebFarePlugin.AirArabiaONEAPI
             
             try
             {
-                configData = PluginConfigData.GetCarrierConfigData(CarrierCode, Request.BookingID?.AgentID ?? Request.FareID?.AgentID);
-                if (configData == null)
-                    return WebFareErrors.ERR_INVALID_CONFIG;
+                //configData = PluginConfigData.GetCarrierConfigData(CarrierCode, Request.BookingID?.AgentID ?? Request.FareID?.AgentID);
+                //if (configData == null)
+                //    return WebFareErrors.ERR_INVALID_CONFIG;
 
-                flightIDs = Request.FareID?.FlightIdentifiers ?? ParseFlightIDsFromFareID(Request.FareID?.FareIdentifier);
+                //flightIDs = Request.FareID?.FlightIdentifiers ?? ParseFlightIDsFromFareID(Request.FareID?.FareIdentifier);
 
-                paxes = Request.Passengers?.Length > 0
-                    ? Request.Passengers
-                    : Request.FareID?.FareIdentifier?.Split('|')[4].Split(',').Select(p => new SeatMapPassenger(p, null)).ToArray();
+                //paxes = Request.Passengers?.Length > 0
+                //    ? Request.Passengers
+                //    : Request.FareID?.FareIdentifier?.Split('|')[4].Split(',').Select(p => new SeatMapPassenger(p, null)).ToArray();
 
-                origCurrency = Request.FareID?.FareIdentifier?.Split('|')?.ElementAtOrDefault(8)?.Substring(0, 3);
-                destCurrency = Request.FareID?.CurrencyCode ?? origCurrency;
+                //origCurrency = Request.FareID?.FareIdentifier?.Split('|')?.ElementAtOrDefault(8)?.Substring(0, 3);
+                //destCurrency = Request.FareID?.CurrencyCode ?? origCurrency;
 
-                string soapRequest = BuildSeatMapRequest(Request, configData);
-                string soapResponse = APIConnection.CallSoapApi(CarrierUrl, soapRequest, nTimeout);
-                if (string.IsNullOrWhiteSpace(soapResponse))
-                    return WebFareErrors.ERR_UNABLE_TO_GET_SEATMAPS;
+                //string soapRequest = BuildSeatMapRequest(Request, configData);
+                //string soapResponse = APIConnection.CallSoapApi(CarrierUrl, soapRequest, nTimeout);
+                //if (string.IsNullOrWhiteSpace(soapResponse))
+                //    return WebFareErrors.ERR_UNABLE_TO_GET_SEATMAPS;
 
-                List<SeatMap> seatMaps = ParseSeatMap(soapResponse, origCurrency, destCurrency, flightIDs, paxes, this.ResponseInfo);
-                if (seatMaps == null || seatMaps.Count == 0)
-                    return WebFareErrors.ERR_NO_SEATS_AVAILABLE;
+                //List<SeatMap> seatMaps = ParseSeatMap(soapResponse, origCurrency, destCurrency, flightIDs, paxes, this.ResponseInfo);
+                //if (seatMaps == null || seatMaps.Count == 0)
+                //    return WebFareErrors.ERR_NO_SEATS_AVAILABLE;
 
-                Responses = seatMaps.ToArray();
+                //Responses = seatMaps.ToArray();
                 return 0;
             }
             catch (Exception ex)
@@ -417,138 +427,128 @@ namespace WebFarePlugin.AirArabiaONEAPI
             return seatMaps;
         }
 
-        //      protected override int GetPluginAdditionalServices(string CarrierUrl, string CarrierCode, string TransactionID, ServiceRequest Request, int nTimeout, string[] PluginSpecifics, out ServiceResponse[] Responses)
-        //{
-        //	Responses = null;
-        //	// *** Implement getting of services here
-
-        //	return Responses != null && Responses.Length != 0 ? Responses.Length : WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
-        //}
-
         protected override int GetPluginAdditionalServices(
-          string CarrierUrl,
-          string CarrierCode,
-          string TransactionID,
-          ServiceRequest Request,
-          int nTimeout,
-          string[] PluginSpecifics,
-          out ServiceResponse[] Responses)
+              string CarrierUrl,
+              string CarrierCode,
+              string TransactionID,
+              ServiceRequest Request,
+              int nTimeout,
+              string[] PluginSpecifics,
+              out ServiceResponse[] Responses)
         {
             Responses = null;
+
             try
             {
-                var client = new AAResWebServices();
+                // Validate input
+                var flightSegments = Request?.FareID?.FlightIdentifiers;
+                if (flightSegments == null || flightSegments.Length == 0)
+                    return WebFareErrors.ERR_INVALID_SERVICE;
 
-                var flightStr = Request?.FareID?.FlightIdentifiers?.FirstOrDefault();
-                if (string.IsNullOrWhiteSpace(flightStr))
-                    return WebFareErrors.ERR_INVALID_SERVICE;
-                var parts = flightStr.Split(',');
-                if (parts.Length < 13)
-                    return WebFareErrors.ERR_INVALID_SERVICE;
-                string carrierCode = parts[0];
-                string flightNumber = parts[2];
-                string origin = parts[3];
-                string destination = parts[4];
-                string depDate = parts[5];
-                string depTime = parts[6].Replace(".", "").PadLeft(4, '0');
-                if (!DateTime.TryParseExact(depDate + depTime, "yyyyMMddHHmm", null, DateTimeStyles.None, out DateTime departureDateTime))
-                    return WebFareErrors.ERR_INVALID_SERVICE;
+                // Fill passengers if missing
                 if (Request.Passengers == null || Request.Passengers.Length == 0)
                 {
                     var paxStr = Request?.FareID?.FareIdentifier?.Split('|')?.ElementAtOrDefault(4);
                     if (!string.IsNullOrWhiteSpace(paxStr))
-                    {
-                        Request.Passengers = paxStr.Split(',').Select(p => new ServiceRequestPassenger(p, null)).ToArray();
-                    }
+                        Request.Passengers = paxStr.Split(',')
+                                                   .Select(p => new ServiceRequestPassenger(p, null))
+                                                   .ToArray();
                 }
                 if (Request.Passengers == null || Request.Passengers.Length == 0)
-                {
-                    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "No passengers found.");
                     return WebFareErrors.ERR_INVALID_SERVICE;
-                }
-                var travelerRefIDs = new List<string>();
-                var paxCount = new Dictionary<string, int>();
-                foreach (var pax in Request.Passengers)
-                {
-                    string type = pax.PassType?.ToUpper() ?? "ADT";
-                    if (!paxCount.ContainsKey(type))
-                        paxCount[type] = 1;
-                    else
-                        paxCount[type]++;
 
-                    travelerRefIDs.Add($"PT_{type}_{paxCount[type]}");
-                }
-                if (!travelerRefIDs.Any())
-                {
-                    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "TravelerRefIDs is empty.");
-                    return WebFareErrors.ERR_INVALID_SERVICE;
-                }
+                // Build getPrice RQ
+                var priceRQ = BuildPriceRequest(TransactionID, Request, flightSegments);
 
-                var baggageRequest = new AA_OTA_AirBaggageDetailsRQ
-                {
-                    Target = OTA_AirSeatMapRQTarget.Production, 
-                    Version = 0,                                
-                    BaggageDetailsRequests = new[]
-    {
-        new AA_OTA_AirBaggageDetailsRQBaggageDetailsRequest
-        {
-            FlightSegmentInfo = new FlightSegmentType
-            {
-                DepartureAirport = new FlightSegmentBaseTypeDepartureAirport { LocationCode = origin },
-                ArrivalAirport = new FlightSegmentBaseTypeArrivalAirport { LocationCode = destination },
-                FlightNumber = flightNumber,
-                OperatingAirline = new OperatingAirlineType { Code = carrierCode },
-                DepartureDateTime = departureDateTime
-            },
-            TravelerRefNumberRPHs = travelerRefIDs.ToArray(),
-            BaggageDetails = null
-        }
-    }
-                };
-                // XML Debug Log
+                // Debug log – request XML (C# 7.3 friendly using)
                 try
                 {
-                    var serializer = new XmlSerializer(typeof(AA_OTA_AirBaggageDetailsRQ));
+                    var serializer = new XmlSerializer(typeof(OTA_AirPriceRQ));
                     using (var sw = new StringWriter())
                     {
-                        serializer.Serialize(sw, baggageRequest);
-                        string xml = sw.ToString();
-                        LogWriter.AddToLog(CarrierCode, "Debug-XML", TransactionID, xml);
-                        File.WriteAllText(@"C:\Temp\baggageRequest.xml", xml);
+                        serializer.Serialize(sw, priceRQ);
+                        LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, "getPrice XML: " + sw.ToString());
                     }
                 }
-                catch (Exception exXml)
+                catch (Exception ex)
                 {
-                    LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, "XML serialization failed: " + exXml.Message);
+                    LogWriter.AddToLog(CarrierCode, "Warn", TransactionID,
+                        "Unable to serialize getPrice request: " + ex.Message);
                 }
-                var result = client.getBaggageDetails(baggageRequest);
-                var baggageResponses = result?.Items?
-                    .OfType<AA_OTA_AirBaggageDetailsRSBaggageDetailsResponses>()
-                    .SelectMany(r => r.BaggageDetailsResponse ?? Array.Empty<AA_OTA_AirBaggageDetailsRSBaggageDetailsResponsesBaggageDetailsResponse>())
-                    .ToList();
-                var allBaggage = baggageResponses?
-                    .SelectMany(r => r.Baggage ?? Array.Empty<Baggage>())
-                    .ToList();
-                var services = allBaggage?
-                    .Select(b => new ServiceResponse
+
+                // SOAP client
+                var client = new AAResWebServices
+                {
+                    PreAuthenticate = true,
+                    //SecurityHeaderValue = new WSSecurityHeader("HIT_API", "P@ss1234"),   // <- move to config
+                    TraceHeaderValue = new TraceHeader
                     {
-                        ServiceID = b.baggageCode,
-                        ServiceCode = b.baggageCode,
-                        ServiceText = b.baggageDescription,
-                        MustBeBooked = false,
-                        FlightIdentifier = b.baggageCode,
-                        ServiceFee = new Surcharge
-                        {
-                            Amount = b.baggageCharge.ToString(CultureInfo.InvariantCulture) ?? "0",
-                            CurrencyCode = string.IsNullOrWhiteSpace(b.currencyCode) ? "AED" : b.currencyCode
-                        }
-                    })
-                    .ToList();
-                if (services != null && services.Count > 0)
-                {
-                    Responses = services.ToArray();
-                    return Responses.Length;
-                }
+                        CarrierCode = CarrierCode,
+                        
+                    }
+                };
+
+                client.SecurityHeaderValue = new WSSecurityHeader("HIT_API", "P@ss1234");
+                client.SecurityHeaderValue.MustUnderstand = true;
+
+                // 4) Call getPrice
+                //OTA_AirPriceRS priceResponse;
+                //try
+                //{
+                //    priceResponse = client.getPrice(priceRQ);
+                //    LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, "getPrice success.");
+                //}
+                //catch (Exception ex)
+                //{
+                //    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "getPrice failed: " + ex.Message);
+                //    return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
+                //}
+
+                //if (priceResponse == null)
+                //{
+                //    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "getPrice returned null.");
+                //    return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
+                //}
+
+                //// Server generated TransactionIdentifier
+                //var wsTxnId = !string.IsNullOrWhiteSpace(priceResponse.TransactionIdentifier)
+                //                ? priceResponse.TransactionIdentifier
+                //                : $"TID${TransactionID}";
+
+                //// 5) Build getBaggageDetails RQ
+                //var baggageRequest = BuildBaggageDetailsRequest(wsTxnId, Request, flightSegments);
+
+                //// 6) Call getBaggageDetails
+                //client.TraceHeaderValue.APIfunction = "getBaggageDetails";
+                //AA_OTA_AirBaggageDetailsRS baggageRS;
+                //try
+                //{
+                //    baggageRS = client.getBaggageDetails(baggageRequest);
+                //    LogWriter.AddToLog(CarrierCode, "Debug", TransactionID, "getBaggageDetails success.");
+                //}
+                //catch (Exception ex)
+                //{
+                //    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "getBaggageDetails failed: " + ex.Message);
+                //    return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
+                //}
+
+                //if (baggageRS == null)
+                //{
+                //    LogWriter.AddToLog(CarrierCode, "Error", TransactionID, "getBaggageDetails returned null.");
+                //    return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
+                //}
+
+                //// 7) Map to ServiceResponse[]
+                //var services = MapToServiceResponses(baggageRS);
+                //if (services != null && services.Length > 0)
+                //{
+                //    Responses = services;
+                //    return Responses.Length;
+                //}
+                var response = client.getPrice(priceRQ);
+
+                // Now extract result:
+                var airPriceResult = response.Items?.OfType<OTA_AirPriceRS>().FirstOrDefault();
                 return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
             }
             catch (Exception ex)
@@ -557,7 +557,199 @@ namespace WebFarePlugin.AirArabiaONEAPI
                 return WebFareErrors.ERR_UNABLE_TO_GET_SERVICES;
             }
         }
+        #region Helpers
 
+        private static OTA_AirPriceRQ BuildPriceRequest(
+        string transactionId,
+        ServiceRequest request,
+        string[] flightSegments)
+        {
+            return new OTA_AirPriceRQ
+            {
+                EchoToken = Guid.NewGuid().ToString(),
+                SequenceNmbr = "1",
+                TransactionIdentifier = $"TID${transactionId}",
+                Version = 20061.00M,
+                Target = OTA_AirSeatMapRQTarget.Production,
+                POS = new[]
+                {
+            new SourceType
+            {
+                TerminalID     = "TestUser/Test Runner",
+                RequestorID    = new SourceTypeRequestorID { Type = "4", ID = "HIT_API" },
+                BookingChannel = new SourceTypeBookingChannel { Type = "12" }
+            }
+        },
+                AirItinerary = new AirItineraryType
+                {
+                    OriginDestinationOptions = new AirItineraryTypeOriginDestinationOptions
+                    {
+                        OriginDestinationOption = flightSegments
+                                                    .Select(BuildBookFlightSegment)
+                                                    .Where(x => x != null)
+                                                    .ToArray()
+                    }
+                },
+                TravelerInfoSummary = new TravelerInfoSummaryType
+                {
+                    AirTravelerAvail = new[]
+                    {
+                new TravelerInformationType
+                {
+                    // PassengerTypeQuantityType मध्ये Quantity नाही, म्हणून फक्त Code भरा
+                    PassengerTypeQuantity = request.Passengers
+                        .Select(p => new PassengerTypeQuantityType
+                        {
+                            Code = (p.PassType ?? "ADT").ToUpperInvariant()
+                        })
+                        .ToArray()
+                }
+            }
+                }
+            };
+        }
+
+
+        private static BookFlightSegmentType BuildBookFlightSegment(string seg)
+        {
+            var parts = seg?.Split(',');
+            if (parts == null || parts.Length < 13) return null;
+
+            // proxy मध्ये DateTime लागतो
+            var depDT = DateTime.ParseExact(parts[5] + parts[6].PadLeft(4, '0'),
+                                            "yyyyMMddHHmm", CultureInfo.InvariantCulture);
+            var arrDT = DateTime.ParseExact(parts[7] + parts[8].PadLeft(4, '0'),
+                                            "yyyyMMddHHmm", CultureInfo.InvariantCulture);
+
+            var rph = parts[12];
+
+            return new BookFlightSegmentType
+            {
+                FlightNumber = parts[2],
+                DepartureAirport = new FlightSegmentBaseTypeDepartureAirport { LocationCode = parts[3] },
+                ArrivalAirport = new FlightSegmentBaseTypeArrivalAirport { LocationCode = parts[4] },
+                OperatingAirline = new OperatingAirlineType { Code = parts[0] },
+                DepartureDateTime = depDT,
+                ArrivalDateTime = arrDT,
+                RPH = rph,
+                returnFlag = false
+            };
+        }
+        private static AA_OTA_AirBaggageDetailsRQ BuildBaggageDetailsRequest(
+        string wsTransactionId,
+        ServiceRequest request,
+        string[] flightSegments)
+    {
+        // traveler RPHs
+        var travelerRefIDs = new List<string>();
+        var paxCount = new Dictionary<string, int>();
+        foreach (var pax in request.Passengers)
+        {
+            var type = (pax.PassType ?? "ADT").ToUpperInvariant();
+            paxCount[type] = paxCount.TryGetValue(type, out var c) ? c + 1 : 1;
+            travelerRefIDs.Add($"PT_{type}_{paxCount[type]}");
+        }
+
+        var baggageRequests = new List<AA_OTA_AirBaggageDetailsRQBaggageDetailsRequest>();
+
+        foreach (var seg in flightSegments)
+        {
+            var parts = seg.Split(',');
+            if (parts.Length < 13) continue;
+
+            if (!DateTime.TryParseExact(parts[5] + parts[6].PadLeft(4, '0'), "yyyyMMddHHmm",
+                    CultureInfo.InvariantCulture, DateTimeStyles.None, out var depDT) ||
+                !DateTime.TryParseExact(parts[7] + parts[8].PadLeft(4, '0'), "yyyyMMddHHmm",
+                    CultureInfo.InvariantCulture, DateTimeStyles.None, out var arrDT))
+                continue;
+
+            var rph = $"{parts[0]}${parts[3]}/{parts[4]}${parts[12]}${parts[5]}{parts[6]}${parts[7]}{parts[8]}";
+
+            baggageRequests.Add(new AA_OTA_AirBaggageDetailsRQBaggageDetailsRequest
+            {
+                TravelerRefNumberRPHs = travelerRefIDs.ToArray(),
+                FlightSegmentInfo = new FlightSegmentType
+                {
+                    DepartureAirport = new FlightSegmentBaseTypeDepartureAirport
+                    {
+                        LocationCode = parts[3],
+                        Terminal = parts.ElementAtOrDefault(13) ?? "TerminalX"
+                    },
+                    ArrivalAirport = new FlightSegmentBaseTypeArrivalAirport
+                    {
+                        LocationCode = parts[4],
+                        Terminal = parts.ElementAtOrDefault(14) ?? "Terminal1"
+                    },
+                    FlightNumber = parts[2],
+                    OperatingAirline = new OperatingAirlineType { Code = parts[0] },
+                    DepartureDateTime = depDT,
+                    ArrivalDateTime = arrDT,
+                    RPH = rph,
+                    returnFlag = false
+                }
+            });
+        }
+
+        return new AA_OTA_AirBaggageDetailsRQ
+        {
+            EchoToken = Guid.NewGuid().ToString(),
+            SequenceNmbr = "1",
+            TransactionIdentifier = wsTransactionId,
+            Version = 20061.00M,
+            Target = OTA_AirSeatMapRQTarget.Production,
+            POS = new[]
+            {
+            new SourceType
+            {
+                TerminalID = "TestUser/Test Runner",
+                RequestorID = new SourceTypeRequestorID { Type = "4", ID = "HIT_API" },
+                BookingChannel = new SourceTypeBookingChannel { Type = "12" }
+            }
+        },
+            BaggageDetailsRequests = baggageRequests.ToArray()
+        };
+    }
+
+        private static ServiceResponse[] MapToServiceResponses(AA_OTA_AirBaggageDetailsRS baggageRS)
+        {
+            var responses = new List<ServiceResponse>();
+
+            if (baggageRS?.Items == null || baggageRS.Items.Length == 0)
+                return Array.Empty<ServiceResponse>();
+
+            foreach (var bagResp in baggageRS.Items
+                                              .OfType<AA_OTA_AirBaggageDetailsRSBaggageDetailsResponses>())
+            {
+                if (bagResp.OnDBaggageDetailsResponse == null) continue;
+
+                foreach (var ond in bagResp.OnDBaggageDetailsResponse)
+                {
+                    var segmentCode = ond.OnDFlightSegmentInfo?.FirstOrDefault()?.SegmentCode ?? string.Empty;
+
+                    if (ond.Baggage == null) continue;
+
+                    foreach (var b in ond.Baggage)
+                    {
+                        responses.Add(new ServiceResponse
+                        {
+                            ServiceID = b.baggageCode,
+                            ServiceCode = b.baggageCode,
+                            ServiceText = b.baggageDescription,
+                            MustBeBooked = false,
+                            FlightIdentifier = segmentCode,
+                            ServiceFee = new Surcharge
+                            {
+                                Amount = b.baggageCharge.ToString(CultureInfo.InvariantCulture),
+                                CurrencyCode = string.IsNullOrWhiteSpace(b.currencyCode) ? "AED" : b.currencyCode
+                            }
+                        });
+                    }
+                }
+            }
+
+            return responses.ToArray();
+        }
+        #endregion
 
         public override int GetSummaryPage(string szCarrierURL, string szCarrierCode, string szTransactionID, SummaryRequest Request, out string LinkToSummaryPage, int nTimeout, string[] PluginSpecifics)
 		{

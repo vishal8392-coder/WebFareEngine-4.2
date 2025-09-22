@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="5ced5196-79ce-4984-86bf-1563add44dfe" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>true</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.ArrayList" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <Wrapped>true</Wrapped>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="IATA2017354.xsd" MetadataType="Schema" ID="f041d314-1368-4740-83e3-8d52aa4dd745" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageListRQ.xsd" />
+    <MetadataFile FileName="IATA20173528.xsd" MetadataType="Schema" ID="d840947c-71b7-4a81-8a21-9f8547f83dcf" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageListRS.xsd" />
+    <MetadataFile FileName="IATA20173525.xsd" MetadataType="Schema" ID="a890c3d6-056d-4069-83a3-c80fff4077a9" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvGuaranteeRS.xsd" />
+    <MetadataFile FileName="IATA2017355.xsd" MetadataType="Schema" ID="0f616928-a4bf-431a-9100-c7cb1590e0ab" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/aidm_commontypes.xsd" />
+    <MetadataFile FileName="IATA2017352.xsd" MetadataType="Schema" ID="ad0a0c74-7d3f-4f4f-a99b-dc1ebf9f0c2e" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OfferPriceRQ.xsd" />
+    <MetadataFile FileName="IATA20173526.xsd" MetadataType="Schema" ID="8283364c-806f-4a6f-a046-863629cc2a2e" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/edist_structures.xsd" />
+    <MetadataFile FileName="IATA20173516.xsd" MetadataType="Schema" ID="6a27359f-7b55-45ed-b0fd-0f193a3218d2" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OfferPriceRS.xsd" />
+    <MetadataFile FileName="res_commontypes1.xsd" MetadataType="Schema" ID="e32d73df-6fe2-4cf0-bb5c-e988685597a6" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/res_commontypes.xsd" />
+    <MetadataFile FileName="IATA20173511.xsd" MetadataType="Schema" ID="f23d63c9-c250-4454-abc2-59570d8ee2b4" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderListRS.xsd" />
+    <MetadataFile FileName="IATA20173514.xsd" MetadataType="Schema" ID="dfb3d751-cb58-4b78-bee1-a6684cf6d0ee" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCreateRQ.xsd" />
+    <MetadataFile FileName="IATA20173512.xsd" MetadataType="Schema" ID="3121305a-fa4b-496c-9ef0-343d21f90bc0" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderReshopRQ.xsd" />
+    <MetadataFile FileName="IATA20173517.xsd" MetadataType="Schema" ID="e03f467f-196a-4bde-b67a-eddb3410276f" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/FareRulesRS.xsd" />
+    <MetadataFile FileName="IATA20173519.xsd" MetadataType="Schema" ID="f2cda220-f478-4f5c-812e-945c1496f949" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvReleaseNotif.xsd" />
+    <MetadataFile FileName="IATA20173531.xsd" MetadataType="Schema" ID="af9e4bf6-ddb5-4fc0-85af-9bd78191f7aa" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/FareRulesRQ.xsd" />
+    <MetadataFile FileName="IATA201735.xsd" MetadataType="Schema" ID="03848924-64a4-4ec3-9248-4004f195d902" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderReshopRS.xsd" />
+    <MetadataFile FileName="IATA2017358.xsd" MetadataType="Schema" ID="71e4470c-19be-47c9-ac77-e46e07f5bb8f" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/InvGuaranteeRQ.xsd" />
+    <MetadataFile FileName="IATA2017351.xsd" MetadataType="Schema" ID="d20bf0b5-1aad-42b9-9688-adb0d188c09e" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/SeatAvailabilityRS.xsd" />
+    <MetadataFile FileName="IATA20173529.xsd" MetadataType="Schema" ID="1a80daf4-5c41-42ec-aae0-dda520c8fbb1" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/edist_commontypes.xsd" />
+    <MetadataFile FileName="IATA20173534.xsd" MetadataType="Schema" ID="609e334c-d140-4c87-b828-fcc66ab941dd" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageAllowanceRQ.xsd" />
+    <MetadataFile FileName="IATA20173513.xsd" MetadataType="Schema" ID="db109400-3597-4c4d-b7e6-8f932bdda703" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCancelRS.xsd" />
+    <MetadataFile FileName="IATA2017356.xsd" MetadataType="Schema" ID="04d1635f-e3ce-47f2-8a0c-7aee8af90a01" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderCancelRQ.xsd" />
+    <MetadataFile FileName="IATA20173532.xsd" MetadataType="Schema" ID="ee5b627f-09d7-4c41-9949-b303495c9c6c" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageChargesRS.xsd" />
+    <MetadataFile FileName="IATA20173510.xsd" MetadataType="Schema" ID="e4eda507-dca6-485c-9ff4-4b0fbb3b501c" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderViewRS.xsd" />
+    <MetadataFile FileName="IATA20173523.xsd" MetadataType="Schema" ID="1be845d5-2ada-44b4-acb8-3d6fa9153ba8" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirDocDisplayRQ.xsd" />
+    <MetadataFile FileName="IATA20173524.xsd" MetadataType="Schema" ID="f3f7339e-c542-4fec-8683-b29fbeb64be2" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderRetrieveRQ.xsd" />
+    <MetadataFile FileName="IATA20173530.xsd" MetadataType="Schema" ID="5a9cda91-9150-4cd3-98d3-04dd65dc1f29" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirDocDisplayRS.xsd" />
+    <MetadataFile FileName="IATA2017359.xsd" MetadataType="Schema" ID="680bde67-f96b-4863-bdd5-fdb2cda5d0b5" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderChangeRQ.xsd" />
+    <MetadataFile FileName="NdcService1.wsdl" MetadataType="Wsdl" ID="861b1cec-8715-49ea-942c-3bce063fe7c1" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?wsdl" />
+    <MetadataFile FileName="IATA20173533.xsd" MetadataType="Schema" ID="62eb0cdc-4f03-42fa-af11-5d7e595b4322" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/ServiceListRQ.xsd" />
+    <MetadataFile FileName="IATA2017353.xsd" MetadataType="Schema" ID="09048800-0704-4983-b3e3-f0d2fba14be6" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/ServiceListRS.xsd" />
+    <MetadataFile FileName="IATA2017357.xsd" MetadataType="Schema" ID="33f30ace-5310-4d46-b653-6b35c391fbb7" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirShoppingRQ.xsd" />
+    <MetadataFile FileName="IATA20173518.xsd" MetadataType="Schema" ID="2761ae81-bebd-4c6c-a546-3994311c8f98" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/AirShoppingRS.xsd" />
+    <MetadataFile FileName="res_simpletypes1.xsd" MetadataType="Schema" ID="c43db6ef-5544-4ddb-9abd-89bc942a8b70" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/res_simpletypes.xsd" />
+    <MetadataFile FileName="IATA20173515.xsd" MetadataType="Schema" ID="240976ea-4f73-4f0c-ae65-6c03b10febd8" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/SeatAvailabilityRQ.xsd" />
+    <MetadataFile FileName="IATA20173520.xsd" MetadataType="Schema" ID="847f4e05-10cc-4be3-8215-b7489fba27ea" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/Acknowledgement.xsd" />
+    <MetadataFile FileName="IATA20173522.xsd" MetadataType="Schema" ID="999d5639-c31a-478c-8e51-449f8f7dfaa7" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageAllowanceRS.xsd" />
+    <MetadataFile FileName="IATA20173521.xsd" MetadataType="Schema" ID="d6ca3717-9eb5-4085-a80e-2bdc465a4b41" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/OrderListRQ.xsd" />
+    <MetadataFile FileName="IATA20173527.xsd" MetadataType="Schema" ID="9b8ffa73-bf40-4aa7-a290-83b9d7d87c8e" SourceId="1" SourceUrl="https://fhstg.ibsplc.aero/iRes_NdcRes_WS/services/NdcResService172SOAPPort?xsd=../../xsd/ndcres/_17_2/BaggageChargesRQ.xsd" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
